@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="doc_title">RedLine Gateway | Dokumentenprüfung & Zoll-Vorabfertigung</title>
+  <title data-i18n="doc_title">S-Group Gateway | Dokumentenprüfung & Zoll-Vorabfertigung</title>
   <link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
   <link rel="icon" type="image/png" sizes="32x32" href="/static/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/static/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/static/apple-touch-icon.png">
   <link rel="shortcut icon" href="/static/favicon.ico">
-  <meta name="theme-color" content="#312783">
+  <meta name="theme-color" content="#003366">
   <script>
     (function() {
       try {
-        var savedTheme = localStorage.getItem('redline_theme');
+        var savedTheme = localStorage.getItem('sgroup_theme') || localStorage.getItem('redline_theme');
         if (savedTheme === 'light') {
           document.documentElement.classList.add('theme-light');
         }
@@ -164,7 +164,7 @@
       scroll-margin-top: 16px;
     }
     .active-tab {
-      border-bottom: 2px solid #DC2626;
+      border-bottom: 2px solid #0284C7;
       color: #FFFFFF;
       font-weight: 600;
     }
@@ -423,8 +423,8 @@
       color: #065F46 !important;
     }
     .theme-light .active-tab {
-      color: #DC2626 !important;
-      border-bottom-color: #DC2626 !important;
+      color: #0284C7 !important;
+      border-bottom-color: #0284C7 !important;
     }
     .theme-light footer {
       background-color: #FFFFFF !important;
@@ -731,10 +731,10 @@
       border-color: #94A3B8 !important;
     }
     .theme-light .nav-tab-active {
-      background-color: #DC2626 !important;
+      background-color: #0284C7 !important;
       color: #FFFFFF !important;
-      border-color: #DC2626 !important;
-      box-shadow: 0 2px 4px rgba(220, 38, 38, 0.25) !important;
+      border-color: #0369A1 !important;
+      box-shadow: 0 2px 4px rgba(2, 132, 199, 0.25) !important;
     }
     .theme-light .nav-tab-inactive {
       background-color: #FFFFFF !important;
@@ -2032,20 +2032,23 @@
     }
   </style>
 </head>
-<body class="h-full flex flex-col overflow-hidden bg-[#070B12] text-slate-200 antialiased selection:bg-red-600 selection:text-white transition-colors duration-200">
+<body class="h-full flex flex-col overflow-hidden bg-[#070B12] text-slate-200 antialiased selection:bg-sky-600 selection:text-white transition-colors duration-200">
 
   <!-- Top Executive Terminal Header -->
   <header class="h-14 bg-[#0B1220] border-b border-[#1E293B] px-6 flex items-center justify-between flex-shrink-0 z-50">
     <div class="flex items-center space-x-4">
-      <div id="brand-logo-badge" style="color: #ffffff !important;" class="h-9 w-9 rounded-lg bg-[#312783] flex items-center justify-center font-bold text-white text-base shadow-md shadow-indigo-950/40">
-        RL
+      <div id="brand-logo-badge" style="color: #ffffff !important; background-color: #003366 !important; border: 1px solid #38BDF8 !important;" class="h-9 w-9 rounded-lg flex items-center justify-center font-bold text-white text-base shadow-md shadow-sky-950/40">
+        SIS
       </div>
       <div>
         <div class="flex items-center space-x-2.5">
-          <h1 class="text-base font-bold tracking-tight text-white uppercase">RedLine Gateway</h1>
+          <h1 class="text-base font-bold tracking-tight text-white uppercase">S-Group Gateway</h1>
           <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-950/80 border border-emerald-700 text-emerald-400 font-medium flex items-center gap-1.5">
-            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span> <span data-i18n="badge_myscm">mw1 myscm Live Bridge</span>
+            <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span> <span data-i18n="badge_myscm">S-Group ERP / ATLAS 9.1</span>
           </span>
+        </div>
+        <div class="text-[10px] text-slate-400 font-medium leading-none mt-0.5 hidden sm:block">
+          Schäfer & SIS Interlogistik · Seaport Hub Hamburg (Schuppen 37 / Unikai)
         </div>
       </div>
     </div>
@@ -2074,7 +2077,7 @@
   <!-- Navigation Bar Strip with Classic Folder-Pill Tabs -->
   <div id="main-nav-strip" class="bg-[#0A0F1D] border-b border-[#1E293B] px-4 py-1.5 flex items-center justify-between flex-shrink-0 gap-2.5 overflow-x-auto min-w-0">
     <div class="flex items-center space-x-1.5 py-0.5 flex-nowrap flex-shrink-0">
-      <button onclick="switchTab('pipeline')" id="tab-pipeline" class="nav-tab-active px-2.5 py-1 rounded-lg bg-red-600 text-white font-semibold shadow-sm flex items-center gap-1.5 text-xs transition cursor-pointer whitespace-nowrap flex-shrink-0">
+      <button onclick="switchTab('pipeline')" id="tab-pipeline" class="nav-tab-active px-2.5 py-1 rounded-lg bg-[#0284C7] text-white font-semibold shadow-sm border border-[#38BDF8] flex items-center gap-1.5 text-xs transition cursor-pointer whitespace-nowrap flex-shrink-0">
         <i class="fa-solid fa-network-wired"></i> <span data-i18n="tab_pipeline">Document Audit</span>
       </button>
       <button onclick="switchTab('reconcile')" id="tab-reconcile" class="nav-tab-inactive px-2.5 py-1 rounded-lg bg-[#0E1626] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 hover:text-white font-medium flex items-center gap-1.5 text-xs transition cursor-pointer whitespace-nowrap flex-shrink-0">
@@ -2083,11 +2086,11 @@
       <button onclick="switchTab('quarantine')" id="tab-quarantine" class="nav-tab-inactive px-2.5 py-1 rounded-lg bg-[#0E1626] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 hover:text-white font-medium flex items-center gap-1.5 text-xs transition cursor-pointer whitespace-nowrap flex-shrink-0">
         <i class="fa-solid fa-triangle-exclamation text-amber-400"></i> <span data-i18n="tab_quarantine">Quarantäne & Demurrage</span>
       </button>
-      <button onclick="switchTab('ledger')" id="tab-ledger" class="nav-tab-inactive px-2.5 py-1 rounded-lg bg-[#0E1626] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 hover:text-white font-medium flex items-center gap-1.5 text-xs transition cursor-pointer whitespace-nowrap flex-shrink-0">
-        <i class="fa-solid fa-clock-rotate-left text-emerald-400"></i> <span data-i18n="tab_ledger">Audit-Ledger</span>
+      <button onclick="switchTab('dispatch')" id="tab-dispatch" class="nav-tab-inactive px-2.5 py-1 rounded-lg bg-[#0E1626] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 hover:text-white font-medium flex items-center gap-1.5 text-xs transition cursor-pointer whitespace-nowrap flex-shrink-0">
+        <i class="fa-solid fa-truck-fast text-sky-400"></i> <span data-i18n="tab_dispatch">Dispatch & Telematics</span>
       </button>
-      <button onclick="switchTab('mssql')" id="tab-mssql" class="nav-tab-inactive px-2.5 py-1 rounded-lg bg-[#0E1626] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 hover:text-white font-medium flex items-center gap-1.5 text-xs transition cursor-pointer whitespace-nowrap flex-shrink-0">
-        <i class="fa-solid fa-database text-purple-400"></i> <span data-i18n="tab_mssql">IT-Konsole</span>
+      <button onclick="switchTab('ledger')" id="tab-ledger" class="nav-tab-inactive px-2.5 py-1 rounded-lg bg-[#0E1626] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 hover:text-white font-medium flex items-center gap-1.5 text-xs transition cursor-pointer whitespace-nowrap flex-shrink-0">
+        <i class="fa-solid fa-clock-rotate-left text-emerald-400"></i> <span data-i18n="tab_ledger">Audit-Ledger & IT</span>
       </button>
     </div>
 
@@ -2131,11 +2134,11 @@
         </div>
         <div class="flex items-center space-x-2">
           <!-- Upload button in top bar: shows when document loaded as "Neuer Import" -->
-          <button id="btn-top-upload" onclick="document.getElementById('file-upload-input').click()" class="bg-[#162035] hover:bg-[#1E2B48] border border-[#1E293B] px-2.5 py-1 rounded text-xs text-slate-300 transition flex items-center gap-1.5 cursor-pointer">
+          <button id="btn-top-upload" onclick="document.getElementById('file-upload-input').click()" class="hidden bg-[#162035] hover:bg-[#1E2B48] border border-[#1E293B] px-2.5 py-1 rounded text-xs text-slate-300 transition items-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-arrow-up-from-bracket text-blue-400"></i> <span data-i18n="btn_upload">Neuer Import</span>
           </button>
           <!-- Remove Document & Reset Screen Button -->
-          <button id="btn-clear-doc" onclick="resetDocument()" title="Dokument entfernen & Ansicht zurücksetzen / Clear Document" class="bg-[#241217] hover:bg-red-950 border border-red-900/60 hover:border-red-600 px-2.5 py-1 rounded text-xs text-red-400 hover:text-white transition flex items-center gap-1.5 cursor-pointer">
+          <button id="btn-clear-doc" onclick="resetDocument()" title="Dokument entfernen & Ansicht zurücksetzen / Clear Document" class="hidden bg-[#241217] hover:bg-red-950 border border-red-900/60 hover:border-red-600 px-2.5 py-1 rounded text-xs text-red-400 hover:text-white transition items-center gap-1.5 cursor-pointer">
             <i class="fa-solid fa-xmark text-red-500 font-bold"></i> <span data-i18n="btn_clear_doc">Entfernen</span>
           </button>
         </div>
@@ -2388,7 +2391,7 @@
               <i class="fa-solid fa-shield-halved text-emerald-400"></i> <span data-i18n="telemetry_guide_badge">Automatische Zoll- & Dokumentenprüfung</span>
             </div>
             <h2 class="text-lg sm:text-xl font-bold text-white tracking-tight" data-i18n="telemetry_idle_heading">
-              So funktioniert das RedLine Gateway
+              So funktioniert das S-Group Gateway
             </h2>
             <p class="text-xs sm:text-sm text-slate-300 max-w-md leading-relaxed" data-i18n="telemetry_idle_desc">
               In drei Schritten von der Frachturkunde zur fehlerfreien Verzollung und ERP-Übergabe:
@@ -2435,7 +2438,7 @@
               </div>
               <div class="text-left">
                 <div class="text-xs font-bold text-slate-100 mb-0.5" data-i18n="guide_step3_title">Schritt 3: Freigabe für ATLAS & ERP-Export</div>
-                <div class="text-[12px] text-slate-300 leading-normal" data-i18n="guide_step3_desc">Verifizierte Frachtdaten werden direkt für ATLAS-Zollanmeldungen, Hafensysteme und die mw1 myscm Datenbank bereitgestellt.</div>
+                <div class="text-[12px] text-slate-300 leading-normal" data-i18n="guide_step3_desc">Verifizierte Frachtdaten werden direkt für ATLAS-Zollanmeldungen, Hafensysteme und die S-Group ERP-Datenbank bereitgestellt.</div>
               </div>
             </div>
           </div>
@@ -2456,7 +2459,7 @@
               </div>
               <div class="p-2 rounded-lg bg-[#0B1220] border border-[#1E293B] flex items-center justify-center gap-1.5 text-xs text-slate-300 font-medium col-span-2 sm:col-span-1">
                 <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                <span>mw1 myscm (MS-SQL)</span>
+                <span>S-Group ERP (MS-SQL)</span>
               </div>
             </div>
           </div>
@@ -2546,7 +2549,7 @@
                   </span>
                   <span class="font-bold text-[11px] truncate" data-i18n="step_sql_title">4. T-SQL Staging</span>
                 </div>
-                <span class="text-[10px] text-slate-500 font-mono-code truncate pl-5 sm:pl-0" data-i18n="step_sql_sub">mw1 myscm</span>
+                <span class="text-[10px] text-slate-500 font-mono-code truncate pl-5 sm:pl-0" data-i18n="step_sql_sub">S-Group ERP</span>
               </div>
 
               <!-- Stage 5 -->
@@ -2721,7 +2724,7 @@
           <div id="stage-5-card" class="stage-card p-5">
             <div class="flex items-center justify-between border-b border-[#1E293B] pb-3 mb-3">
               <div class="text-sm font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
-                <i class="fa-solid fa-database text-purple-400"></i> <span data-i18n="stage5_heading">Stufe 5: Generierter T-SQL INSERT-Befehl (mw1 myscm)</span>
+                <i class="fa-solid fa-database text-purple-400"></i> <span data-i18n="stage5_heading">Stufe 5: Generierter T-SQL INSERT-Befehl (S-Group ERP)</span>
               </div>
               <div class="flex items-center gap-2">
                 <button id="btn-toggle-sql" onclick="toggleSqlCode()" class="text-xs text-blue-400 hover:text-blue-300 px-2.5 py-1 rounded bg-[#131D31] border border-[#1E293B] flex items-center gap-1.5 cursor-pointer font-medium transition">
@@ -2741,7 +2744,7 @@
                 </div>
                 <div>
                   <div class="font-bold text-slate-200" data-i18n="sql_summary_title">ERP-Übergabe bereit</div>
-                  <div class="text-[11px] text-slate-400" data-i18n="sql_summary_desc">Datensatz für mw1 myscm (MS-SQL Server Tabelle t_myscm_shipment_inbound) vorbereitet.</div>
+                  <div class="text-[11px] text-slate-400" data-i18n="sql_summary_desc">Datensatz für S-Group ERP (MS-SQL Server Tabelle [dbo].[SIS_Staging_Shipments]) vorbereitet.</div>
                 </div>
               </div>
               <span class="px-2.5 py-1 rounded bg-emerald-950/80 border border-emerald-700 text-emerald-400 text-[10px] font-bold">READY</span>
@@ -3048,7 +3051,7 @@
               </div>
               <div class="text-left">
                 <div class="text-xs font-bold text-slate-100 mb-0.5" data-i18n="rec_step3_guide_title">Schutzebene: Demurrage-Schutz & Automatische Freigabe</div>
-                <div class="text-[11px] text-slate-300 leading-snug" data-i18n="rec_step3_guide_desc">Erkennt Diskrepanzen vor Terminalankunft, verhindert Liegegelder an Seehäfen und stellt verifizierte Daten für ATLAS 9.1 und das mw1 ERP bereit.</div>
+                <div class="text-[11px] text-slate-300 leading-snug" data-i18n="rec_step3_guide_desc">Erkennt Diskrepanzen vor Terminalankunft, verhindert Liegegelder an Seehäfen und stellt verifizierte Daten für ATLAS 9.1 und das S-Group ERP bereit.</div>
               </div>
             </div>
 
@@ -3070,7 +3073,7 @@
               </div>
               <div class="px-2.5 py-1 rounded-lg bg-[#0E1626] border border-[#1E293B] text-[11px] text-slate-300 flex items-center gap-1.5 font-medium shadow-sm">
                 <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
-                <span>mw1 myscm (MS-SQL)</span>
+                <span>S-Group ERP (MS-SQL)</span>
               </div>
             </div>
           </div>
@@ -3111,7 +3114,7 @@
             <div id="rec-exec-stage-3" class="flex items-center justify-between p-2.5 rounded-xl bg-[#091120] border border-[#1E293B]">
               <div class="flex items-center gap-2 min-w-0">
                 <span class="w-5 h-5 rounded-full bg-slate-700 text-slate-300 flex items-center justify-center text-[10px] font-bold flex-shrink-0">3</span>
-                <span class="text-slate-400 truncate" data-i18n="rec_exec_stage3_title">Diskrepanz-Matrix & mw1 ERP-Bereitstellung</span>
+                <span class="text-slate-400 truncate" data-i18n="rec_exec_stage3_title">Diskrepanz-Matrix & S-Group ERP-Bereitstellung</span>
               </div>
               <span class="text-slate-500 text-[11px] font-mono-code flex-shrink-0">Warten</span>
             </div>
@@ -3268,15 +3271,267 @@
             Alle Sendungen sind deterministisch geprüft, zollkonform (ATLAS) und bereit für die Weitersendung.
           </p>
         </div>
-        <button onclick="switchTab('pipeline')" class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg text-xs font-semibold shadow-md inline-flex items-center gap-2 transition cursor-pointer">
+        <button onclick="switchTab('pipeline')" class="bg-[#0284C7] hover:bg-[#0369A1] text-white px-4 py-2 rounded-lg text-xs font-semibold shadow-md inline-flex items-center gap-2 transition cursor-pointer">
           <i class="fa-solid fa-plus"></i> <span data-i18n="quar_btn_new_shipment">Neue Sendung im Workspace erfassen</span>
         </button>
       </div>
-
     </div>
   </div>
 
-  <!-- VIEW 4: AUDIT LEDGER -->
+  <!-- VIEW 4: DISPATCH & TELEMATICS (S-GROUP SEAPORT FEEDER FLEET) -->
+  <div id="view-dispatch" class="hidden flex-1 overflow-y-auto px-6 lg:px-8 py-5 w-full space-y-6">
+    <!-- Top Header Card -->
+    <div class="stage-card p-6 border border-[#1E293B] space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#1E293B] pb-4">
+        <div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse"></span>
+            <span class="text-xs font-semibold px-2 py-0.5 rounded bg-sky-950 text-sky-400 border border-sky-800" data-i18n="dispatch_badge">FEEDER DISPATCH & NETWORK</span>
+            <h2 class="text-base font-bold uppercase text-white flex items-center gap-2">
+              <span data-i18n="dispatch_heading">Dispatch & Feeder Fleet Planning</span>
+            </h2>
+          </div>
+          <p class="text-sm text-slate-400 mt-1.5 leading-relaxed" data-i18n="dispatch_subheading">
+            Central dispatch console for seaport feeder transport (road freight, rail shuttle, inland barge) with real-time capacity validation and GDPR worker privacy for Schäfer & SIS Interlogistik.
+          </p>
+        </div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> <span data-i18n="dispatch_status_active">Dispatch Console Active</span>
+          </span>
+          <button onclick="triggerGdprPrune()" id="btn-gdpr-prune" class="bg-[#131D31] hover:bg-[#1C2A45] border border-blue-900/60 hover:border-blue-500 text-sky-300 px-3 py-1.5 rounded-lg transition font-semibold flex items-center gap-2 text-xs shadow-sm cursor-pointer">
+            <i class="fa-solid fa-user-shield text-sky-400"></i> <span data-i18n="dispatch_prune_btn">DSGVO 90-Tage Bereinigung</span>
+          </button>
+          <button onclick="loadDispatchData()" class="bg-[#131D31] hover:bg-[#1C2A45] border border-[#1E293B] text-slate-300 hover:text-white px-3 py-1.5 rounded-lg transition font-semibold flex items-center gap-2 text-xs cursor-pointer">
+            <i class="fa-solid fa-arrows-rotate text-slate-400"></i> <span data-i18n="dispatch_refresh_btn">Aktualisieren</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Executive KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="quar-card-kpi bg-[#0A0F1D] p-3.5 rounded-xl border border-[#1E293B] flex items-center gap-3 shadow-sm">
+          <div class="w-8 h-8 rounded-lg bg-sky-600/20 text-sky-400 border border-sky-500/40 flex items-center justify-center font-bold text-xs flex-shrink-0">
+            <i class="fa-solid fa-truck-moving text-xs"></i>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider" data-i18n="dispatch_kpi_tours">Total Tours</div>
+            <div id="dispatch-stat-tours" class="text-base font-bold text-white">4</div>
+            <div class="text-[10px] text-sky-400 font-medium" data-i18n="dispatch_kpi_tours_sub">2 vehicles en route</div>
+          </div>
+        </div>
+
+        <div class="quar-card-kpi bg-[#0A0F1D] p-3.5 rounded-xl border border-[#1E293B] flex items-center gap-3 shadow-sm">
+          <div class="w-8 h-8 rounded-lg bg-indigo-600/20 text-indigo-400 border border-indigo-500/40 flex items-center justify-center font-bold text-xs flex-shrink-0">
+            <i class="fa-solid fa-boxes-stacked text-xs"></i>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider" data-i18n="dispatch_kpi_pallets">Pallet Utilization</div>
+            <div id="dispatch-stat-pallets" class="text-base font-bold text-indigo-400">54%</div>
+            <div class="text-[10px] text-slate-400" id="dispatch-stat-pallets-sub">74 / 138 bays allocated</div>
+          </div>
+        </div>
+
+        <div class="quar-card-kpi bg-[#0A0F1D] p-3.5 rounded-xl border border-[#1E293B] flex items-center gap-3 shadow-sm">
+          <div class="w-8 h-8 rounded-lg bg-amber-600/20 text-amber-400 border border-amber-500/40 flex items-center justify-center font-bold text-xs flex-shrink-0">
+            <i class="fa-solid fa-weight-hanging text-xs"></i>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider" data-i18n="dispatch_kpi_payload">Payload Utilization</div>
+            <div id="dispatch-stat-payload" class="text-base font-bold text-amber-400">43%</div>
+            <div class="text-[10px] text-slate-400" id="dispatch-stat-payload-sub">50.8t / 119.0t gross weight</div>
+          </div>
+        </div>
+
+        <div class="quar-card-kpi bg-[#0A0F1D] p-3.5 rounded-xl border border-[#1E293B] flex items-center gap-3 shadow-sm">
+          <div class="w-8 h-8 rounded-lg bg-emerald-600/20 text-emerald-400 border border-emerald-500/40 flex items-center justify-center font-bold text-xs flex-shrink-0">
+            <i class="fa-solid fa-shield-halved text-xs"></i>
+          </div>
+          <div>
+            <div class="text-[10px] uppercase font-bold text-slate-400 tracking-wider" data-i18n="dispatch_kpi_gdpr">GDPR & ADR Compliance</div>
+            <div class="text-base font-bold text-emerald-400">100%</div>
+            <div class="text-[10px] text-slate-400" data-i18n="dispatch_kpi_gdpr_sub">Art. 5 GDPR Pseudonymized</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Workspace Sub-View Switcher (Hick's Law) -->
+      <div class="flex items-center justify-between border-t border-[#1E293B] pt-3 flex-wrap gap-2">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider" data-i18n="dispatch_workspace_label">Arbeitsbereich:</span>
+          <button type="button" onclick="toggleDispatchView('map')" id="btn-dispatch-view-map" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[#0A0F1D] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 transition cursor-pointer">
+            <i class="fa-solid fa-map-location-dot text-sky-400"></i> <span data-i18n="dispatch_view_map">Live Telemetrie-Korridor</span>
+          </button>
+          <button type="button" onclick="toggleDispatchView('tours')" id="btn-dispatch-view-tours" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[#0A0F1D] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 transition cursor-pointer">
+            <i class="fa-solid fa-truck text-emerald-400"></i> <span data-i18n="dispatch_view_tours">Zubringer-Tourenplan</span>
+          </button>
+          <button type="button" onclick="toggleDispatchView('split')" id="btn-dispatch-view-split" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[#0284C7] text-white border border-[#38BDF8] shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-table-columns"></i> <span data-i18n="dispatch_view_split">Kombinierte Ansicht</span>
+          </button>
+        </div>
+        <div class="text-xs text-slate-400 font-mono">
+          <span class="text-slate-500">GIS PROJECTION:</span> <span class="text-slate-300 font-semibold">ETRS89 / WGS-84 (Sovereign SVG)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-VIEW 1: SOVEREIGN VECTOR TELEMATICS MAP -->
+    <div id="dispatch-map-container" class="stage-card p-6 border border-[#1E293B] space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 border-b border-[#1E293B] pb-3">
+        <div class="flex items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 text-xs font-bold">
+            <i class="fa-solid fa-truck text-sky-400"></i> Heavy Freight Truck
+          </span>
+          <h3 class="text-sm font-bold text-white uppercase" data-i18n="corridor_title">German National Freight Corridor A7 / A5 (Hamburg – Frankfurt)</h3>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 font-medium">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> LIVE TELEMATICS
+          </span>
+          <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 font-mono">
+            Galileo E1 / GPS L5 Dual-Band
+          </span>
+        </div>
+      </div>
+
+      <!-- Vector Telematics SVG Map -->
+      <div class="relative bg-[#070B14] rounded-xl border border-[#1E293B] p-4 overflow-hidden">
+        <div class="text-[10px] font-mono text-slate-500 absolute top-3 left-4">
+          GIS: WGS-84 / ETRS89 PROJECTION · CORRIDOR REF: SIS-HAM-9921
+        </div>
+        <div class="text-[10px] font-mono text-slate-500 absolute top-3 right-4">
+          ACTIVE VEHICLE: HH-SIS-4091 (DRV-HAM-491)
+        </div>
+        
+        <svg viewBox="0 0 1000 220" class="w-full h-44 my-2" xmlns="http://www.w3.org/2000/svg">
+          <!-- Background Grid lines -->
+          <line x1="50" y1="50" x2="950" y2="50" stroke="#1E293B" stroke-dasharray="4 4" stroke-width="0.7"/>
+          <line x1="50" y1="110" x2="950" y2="110" stroke="#1E293B" stroke-dasharray="4 4" stroke-width="0.7"/>
+          <line x1="50" y1="170" x2="950" y2="170" stroke="#1E293B" stroke-dasharray="4 4" stroke-width="0.7"/>
+          
+          <!-- Corridor Path -->
+          <path d="M 120 70 L 320 110 L 520 130 L 730 140 L 880 160" fill="none" stroke="#0284C7" stroke-width="4" stroke-linecap="round"/>
+          <path d="M 120 70 L 520 130" fill="none" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+          
+          <!-- Waypoint 1: Hamburg CTA -->
+          <circle cx="120" cy="70" r="7" fill="#0E1626" stroke="#10B981" stroke-width="3"/>
+          <text x="120" y="45" fill="#F8FAFC" font-size="11" font-weight="700" text-anchor="middle" font-family="'Inter', sans-serif">Hamburg Port CTA (Altenwerder)</text>
+          <text x="120" y="98" fill="#94A3B8" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">16.10.2026 08:30</text>
+          
+          <!-- Waypoint 2: Hannover Hub -->
+          <circle cx="320" cy="110" r="6" fill="#0E1626" stroke="#10B981" stroke-width="3"/>
+          <text x="320" y="90" fill="#F8FAFC" font-size="11" font-weight="700" text-anchor="middle" font-family="'Inter', sans-serif">Hannover Motorway Hub A7</text>
+          <text x="320" y="132" fill="#94A3B8" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">17.10.2026 01:10</text>
+          
+          <!-- Waypoint 3: Active Position Beacon at Kassel -->
+          <circle cx="520" cy="130" r="14" fill="#0284C7" fill-opacity="0.3" class="animate-ping"/>
+          <circle cx="520" cy="130" r="8" fill="#0284C7" stroke="#FFFFFF" stroke-width="3"/>
+          <rect x="445" y="152" width="150" height="26" rx="6" fill="#003366" stroke="#38BDF8" stroke-width="1.5"/>
+          <text x="520" y="169" fill="#FFFFFF" font-size="10" font-weight="800" text-anchor="middle" font-family="'Inter', sans-serif">● ACTIVE POSITION</text>
+          <text x="520" y="193" fill="#38BDF8" font-size="9.5" font-weight="700" text-anchor="middle" font-family="'Inter', sans-serif">Kassel Interchange A7/A44</text>
+          <text x="520" y="208" fill="#94A3B8" font-size="8.5" font-family="'JetBrains Mono', monospace" text-anchor="middle">18.10.2026 04:45 UTC</text>
+          
+          <!-- Waypoint 4: Frankfurt Hub -->
+          <circle cx="730" cy="140" r="6" fill="#0E1626" stroke="#64748B" stroke-width="2.5"/>
+          <text x="730" y="120" fill="#CBD5E1" font-size="11" font-weight="600" text-anchor="middle" font-family="'Inter', sans-serif">Frankfurt Gateway Hub A5</text>
+          <text x="730" y="162" fill="#64748B" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">18.10.2026 14:00 (Est)</text>
+          
+          <!-- Waypoint 5: Neunkirchen HQ -->
+          <circle cx="880" cy="160" r="6" fill="#0E1626" stroke="#64748B" stroke-width="2.5"/>
+          <text x="880" y="140" fill="#CBD5E1" font-size="11" font-weight="600" text-anchor="middle" font-family="'Inter', sans-serif">Neunkirchen Central Hub</text>
+          <text x="880" y="182" fill="#64748B" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">18.10.2026 17:30 (Est)</text>
+        </svg>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-[#1E293B] text-xs">
+          <div><span class="text-slate-400">Driver Pseudonym:</span> <span class="font-mono text-sky-400 font-bold">DRV-HAM-491</span></div>
+          <div><span class="text-slate-400">Vehicle:</span> <span class="font-mono text-white font-bold">HH-SIS-4091</span></div>
+          <div><span class="text-slate-400">Velocity:</span> <span class="font-mono text-emerald-400 font-bold">82 km/h</span></div>
+          <div><span class="text-slate-400">ETA Next Hub:</span> <span class="font-mono text-amber-400 font-bold">9h 15m (Frankfurt)</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- SUB-VIEW 2: FEEDER TOURS BOARD & BALM FAST CONSOLE -->
+    <div id="dispatch-tours-container" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      <!-- Left Column (7 cols): Active Feeder Tours Directory -->
+      <div class="lg:col-span-7 space-y-4">
+        <div class="stage-card p-5 border border-[#1E293B] space-y-4">
+          <div class="flex items-center justify-between border-b border-[#1E293B] pb-3">
+            <h3 class="text-sm font-bold text-white uppercase flex items-center gap-2">
+              <i class="fa-solid fa-list-ol text-sky-400"></i> <span data-i18n="tours_dir_heading">Active Feeder Tours Directory</span>
+            </h3>
+            <span class="text-xs text-slate-400" id="tours-count-badge">4 Touren aktiv</span>
+          </div>
+
+          <!-- Feeder Tours List (Dynamic) -->
+          <div id="feeder-tours-list" class="space-y-3">
+            <!-- Rendered dynamically by JavaScript -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column (5 cols): BALM Fast Assignment Console -->
+      <div class="lg:col-span-5 space-y-4">
+        <div class="stage-card p-5 border border-[#1E293B] space-y-4">
+          <div class="border-b border-[#1E293B] pb-3">
+            <h3 class="text-sm font-bold text-white uppercase flex items-center gap-2">
+              <i class="fa-solid fa-clipboard-check text-emerald-400"></i> <span data-i18n="dispatch_assign_heading">Fast Booking & BALM Validation</span>
+            </h3>
+            <p class="text-xs text-slate-400 mt-1" data-i18n="dispatch_assign_sub">
+              Prüft Stellplatz- und Achslastgrenzen (§ 34 StVZO) vor Erteilung der Transportfreigabe.
+            </p>
+          </div>
+
+          <form id="dispatch-assign-form" onsubmit="handleDispatchAssignment(event)" class="space-y-3.5">
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="form_tour_select">Zubringer-Tour wählen:</label>
+              <select id="assign-tour-id" required class="w-full bg-[#0A0F1D] border border-[#1E293B] rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500">
+                <option value="TOUR-HAM-A7-01">TOUR-HAM-A7-01 · Mega-Trailer 40t (HH-SIS-4091)</option>
+                <option value="TOUR-HAM-A7-02">TOUR-HAM-A7-02 · Swap-Body Motorwagen (HH-SIS-2210)</option>
+                <option value="TOUR-FRA-A5-03">TOUR-FRA-A5-03 · Container Chassis 40ft (SI-SIS-890)</option>
+                <option value="TOUR-HAM-UNIKAI-04">TOUR-HAM-UNIKAI-04 · Heavy-Lift Flatbed (HH-SIS-7700)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="form_shipment_ref">Sendungs-Referenz / B/L:</label>
+              <div class="flex gap-2">
+                <input type="text" id="assign-shipment-ref" required value="SIS-2026-EXP-1049" class="w-full bg-[#0A0F1D] border border-[#1E293B] rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500 font-mono">
+                <button type="button" onclick="populateAssignRefFromRecent()" class="px-2.5 py-1 bg-[#131D31] hover:bg-[#1E2D4E] border border-[#1E293B] text-slate-300 text-xs rounded-lg transition" title="Aus letzter Sendung übernehmen">
+                  <i class="fa-solid fa-arrow-down-short-wide text-sky-400"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="form_pallets">Stellplätze (Pal):</label>
+                <input type="number" id="assign-pallets" required min="1" max="40" value="4" class="w-full bg-[#0A0F1D] border border-[#1E293B] rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500 font-mono">
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="form_weight">Bruttogewicht (kg):</label>
+                <input type="number" id="assign-weight" required min="10" step="10" value="2800" class="w-full bg-[#0A0F1D] border border-[#1E293B] rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500 font-mono">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-slate-300 mb-1" data-i18n="form_cargo_desc">Warenbeschreibung / Verpackung:</label>
+              <input type="text" id="assign-cargo-desc" value="HPE Seaworthy Export Crates (Maschinenteile)" class="w-full bg-[#0A0F1D] border border-[#1E293B] rounded-lg px-3 py-1.5 text-xs text-white focus:outline-none focus:border-blue-500">
+            </div>
+
+            <!-- Real-time BALM Feedback Alert Box -->
+            <div id="assign-feedback-box" class="hidden p-3 rounded-lg text-xs font-medium"></div>
+
+            <button type="submit" id="btn-submit-assignment" class="w-full py-2 px-4 rounded-lg bg-[#0284C7] hover:bg-[#0369A1] text-white font-semibold text-xs shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-route"></i> <span data-i18n="btn_confirm_dispatch">Sendung auf Tour disponieren</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 5: AUDIT-LEDGER & IT CONSOLE (§ 147 AO / GoBD / ATLAS 9.1) -->
   <div id="view-ledger" class="hidden flex-1 overflow-y-auto px-6 lg:px-8 py-5 w-full space-y-6">
     <!-- Top Header & Export Cockpit -->
     <div class="stage-card p-6 border border-[#1E293B] space-y-5">
@@ -3289,10 +3544,16 @@
             </h2>
           </div>
           <p class="text-sm text-slate-400 mt-1.5 leading-relaxed" data-i18n="ledger_subheading">
-            Lückenlose, kryptographisch gesiegelte Dokumentenprüfungshistorie für die deutsche Zollverwaltung, AEO-Sicherheitsaudits und mw1group ERP-Synchronisation.
+            Lückenlose, kryptographisch gesiegelte Dokumentenprüfungshistorie für die deutsche Zollverwaltung, AEO-Sicherheitsaudits und S-Group ERP-Synchronisation.
           </p>
         </div>
         <div class="flex items-center gap-2.5 flex-wrap">
+          <button onclick="downloadGobdCsv()" class="bg-[#131D31] hover:bg-[#1C2A45] border border-emerald-900/60 hover:border-emerald-500 text-emerald-300 px-3 py-1.5 rounded-lg transition font-semibold flex items-center gap-2 text-xs shadow-sm cursor-pointer" title="GoBD CSV-Protokoll direkt vom Server herunterladen">
+            <i class="fa-solid fa-cloud-arrow-down text-emerald-400"></i> <span data-i18n="ledger_btn_export_csv">GoBD CSV</span>
+          </button>
+          <button onclick="openCustomsCertModal()" class="bg-[#131D31] hover:bg-[#1C2A45] border border-emerald-900/60 hover:border-emerald-500 text-emerald-300 px-3 py-1.5 rounded-lg transition font-semibold flex items-center gap-2 text-xs shadow-sm cursor-pointer" title="Zoll-Audit-Zertifikat DIN A4 anzeigen">
+            <i class="fa-solid fa-stamp text-emerald-400"></i> <span data-i18n="ledger_btn_customs_cert">Zoll-Zertifikat (A4)</span>
+          </button>
           <button onclick="exportLedgerCsv()" class="bg-[#131D31] hover:bg-[#1C2A45] border border-[#1E293B] hover:border-emerald-500 text-emerald-300 px-3 py-1.5 rounded-lg transition font-semibold flex items-center gap-2 text-xs shadow-sm cursor-pointer">
             <i class="fa-solid fa-file-csv text-emerald-400"></i> <span data-i18n="ledger_btn_export_csv">CSV-Export</span>
           </button>
@@ -3309,6 +3570,28 @@
           </span>
         </div>
       </div>
+
+      <!-- Workspace Sub-View Switcher (Hick's Law: Table vs IT Console vs Combined) -->
+      <div class="flex items-center justify-between border-t border-[#1E293B] pt-3 flex-wrap gap-2">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider" data-i18n="ledger_workspace_label">Bereich:</span>
+          <button type="button" onclick="toggleLedgerView('table')" id="btn-ledger-view-table" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[#0284C7] text-white border border-[#38BDF8] shadow-sm transition cursor-pointer">
+            <i class="fa-solid fa-table-list"></i> <span data-i18n="ledger_view_table">Audit-Ledger (Tabelle)</span>
+          </button>
+          <button type="button" onclick="toggleLedgerView('it')" id="btn-ledger-view-it" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[#0A0F1D] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 transition cursor-pointer">
+            <i class="fa-solid fa-server text-purple-400"></i> <span data-i18n="ledger_view_it">IT-Konsole (C# / MS-SQL)</span>
+          </button>
+          <button type="button" onclick="toggleLedgerView('all')" id="btn-ledger-view-all" class="px-3 py-1 rounded-lg text-xs font-semibold bg-[#0A0F1D] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 transition cursor-pointer">
+            <i class="fa-solid fa-table-columns"></i> <span data-i18n="ledger_view_all">Kombinierte Ansicht</span>
+          </button>
+        </div>
+        <div class="text-xs text-slate-400 font-mono">
+          <span class="text-slate-500">STANDARDS:</span> <span class="text-slate-300 font-semibold">§ 147 AO · GoBD · ATLAS 9.1 · T-SQL</span>
+        </div>
+      </div>
+
+      <!-- TABLE SUB-VIEW CONTAINER -->
+      <div id="ledger-table-section" class="space-y-5">
 
       <!-- Executive KPI Triage Strip (4 Cards) -->
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -3502,31 +3785,32 @@
           </div>
         </div>
       </div>
+      <!-- END TABLE SUB-VIEW CONTAINER -->
+      </div>
 
     </div>
-  </div>
 
-  <!-- VIEW 5: IT CONSOLE -->
-  <div id="view-mssql" class="hidden flex-1 overflow-y-auto px-6 lg:px-8 py-5 w-full space-y-6">
-    <!-- Top Header Card -->
-    <div class="stage-card p-6 border border-[#1E293B] space-y-5">
+    <!-- SUB-VIEW 2: IT CONSOLE (C# / MS-SQL & S-GROUP ERP BRIDGE) -->
+    <div id="ledger-it-section" class="space-y-6 hidden">
+      <!-- Top Header Card -->
+      <div class="stage-card p-6 border border-[#1E293B] space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-4 border-b border-[#1E293B] pb-4">
         <div>
           <div class="flex items-center gap-2.5">
             <span class="w-2.5 h-2.5 rounded-full bg-purple-500 animate-pulse"></span>
             <h2 class="text-base font-bold uppercase text-white flex items-center gap-2">
-              <i class="fa-solid fa-server text-purple-400"></i> <span data-i18n="it_heading">Integrations-Architektur (C# / MS-SQL Server & myscm ERP)</span>
+              <i class="fa-solid fa-server text-purple-400"></i> <span data-i18n="it_heading">Integrations-Architektur (C# / MS-SQL Server & S-Group ERP)</span>
             </h2>
           </div>
           <p class="text-sm text-slate-400 mt-1.5 leading-relaxed" data-i18n="it_subheading">
-            Enterprise-Command-Bridge: Transact-SQL Schemata, C# / .NET 8 Client-Treiber, REST-APIs und Live-Staging-Puffer für die mw1group Systemlandschaft.
+            Enterprise-Command-Bridge: Transact-SQL Schemata, C# / .NET 8 Client-Treiber, REST-APIs und Live-Staging-Puffer für die Schäfer & SIS Interlogistik Systemlandschaft.
           </p>
         </div>
         <div class="flex items-center gap-2.5 flex-wrap">
           <button onclick="pingIntegrationBridge()" id="btn-it-ping" class="bg-[#131D31] hover:bg-[#1C2A45] border border-[#1E293B] hover:border-purple-500 text-purple-300 px-3 py-1.5 rounded-lg transition font-semibold flex items-center gap-2 text-xs shadow-sm cursor-pointer">
             <i class="fa-solid fa-network-wired text-purple-400"></i> <span data-i18n="it_ping_btn">Verbindung prüfen</span>
           </button>
-          <a href="/docs" target="_blank" class="bg-red-600 hover:bg-red-700 text-white px-3.5 py-1.5 rounded-lg transition font-semibold flex items-center gap-2 text-xs shadow-md">
+          <a href="/docs" target="_blank" class="bg-[#0284C7] hover:bg-[#0369A1] text-white px-3.5 py-1.5 rounded-lg transition font-semibold flex items-center gap-2 text-xs shadow-md">
             <i class="fa-solid fa-book-open"></i> <span data-i18n="it_swagger_btn">OpenAPI / Swagger Docs</span>
           </a>
         </div>
@@ -3538,7 +3822,7 @@
         <div class="flex flex-wrap items-center gap-2.5">
           <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-[#0E1626] border border-[#1E293B] text-slate-300 font-medium text-xs shadow-sm">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-            <span data-i18n="it_telemetry_gateway">RedLine Gateway: Online (:8000)</span>
+            <span data-i18n="it_telemetry_gateway">S-Group Gateway: Online (:8000)</span>
           </div>
           <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-[#0E1626] border border-[#1E293B] text-slate-300 font-medium text-xs shadow-sm">
             <i class="fa-solid fa-database text-blue-400 text-[11px]"></i>
@@ -3546,7 +3830,7 @@
           </div>
           <div class="flex items-center gap-2 px-3 py-1 rounded-full bg-[#0E1626] border border-[#1E293B] text-slate-300 font-medium text-xs shadow-sm">
             <i class="fa-solid fa-network-wired text-purple-400 text-[11px]"></i>
-            <span data-i18n="it_telemetry_bridge">myscm ERP Bridge: Verbunden</span>
+            <span data-i18n="it_telemetry_bridge">S-Group ERP Bridge: Verbunden</span>
           </div>
           <div id="it-ping-pill" class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-950/40 border border-emerald-800/60 text-emerald-300 font-semibold text-xs shadow-sm">
             <i class="fa-solid fa-chart-line text-[11px]"></i>
@@ -3562,7 +3846,7 @@
               Localhost
             </button>
             <button onclick="setItEnvironment('staging')" id="it-env-btn-staging" class="it-env-inactive px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
-              mw1 Staging
+              S-Group Staging
             </button>
             <button onclick="setItEnvironment('prod')" id="it-env-btn-prod" class="it-env-inactive px-3 py-1.5 rounded-md text-xs font-semibold transition cursor-pointer">
               Production
@@ -3594,7 +3878,7 @@
 
           <div id="it-sql-caption" class="text-[11px] text-slate-400 flex items-center gap-1.5 font-medium">
             <i class="fa-solid fa-circle-info text-blue-400"></i>
-            <span id="it-sql-caption-text" data-i18n="it_ddl_badge_single">T-SQL • Tabelle: dbo.myscm_Staging_Shipments • SHA256 & B/L Index</span>
+            <span id="it-sql-caption-text" data-i18n="it_ddl_badge_single">T-SQL • Tabelle: dbo.SIS_Staging_Shipments • SHA256 & B/L Index</span>
           </div>
 
           <div class="relative">
@@ -3631,7 +3915,7 @@
 
           <div id="it-client-caption" class="text-[11px] text-slate-400 flex items-center gap-1.5 font-medium">
             <i class="fa-solid fa-code text-emerald-400"></i>
-            <span id="it-client-caption-text">C# / ASP.NET myscm Driver • Target: <span id="it-client-base-url-label" class="text-emerald-400 font-semibold">http://localhost:8000</span></span>
+            <span id="it-client-caption-text">C# / ASP.NET S-Group Driver • Target: <span id="it-client-base-url-label" class="text-emerald-400 font-semibold">http://localhost:8000</span></span>
           </div>
 
           <div class="relative">
@@ -3647,7 +3931,7 @@
         <div>
           <h3 class="text-xs font-bold uppercase text-white flex items-center gap-2">
             <i class="fa-solid fa-database text-blue-400"></i>
-            <span data-i18n="it_staging_buffer_title">myscm Live-Staging-Puffer (MS-SQL Einspeisung)</span>
+            <span data-i18n="it_staging_buffer_title">S-Group Live-Staging-Puffer (MS-SQL Einspeisung)</span>
           </h3>
           <p class="text-[11px] text-slate-400 mt-1" data-i18n="it_staging_buffer_desc">
             Aktuelle Sendungen im Staging-Format vor dem automatischen Push in MS-SQL Server. Einschließlich 1-Klick T-SQL INSERT Export.
@@ -3678,14 +3962,16 @@
         </table>
       </div>
     </div>
+    <!-- END IT SUB-VIEW CONTAINER -->
+    </div>
   </div>
 
 
   <footer class="h-8 bg-[#0B1220] border-t border-[#1E293B] px-6 flex items-center justify-between text-xs text-slate-400 flex-shrink-0">
-    <div class="truncate">RedLine Gateway &copy; 2026 · Red Line Internationale Spedition GmbH & mw1group</div>
+    <div class="truncate">S-Group Gateway &copy; 2026 · Schäfer & SIS Interlogistik GmbH</div>
     <div class="flex items-center gap-2 text-slate-300 font-medium">
       <span class="h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
-      <span class="text-xs">ATLAS 9.1 & mw1 myscm Live</span>
+      <span class="text-xs">ATLAS 9.1 & S-Group ERP Live</span>
     </div>
   </footer>
 
@@ -3798,7 +4084,7 @@
             Revisionssicherer Prüfnachweis gemäß AO § 147 & GoBD Grundsätzen
           </div>
           <div class="text-[10px] text-slate-400">
-            Mandant: Red Line Internationale Spedition GmbH · mw1group (EORI: DE88219430)
+            Mandant: Schäfer & SIS Interlogistik GmbH (S-Group) · DE-SIS-8921 · Seehafen Hamburg (Unikai / CTA / Eurogate)
           </div>
         </div>
 
@@ -4177,7 +4463,7 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <span class="text-[11px] font-bold text-blue-400 uppercase tracking-wider" data-i18n="onboarding_badge">REDLINE GATEWAY - SYSTEM-EINRICHTUNG</span>
+              <span class="text-[11px] font-bold text-blue-400 uppercase tracking-wider" data-i18n="onboarding_badge">S-GROUP GATEWAY - SYSTEM-EINRICHTUNG</span>
               <span id="onboarding-step-indicator" class="px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800 text-[10px] font-bold">1 / 3</span>
             </div>
             <h3 id="onboarding-modal-title" class="text-sm font-bold text-white uppercase tracking-tight mt-0.5" data-i18n="onboarding_title_step1">1. ARBEITSSPRACHE WÄHLEN | LANGUAGE SELECTION</h3>
@@ -4391,6 +4677,6 @@
     </div>
   </div>
 
-  <script src="/static/js/app.js?v=202610160048"></script>
+  <script src="/static/js/app.js?v=202610190055"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@ from typing import Optional, List, Dict, Any
 from pydantic import BaseModel
 from fastapi import FastAPI, UploadFile, File, Form, HTTPException
 from fastapi.staticfiles import StaticFiles
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, HTMLResponse, Response
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.config import settings
@@ -13,7 +13,12 @@ from app.models.schemas import (
     ProcessedShipmentResponse,
     AuditReport,
     ExtractedDocument,
-    ThreeWayReconciliationResult
+    ThreeWayReconciliationResult,
+    FeederTour,
+    DispatchAssignmentRequest,
+    DispatchAssignmentResponse,
+    TelematicsCorridorResponse,
+    SupervisorOverrideRequest
 )
 from app.services.extractor import extract_freight_document
 from app.services.audit import run_deterministic_audit
@@ -33,15 +38,21 @@ from app.services.database import (
     save_shipment,
     override_shipment,
     get_recent_shipments,
-    get_dashboard_metrics
+    get_dashboard_metrics,
+    get_feeder_tours,
+    assign_to_feeder_tour,
+    get_telematics_corridor,
+    prune_telematics_older_than_90_days,
+    get_gobd_csv_content,
+    generate_customs_certificate_html
 )
 
 # Initialize database on startup
 init_db()
 
 app = FastAPI(
-    title="RedLine Gateway",
-    description="Freight document ingestion and customs compliance validation service for Red Line Internationale Spedition GmbH / mw1group",
+    title=settings.GATEWAY_NAME,
+    description=f"Freight document ingestion and customs compliance validation service for {settings.COMPANY_NAME} / {settings.PARTNER_NAME}",
     version="1.0.0"
 )
 
@@ -71,7 +82,10 @@ app.mount("/static", StaticFiles(directory=static_dir), name="static")
 def health_check():
     return {
         "status": "online",
-        "service": "RedLine Gateway",
+        "service": settings.GATEWAY_NAME,
+        "company": settings.COMPANY_NAME,
+        "partner": settings.PARTNER_NAME,
+        "port_hub": settings.PORT_HUB,
         "version": "1.0.0",
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat()
     }
@@ -88,7 +102,7 @@ def read_root():
                 "Expires": "0"
             }
         )
-    return {"message": "RedLine Gateway API Online", "docs": "/docs"}
+    return {"message": f"{settings.GATEWAY_NAME} API Online", "docs": "/docs"}
 
 @app.api_route("/favicon.ico", methods=["GET", "HEAD"])
 def favicon():
@@ -104,7 +118,7 @@ async def process_document(file: UploadFile = File(...)):
     - Stage 1: INGEST (SHA-256 Digest, File Persistence, MIME validation)
     - Stage 2: EXTRACT (Multimodal Vision Entity Extraction)
     - Stage 3: AUDIT (Deterministic Verification: ISO 6346, Weight Consistency, Line-Item Math)
-    - Stage 4: ROUTE (Clean -> myscm Staging, Exception -> Demurrage Quarantine)
+    - Stage 4: ROUTE (Clean -> S-Group Staging, Exception -> Demurrage Quarantine)
     - Stage 5: DISPATCH (Transact-SQL Generation for MS-SQL Server)
     """
     contents = await file.read()
@@ -136,7 +150,7 @@ async def process_document(file: UploadFile = File(...)):
     audit_report = run_deterministic_audit(extracted_doc)
     
     # Stage 4 & 5: Route & Dispatch (T-SQL Bridge for MS-SQL Server)
-    shipment_ref = f"RL-2026-EXP-{str(uuid.uuid4())[:8].upper()}"
+    shipment_ref = f"SIS-2026-EXP-{str(uuid.uuid4())[:8].upper()}"
     sql_insert = generate_mssql_insert(shipment_ref, extracted_doc, audit_report)
     
     # Record into Persistent Compliance Ledger
@@ -157,6 +171,18 @@ async def process_document(file: UploadFile = File(...)):
         audit_report=audit_report.model_dump()
     )
 
+    staging_payload = {
+        "ShipmentRef": shipment_ref,
+        "ContainerNumber": extracted_doc.container_number,
+        "GrossWeightKg": extracted_doc.gross_weight_kg,
+        "NetWeightKg": extracted_doc.net_weight_kg,
+        "TotalAmount": extracted_doc.total_amount,
+        "Currency": extracted_doc.currency,
+        "Incoterm": extracted_doc.incoterm,
+        "AuditStatus": audit_report.status,
+        "AtlasReady": audit_report.atlas_ready
+    }
+
     return ProcessedShipmentResponse(
         shipment_id=shipment_ref,
         sha256_hash=sha256_hash,
@@ -167,17 +193,8 @@ async def process_document(file: UploadFile = File(...)):
         audit_report=audit_report,
         mssql_schema_ready=True,
         mssql_insert_statement=sql_insert,
-        myscm_staging_payload={
-            "ShipmentRef": shipment_ref,
-            "ContainerNumber": extracted_doc.container_number,
-            "GrossWeightKg": extracted_doc.gross_weight_kg,
-            "NetWeightKg": extracted_doc.net_weight_kg,
-            "TotalAmount": extracted_doc.total_amount,
-            "Currency": extracted_doc.currency,
-            "Incoterm": extracted_doc.incoterm,
-            "AuditStatus": audit_report.status,
-            "AtlasReady": audit_report.atlas_ready
-        }
+        myscm_staging_payload=staging_payload,
+        sgroup_staging_payload=staging_payload
     )
 
 # Canonical sample extraction cache to ensure instant, reliable loading without repeated external API quota throttling
@@ -198,7 +215,8 @@ def get_or_load_sample_extraction(sample_name: str, bytes_data: bytes) -> Extrac
     if target_type:
         try:
             import sqlite3, json
-            conn = sqlite3.connect("redline_gateway.db")
+            db_path = settings.DATABASE_URL.replace("sqlite:///./", "").replace("sqlite:///", "")
+            conn = sqlite3.connect(db_path)
             c = conn.cursor()
             c.execute("SELECT extracted_json FROM processed_shipments WHERE document_type = ? AND extracted_json IS NOT NULL ORDER BY id DESC LIMIT 1", (target_type,))
             row = c.fetchone()
@@ -243,7 +261,7 @@ def process_preloaded_sample(sample_name: str):
 
     extracted_doc = get_or_load_sample_extraction(sample_name, bytes_data)
     audit_report = run_deterministic_audit(extracted_doc)
-    shipment_ref = f"RL-2026-EXP-{str(uuid.uuid4())[:8].upper()}"
+    shipment_ref = f"SIS-2026-EXP-{str(uuid.uuid4())[:8].upper()}"
     sql_insert = generate_mssql_insert(shipment_ref, extracted_doc, audit_report)
 
     save_shipment(
@@ -263,6 +281,18 @@ def process_preloaded_sample(sample_name: str):
         audit_report=audit_report.model_dump()
     )
 
+    staging_payload = {
+        "ShipmentRef": shipment_ref,
+        "ContainerNumber": extracted_doc.container_number,
+        "GrossWeightKg": extracted_doc.gross_weight_kg,
+        "NetWeightKg": extracted_doc.net_weight_kg,
+        "TotalAmount": extracted_doc.total_amount,
+        "Currency": extracted_doc.currency,
+        "Incoterm": extracted_doc.incoterm,
+        "AuditStatus": audit_report.status,
+        "AtlasReady": audit_report.atlas_ready
+    }
+
     return ProcessedShipmentResponse(
         shipment_id=shipment_ref,
         sha256_hash=sha256_hash,
@@ -273,17 +303,8 @@ def process_preloaded_sample(sample_name: str):
         audit_report=audit_report,
         mssql_schema_ready=True,
         mssql_insert_statement=sql_insert,
-        myscm_staging_payload={
-            "ShipmentRef": shipment_ref,
-            "ContainerNumber": extracted_doc.container_number,
-            "GrossWeightKg": extracted_doc.gross_weight_kg,
-            "NetWeightKg": extracted_doc.net_weight_kg,
-            "TotalAmount": extracted_doc.total_amount,
-            "Currency": extracted_doc.currency,
-            "Incoterm": extracted_doc.incoterm,
-            "AuditStatus": audit_report.status,
-            "AtlasReady": audit_report.atlas_ready
-        }
+        myscm_staging_payload=staging_payload,
+        sgroup_staging_payload=staging_payload
     )
 
 @app.post("/api/v1/reconcile-simulation", response_model=ThreeWayReconciliationResult)
@@ -428,7 +449,7 @@ async def reconcile_live_documents(
 
     result = reconcile_documents(inv_doc, bol_doc, pl_doc, preview_urls=preview_urls, lang=lang)
 
-    shipment_ref = f"RL-REC-{str(uuid.uuid4())[:8].upper()}"
+    shipment_ref = f"SIS-REC-{str(uuid.uuid4())[:8].upper()}"
     container_no = (bol_doc.container_number if bol_doc else None) or (pl_doc.container_number if pl_doc else None)
     shipper = (bol_doc.shipper if bol_doc else None) or (inv_doc.shipper if inv_doc else None)
     consignee = (bol_doc.consignee if bol_doc else None) or (inv_doc.consignee if inv_doc else None)
@@ -521,20 +542,16 @@ def get_integration_health():
         "gateway": "FastAPI 0.115",
         "port": settings.PORT,
         "database": "MS-SQL Server 2022 Compatible",
-        "bridge": "mw1 myscm Active Staging",
+        "bridge": "S-Group ERP / ATLAS 9.1 Active Staging",
         "latency_ms": 14,
         "environment": os.getenv("ENVIRONMENT", "production"),
         "timestamp": datetime.datetime.now(datetime.timezone.utc).isoformat()
     }
 
-class QuarantineOverrideRequest(BaseModel):
-    shipment_ref: str
-    reason: str
-    operator: Optional[str] = "Lead Dispatcher"
-
 @app.post("/api/v1/quarantine/override")
-def post_quarantine_override(req: QuarantineOverrideRequest):
-    success = override_shipment(req.shipment_ref, req.reason, req.operator or "Lead Dispatcher")
+def post_quarantine_override(req: SupervisorOverrideRequest):
+    operator = req.supervisor_id or "disponent@schaefer-sis.de"
+    success = override_shipment(req.shipment_ref, req.justification, operator)
     if not success:
         raise HTTPException(status_code=404, detail="Shipment reference not found")
     return {
@@ -543,4 +560,77 @@ def post_quarantine_override(req: QuarantineOverrideRequest):
         "audit_status": "OVERRIDDEN_RELEASED",
         "metrics": get_dashboard_metrics()
     }
+
+# ==============================================================================
+# S-GROUP DISPATCH, FEEDER FLEET & BALM CAPACITY ENDPOINTS (TAB 4)
+# ==============================================================================
+
+@app.get("/api/v1/dispatch/tours", response_model=List[Dict[str, Any]])
+def get_tours():
+    """Returns the live seaport feeder fleet tours with capacities and driver pseudonyms."""
+    return get_feeder_tours()
+
+@app.post("/api/v1/dispatch/assign", response_model=DispatchAssignmentResponse)
+def post_dispatch_assignment(req: DispatchAssignmentRequest):
+    """
+    Enforces BALM / StVZO legal axle and payload limits:
+    Rejects assignments exceeding 34-pallet or 24-tonne limits before confirmation.
+    """
+    res = assign_to_feeder_tour(
+        tour_id=req.tour_id,
+        shipment_ref=req.shipment_ref,
+        pallets=req.pallets,
+        weight_kg=req.weight_kg,
+        cargo_desc=req.cargo_description
+    )
+    if not res["success"] and not res.get("balm_compliant", True):
+        # We return the response with 200/400 containing clear warning
+        return DispatchAssignmentResponse(**res)
+    return DispatchAssignmentResponse(**res)
+
+@app.get("/api/v1/telematics/corridor", response_model=Dict[str, Any])
+def get_corridor_telematics():
+    """
+    Returns sovereign vector GIS waypoints along the A7/A5 German freight corridor.
+    Zero third-party trackers, zero cookies, zero US cloud leaks.
+    """
+    return get_telematics_corridor()
+
+@app.post("/api/v1/compliance/prune")
+def post_compliance_prune():
+    """
+    DSGVO Art. 5 (1) e / Works Council (Betriebsrat) Compliance:
+    Prunes high-frequency GPS telematics older than 90 days while preserving macro business milestones.
+    """
+    pruned_count = prune_telematics_older_than_90_days()
+    return {
+        "status": "SUCCESS",
+        "legal_basis": "DSGVO Art. 5 (1) e / Art. 17 & Betriebsrat Telematikvereinbarung",
+        "records_pruned": pruned_count,
+        "storage_retention_days": 90,
+        "audit_stamp": datetime.datetime.now(datetime.timezone.utc).isoformat()
+    }
+
+# ==============================================================================
+# S-GROUP AUDIT-LEDGER & GOBD EXPORT ENDPOINTS (TAB 5)
+# ==============================================================================
+
+@app.get("/api/v1/export/ledger.csv")
+def export_gobd_csv():
+    """Streams a GoBD-compliant CSV with UTF-8 BOM and cryptographic SHA-256 signatures."""
+    csv_content = get_gobd_csv_content()
+    now_str = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d_%H%M%S")
+    return Response(
+        content=csv_content,
+        media_type="text/csv; charset=utf-8",
+        headers={
+            "Content-Disposition": f"attachment; filename=SGroup_GoBD_Audit_Ledger_{now_str}.csv"
+        }
+    )
+
+@app.get("/api/v1/certificate/{shipment_ref}", response_class=HTMLResponse)
+def get_customs_certificate(shipment_ref: str):
+    """Generates a standalone, printable DIN A4 ATLAS 9.1 Customs Clearance Certificate."""
+    html = generate_customs_certificate_html(shipment_ref)
+    return HTMLResponse(content=html)
 

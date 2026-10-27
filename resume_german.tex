@@ -1,0 +1,170 @@
+\RequirePackage{cmap} % Pre-loads Unicode CMap tables for 100% clean ATS text extraction
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[a4paper,top=0.60cm,bottom=0.75cm,left=1.10cm,right=1.10cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter} % Authoritative executive typeface with strong strokes; eliminates thin serif glitches
+\input{glyphtounicode}
+\pdfgentounicode=1
+\ifdefined\pdfinterwordspaceon
+  \pdfinterwordspaceon % Forces pdfTeX to emit genuine ASCII 32 space characters
+\fi
+
+\usepackage{graphicx}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+% Authoritative German executive navy, charcoal body text, and subtle rule gray
+\definecolor{primary}{HTML}{0F2942}
+\definecolor{textdark}{HTML}{222222}
+\definecolor{rulecolor}{HTML}{D0D7DE}
+\definecolor{gray}{HTML}{555555}
+
+\hypersetup{
+    colorlinks=true,
+    urlcolor=primary,
+    linkcolor=primary
+}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+
+% Section Titles: Distinct visual hierarchy (large, bold primary color) with balanced padding
+\titleformat{\section}
+  {\large\bfseries\color{primary}}
+  {}
+  {0em}
+  {}
+  [\vspace{2.0pt}\titlerule\vspace{3.0pt}]
+
+\titlespacing*{\section}{0pt}{6.5pt}{3.0pt}
+
+\setlist[itemize]{
+    leftmargin=1.15em,
+    labelsep=0.35em,
+    itemsep=1.8pt,
+    topsep=1.8pt,
+    parsep=0pt,
+    partopsep=0pt
+}
+
+\begin{document}
+
+%=============================================================================
+% Header: German Lebenslauf Standard (Personal Data + Professional Headshot)
+%=============================================================================
+\noindent
+\begin{minipage}[t]{0.77\textwidth}
+    \vspace{0pt}
+    {\LARGE \textbf{\color{primary}ALLEN FLETCHER}}\\[3.5pt]
+    {\small \textbf{Aspiring AI Solutions \& Integration Engineer} \ $\cdot$ \ M.Tech in Artificial Intelligence}\\[5.0pt]
+    {\small
+    \textbf{Born:} 15.10.2002 \ $\cdot$ \ \textbf{Nationality:} Indian \ $\cdot$ \ \textbf{Location:} Kerala, India (Relocating by Q1 2027)\\[4.0pt]
+    +91 8281448552 \ $\cdot$ \ \href{mailto:allensimeonfletcher@gmail.com}{allensimeonfletcher@gmail.com} \ $\cdot$ \ \href{https://linkedin.com/in/allen-fletcher}{LinkedIn} \ $\cdot$ \ \href{https://github.com/AllenFletcherAI}{GitHub}\\[4.0pt]
+    \textbf{Work Authorization:} Eligible for German EU Blue Card (\S18g STEM) \& Fast-Track (\S81a)}
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.21\textwidth}
+    \vspace{0pt}
+    \raggedleft
+    \fboxsep=0pt
+    \fboxrule=0.5pt
+    \IfFileExists{headshot.jpg}{%
+        \fcolorbox{rulecolor}{white}{\includegraphics[width=2.5cm,height=3.1cm,keepaspectratio]{headshot.jpg}}%
+    }{%
+        \fcolorbox{rulecolor}{white}{%
+            \begin{minipage}[c][3.1cm][c]{2.5cm}
+                \centering \footnotesize \color{gray}
+                \textit{Photo:}\\
+                \texttt{headshot.jpg}
+            \end{minipage}%
+        }%
+    }
+\end{minipage}
+
+\vspace{1pt}
+
+%=============================================================================
+% Executive Profile (Strictly 3 Full Lines - Zero Orphan Lines)
+%=============================================================================
+\section{Executive Profile}
+
+Aspiring Solutions and Integration Engineer with an Integrated M.Tech in AI from an Anabin H+ university. Builds deterministic validation engines, webhook ingestion, and enterprise staging pipelines connecting multimodal AI with relational databases (PostgreSQL, T-SQL). Relocating to Germany via pre-cleared EU Blue Card fast-track.
+
+%=============================================================================
+% Technical Competencies (Strictly 1 Clean Line Per Category - Zero Wraps)
+%=============================================================================
+\section{Technical Competencies}
+
+\textbf{APIs \& Webhooks:} RESTful Architecture, Webhook Ingestion, FastAPI, Pydantic, JSON Schema, OpenAPI \\[1.8pt]
+\textbf{Data \& Staging:} PostgreSQL, Transact-SQL (T-SQL) Staging, SQLite, Relational Modeling, ACID Rules, Docker \\[1.8pt]
+\textbf{Verification \& Logic:} Algorithmic Checksums (ISO 6346 Modulo-11), Arithmetic Cross-Sums, Quarantine Gates \\[1.8pt]
+\textbf{Compliance \& Law:} GoBD \S147 AO Audit Trails, German Commercial Code (\S412 HGB), ADSp 2017 Terms, GDPR
+
+%=============================================================================
+% Practical Experience & Systems Projects (Flagship Platform: HAULITZ)
+%=============================================================================
+\section{Practical Experience \& Systems Projects}
+
+\noindent \textbf{Enterprise Data Ingestion \& Verification Gateway (Haulitz)} \hfill \href{https://haulitz.pages.dev}{\small [Live Demo]} $\cdot$ \href{https://github.com/AllenFletcherAI/Haulitz}{\small [GitHub]} \\
+\textit{Core Stack: Python (FastAPI), PostgreSQL, Docker, Cloudflare Edge, Pydantic, T-SQL}
+\begin{itemize}
+    \item Architected high-throughput REST webhook ingestion and an edge-rendered gateway on Cloudflare, processing unstructured business records into verified, schema-compliant JSON payloads in under 2 seconds.
+    \item Engineered deterministic verification gates checking extracted entities against strict mathematical rules, enforcing ISO 6346 Modulo-11 container checksums and line-item arithmetic cross-sums.
+    \item Built a cross-document reconciliation engine matching invoices against packing lists, automatically detecting billing variances, tax mismatches, and generating exception notices under ADSp 2017 / \S412 HGB.
+    \item Designed an exception staging buffer that isolates schema violations in a quarantine state, paired with a side-by-side inspection console providing real-time visual error tagging and operator override logs.
+    \item Built automated staging pipelines generating parameterized T-SQL scripts for MS-SQL and SAP, backed by an immutable GoBD \S147 AO audit trail with sequential SHA-256 cryptographic seal chains.
+\end{itemize}
+
+%=============================================================================
+% Education & Statutory Parity (The Legal Anchor for the EU Blue Card)
+%=============================================================================
+\section{Education \& Statutory Parity}
+
+\noindent \textbf{Vellore Institute of Technology (VIT)} \hfill \textbf{Bhopal, India} \\
+\textit{Integrated Master of Technology (M.Tech) in Artificial Intelligence} \hfill \textit{Oct 2021 -- Oct 2026}
+\begin{itemize}
+    \item \textbf{Program Classification:} 5-Year Full-Time Integrated Master's Degree (Consecutive B.Tech + M.Tech in AI).
+    \item \textbf{German Statutory Recognition:} University rated \textbf{H+} on Anabin; degree certified as \textbf{Consecutive Master (\textit{Entspricht Magister})}, fulfilling all statutory criteria for the German EU Blue Card (\S18g STEM).
+    \item \textbf{Master's Capstone Project:} \textit{A Functional Taxonomy of Prompt Engineering for Large Language Models} (Evaluation and comparative analysis of prompt structuring patterns across open-source LLMs).
+\end{itemize}
+
+%=============================================================================
+% Target Roles & Core Value Proposition (High-Agency & Orator Strengths)
+%=============================================================================
+\section{Target Roles \& Core Value Proposition}
+
+\noindent \textbf{Target Focus:} Solutions Engineer \ $\cdot$ \ Integrations Engineer \ $\cdot$ \ Founder's Associate (Technical Operations)
+\begin{itemize}
+    \item \textbf{Technical Scoping \& Stakeholder Communication:} Natural verbal communicator; translates operational business requirements into schema-governed integration specs, bridging executive workflows with technical implementation.
+    \item \textbf{High-Agency Execution \& Value Creation:} Focused on commercial impact over theoretical complexity; rapidly prototypes working solutions, eliminates manual data bottlenecks, and enforces regulatory audit standards.
+\end{itemize}
+
+%=============================================================================
+% Languages, Interests & Formal Closing Declaration (German Standard)
+%=============================================================================
+\section{Languages, Interests \& Declaration}
+
+\textbf{Languages (CEFR):} German (Basic, Actively Learning), English (Fluent), Hindi (Fluent), Malayalam (Native) \\[1.8pt]
+\textbf{Interests \& Activities:} Football (University Team Captain), Violin (ABRSM Grade 3), Chess, Open-Source Contributions
+
+\vspace{12.0pt}
+
+% Official German Lebenslauf Closing: Ort, Datum & Unterschrift
+\noindent
+\begin{minipage}[t]{0.50\textwidth}
+    \small \color{textdark}
+    Trivandrum, 3rd October 2026
+\end{minipage}%
+\hfill
+\begin{minipage}[t]{0.45\textwidth}
+    \small \raggedleft \color{textdark}
+    \textit{Allen Fletcher}
+\end{minipage}
+
+\end{document}

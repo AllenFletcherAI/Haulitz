@@ -8,16 +8,16 @@ def sql_escape(val: str) -> str:
 def generate_mssql_ddl() -> str:
     """
     Returns the exact T-SQL table definition script for MS-SQL Server.
+    Target: Schäfer & SIS Interlogistik ERP Staging.
     """
     return """-- ==========================================================
--- RedLine Gateway -> mw1 myscm Staging Schema
--- Author: Allen Fletcher (Data Automation Specialist)
--- Target System: Microsoft SQL Server 2019/2022 (mw1 ERP)
+-- S-Group Gateway -> Schäfer & SIS Interlogistik ERP Staging
+-- System: Microsoft SQL Server 2019/2022 (S-Group ERP / ATLAS 9.1)
 -- ==========================================================
 
-IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'myscm_Staging_Shipments')
+IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'SIS_Staging_Shipments')
 BEGIN
-    CREATE TABLE [dbo].[myscm_Staging_Shipments] (
+    CREATE TABLE [dbo].[SIS_Staging_Shipments] (
         [StagingID] INT IDENTITY(1,1) PRIMARY KEY,
         [ShipmentRef] NVARCHAR(50) NOT NULL,
         [ContainerNumber] NVARCHAR(11) NULL,
@@ -38,8 +38,8 @@ BEGIN
         [IngestedAtUtc] DATETIME2 DEFAULT SYSUTCDATETIME()
     );
 
-    CREATE INDEX IX_Staging_Container ON [dbo].[myscm_Staging_Shipments] ([ContainerNumber]);
-    CREATE INDEX IX_Staging_Status ON [dbo].[myscm_Staging_Shipments] ([AuditStatus]);
+    CREATE INDEX IX_SIS_Staging_Container ON [dbo].[SIS_Staging_Shipments] ([ContainerNumber]);
+    CREATE INDEX IX_SIS_Staging_Status ON [dbo].[SIS_Staging_Shipments] ([AuditStatus]);
 END;
 """
 
@@ -68,7 +68,7 @@ def generate_mssql_insert(shipment_ref: str, doc: ExtractedDocument, audit: Audi
     if audit.status != "VERIFIED_CLEAN":
         header_comment = f"-- [QUARANTINE HOLD]: {audit.quarantine_reason or 'Audit failed'}\n"
 
-    return f"""{header_comment}INSERT INTO [dbo].[myscm_Staging_Shipments] (
+    return f"""{header_comment}INSERT INTO [dbo].[SIS_Staging_Shipments] (
     [ShipmentRef], [ContainerNumber], [SealNumber],
     [GrossWeightKg], [NetWeightKg], [TotalPackages], [PackageType],
     [InvoiceTotal], [CurrencyCode], [Incoterm],
@@ -87,15 +87,13 @@ def generate_reconcile_mssql_ddl() -> str:
     Returns the exact T-SQL table definition script for 3-Way Reconciliation Triad.
     """
     return """-- ==========================================================
--- RedLine Gateway -> mw1 myscm 3-Way Cross-Audit Schema
--- Author: Allen Fletcher (Data Automation Specialist)
--- Target System: Microsoft SQL Server 2019/2022 (mw1 ERP)
+-- S-Group Gateway -> Schäfer & SIS Interlogistik 3-Way Cross-Audit Schema
 -- Compliance: German ATLAS 9.1 & ADSp 2017 (§ 50 kg Tara)
 -- ==========================================================
 
-IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'myscm_Reconciliation_Ledger')
+IF NOT EXISTS (SELECT * FROM sys.tables WHERE name = 'SIS_Staging_ReconciliationTriad')
 BEGIN
-    CREATE TABLE [dbo].[myscm_Reconciliation_Ledger] (
+    CREATE TABLE [dbo].[SIS_Staging_ReconciliationTriad] (
         [AuditID] INT IDENTITY(1,1) PRIMARY KEY,
         [ShipmentRef] NVARCHAR(50) NOT NULL UNIQUE,
         [ContainerNumber] NVARCHAR(11) NULL,
@@ -111,7 +109,7 @@ BEGIN
         [ReconciledAtUtc] DATETIME2 DEFAULT SYSUTCDATETIME()
     );
 
-    CREATE TABLE [dbo].[myscm_Reconciliation_Discrepancies] (
+    CREATE TABLE [dbo].[SIS_Staging_ReconciliationDiscrepancies] (
         [DiscrepancyID] INT IDENTITY(1,1) PRIMARY KEY,
         [ShipmentRef] NVARCHAR(50) NOT NULL,
         [FieldName] NVARCHAR(100) NOT NULL,
@@ -122,9 +120,9 @@ BEGIN
         [IsMatch] BIT NOT NULL
     );
 
-    CREATE INDEX IX_Rec_ShipmentRef ON [dbo].[myscm_Reconciliation_Ledger] ([ShipmentRef]);
-    CREATE INDEX IX_Rec_Status ON [dbo].[myscm_Reconciliation_Ledger] ([OverallStatus]);
-    CREATE INDEX IX_Rec_Container ON [dbo].[myscm_Reconciliation_Ledger] ([ContainerNumber]);
+    CREATE INDEX IX_SIS_Rec_ShipmentRef ON [dbo].[SIS_Staging_ReconciliationTriad] ([ShipmentRef]);
+    CREATE INDEX IX_SIS_Rec_Status ON [dbo].[SIS_Staging_ReconciliationTriad] ([OverallStatus]);
+    CREATE INDEX IX_SIS_Rec_Container ON [dbo].[SIS_Staging_ReconciliationTriad] ([ContainerNumber]);
 END;
 """
 
@@ -134,29 +132,31 @@ def generate_csharp_snippet(api_url: str) -> str:
     """
     return f"""// ==========================================================
 // C# / ASP.NET Client Integration Snippet (.NET 8)
-// mw1 Logistikzentrum GmbH ERP Service
+// Schäfer & SIS Interlogistik GmbH (S-Group Gateway)
 // ==========================================================
 using System.Net.Http.Json;
 
-public class RedLineGatewayClient
+namespace SGroup.Gateway.Client;
+
+public class SGroupGatewayClient
 {{
     private readonly HttpClient _client;
 
-    public RedLineGatewayClient(HttpClient client)
+    public SGroupGatewayClient(HttpClient client)
     {{
         _client = client;
         _client.BaseAddress = new Uri("{api_url}");
     }}
 
     // 1. Single Document Ingestion (Vision OCR + Deterministic Audit)
-    public async Task<RedLineStagingResponse> IngestDocumentAsync(byte[] fileBytes, string fileName)
+    public async Task<SGroupStagingResponse> IngestDocumentAsync(byte[] fileBytes, string fileName)
     {{
         using var content = new MultipartFormDataContent();
         content.Add(new ByteArrayContent(fileBytes), "file", fileName);
 
         var response = await _client.PostAsync("/api/v1/documents/process", content);
         response.EnsureSuccessStatusCode();
-        return await response.Content.ReadFromJsonAsync<RedLineStagingResponse>();
+        return await response.Content.ReadFromJsonAsync<SGroupStagingResponse>();
     }}
 
     // 2. 3-Way Dossier Cross-Reconciliation (B/L + Invoice + Packing List)
@@ -181,7 +181,8 @@ def generate_curl_snippet(api_url: str) -> str:
     Provides standard cURL terminal snippets.
     """
     return f"""# ==========================================================
-# RedLine Gateway CLI / Terminal Ingestion (cURL)
+# S-Group Gateway CLI / Terminal Ingestion (cURL)
+# Schäfer & SIS Interlogistik GmbH
 # ==========================================================
 
 # 1. Single Freight Document Process (Waybill, Invoice, or Packing List)
@@ -197,7 +198,7 @@ curl -X POST "{api_url}/api/v1/reconcile-live" \\
      -F "packing_list_file=@/path/to/packing_list.pdf"
 
 # 3. Health & Gateway Diagnostics Check
-curl -X GET "{api_url}/api/v1/metrics"
+curl -X GET "{api_url}/health"
 """
 
 def generate_python_snippet(api_url: str) -> str:
@@ -206,7 +207,7 @@ def generate_python_snippet(api_url: str) -> str:
     """
     return f"""# ==========================================================
 # Python Integration Snippet (Requests / Celery Queue Worker)
-# mw1 Automated Dispatching Integration
+# Schäfer & SIS Interlogistik Automated Seaport Integration
 # ==========================================================
 import requests
 
@@ -246,18 +247,18 @@ def generate_webhook_snippet() -> str:
     """
     return """// ==========================================================
 // Webhook Event Stream Notification Schemas
-// Dispatched on Pipeline Completion to mw1 myscm ERP
+// Dispatched on Pipeline Completion to S-Group ERP
 // ==========================================================
 
 // Event 1: Shipment Pre-Cleared (ATLAS 9.1 & ADSp 2017 Compliant)
 {
   "event": "shipment.customs_precleared",
-  "timestamp_utc": "2026-10-13T16:25:00Z",
-  "shipment_ref": "RL-REC-8F12B9A1",
-  "container_number": "MNBU3147540",
-  "gross_weight_kg": 18450.00,
-  "net_weight_kg": 16200.00,
-  "customs_value_eur": 48200.00,
+  "timestamp_utc": "2026-10-18T10:30:00Z",
+  "shipment_ref": "SIS-REC-1049",
+  "container_number": "MSKU2264800",
+  "gross_weight_kg": 24500.00,
+  "net_weight_kg": 22100.00,
+  "customs_value_eur": 184200.00,
   "incoterm": "CIF",
   "audit_status": "VERIFIED_CLEAN",
   "atlas_ready": true,
@@ -267,8 +268,8 @@ def generate_webhook_snippet() -> str:
 // Event 2: Demurrage Quarantine Hold (Variance Exceeded)
 {
   "event": "shipment.quarantine_hold",
-  "timestamp_utc": "2026-10-13T16:25:00Z",
-  "shipment_ref": "RL-REC-3C72A09B",
+  "timestamp_utc": "2026-10-18T11:15:00Z",
+  "shipment_ref": "SIS-REC-1051",
   "container_number": "MSCU7821940",
   "demurrage_risk_detected": true,
   "estimated_liability_eur": 1250.00,

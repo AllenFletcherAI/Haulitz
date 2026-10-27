@@ -82,4 +82,58 @@ class ProcessedShipmentResponse(BaseModel):
     audit_report: AuditReport
     mssql_schema_ready: bool
     mssql_insert_statement: str
-    myscm_staging_payload: Dict[str, Any]
+    myscm_staging_payload: Optional[Dict[str, Any]] = None
+    sgroup_staging_payload: Optional[Dict[str, Any]] = None
+
+class FeederTour(BaseModel):
+    tour_id: str
+    vehicle_type: str = Field(description="e.g. Mega-Trailer 40t, Swap-Body Motorwagen, Container Chassis")
+    vehicle_plate: str
+    driver_pseudonym: str = Field(description="Art. 5 GDPR Pseudonymized ID, e.g. DRV-HAM-491")
+    route_corridor: str = Field(description="e.g. A7 North: Hamburg CTA -> Hannover Hub")
+    max_pallets: int = 34
+    allocated_pallets: int = 0
+    max_payload_kg: float = 24000.0
+    allocated_payload_kg: float = 0.0
+    status: str = Field(description="DISPATCHED, IN_LOADING, PLANNED, COMPLETED")
+    assigned_shipments: List[str] = Field(default_factory=list)
+
+class DispatchAssignmentRequest(BaseModel):
+    tour_id: str
+    shipment_ref: str
+    pallets: int = Field(default=1, ge=1)
+    weight_kg: float = Field(default=1000.0, ge=1.0)
+    cargo_description: str = Field(default="Industrial Freight / General Cargo")
+
+class DispatchAssignmentResponse(BaseModel):
+    success: bool
+    message: str
+    tour_id: str
+    pallet_utilization_pct: float
+    payload_utilization_pct: float
+    balm_compliant: bool
+    warning: Optional[str] = None
+
+class TelematicsWaypoint(BaseModel):
+    location_name: str
+    corridor: str
+    latitude: float
+    longitude: float
+    svg_x: float
+    svg_y: float
+    status: str
+    timestamp: str
+
+class TelematicsCorridorResponse(BaseModel):
+    corridor_name: str
+    projection: str = "ETRS89 / WGS-84"
+    active_vehicles: int
+    waypoints: List[TelematicsWaypoint]
+    gdpr_storage_limit_days: int = 90
+    records_pruned_last_run: int = 0
+
+class SupervisorOverrideRequest(BaseModel):
+    shipment_ref: str
+    supervisor_id: str = Field(default="disponent@schaefer-sis.de")
+    justification: str = Field(min_length=10, description="Mandatory legal / operational reason under GoBD")
+

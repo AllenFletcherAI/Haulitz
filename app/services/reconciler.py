@@ -161,34 +161,36 @@ def reconcile_documents(
 
     is_perfect = (len(discrepancies) == 0)
 
-    # Pre-formulate professional Discrepancy Memo (No AI slashes //, clean human typography)
+    # Pre-formulate professional Discrepancy Memo (ADSp 2017 & § 412 HGB)
     ref_container = (bol.container_number if bol else None) or (packing_list.container_number if packing_list else None) or "SHIPMENT-REF"
     if is_perfect:
         if is_en:
-            memo_text = f"REDLINE GATEWAY - 3-WAY RECONCILIATION VERIFIED\nContainer: {ref_container}\nAll freight documents match 100%. Pre-cleared for ATLAS 9.1 and mw1 myscm dispatch."
+            memo_text = f"S-GROUP GATEWAY - 3-WAY RECONCILIATION VERIFIED\nContainer: {ref_container}\nAll freight documents match 100%. Pre-cleared for ATLAS 9.1 and S-Group ERP dispatch."
         else:
-            memo_text = f"REDLINE GATEWAY - 3-WEGE-ABGLEICH BESTANDEN\nContainer: {ref_container}\nAlle Frachtpapiere stimmen zu 100% überein. Freigegeben für ATLAS 9.1 und mw1 myscm."
+            memo_text = f"S-GROUP GATEWAY - 3-WEGE-ABGLEICH BESTANDEN\nContainer: {ref_container}\nAlle Frachtpapiere stimmen zu 100% überein. Freigegeben für ATLAS 9.1 und S-Group ERP."
     else:
         if is_en:
             memo_text = (
-                f"DISCREPANCY NOTICE (Red Line / mw1group)\n"
+                f"DISCREPANCY NOTICE (Schäfer & SIS Interlogistik GmbH / S-Group)\n"
                 f"Reference: Container {ref_container} - 3-Way Cross-Audit\n"
-                f"Status: QUARANTINE HOLD (Demurrage risk averted: {demurrage_prevented:,.2f} EUR)\n\n"
+                f"Status: QUARANTINE HOLD (Demurrage risk averted: {demurrage_prevented:,.2f} EUR)\n"
+                f"Standard: ADSp 2017 Section 19 & § 412 HGB (Port of Hamburg Seaport Clearance)\n\n"
                 f"Identified discrepancies between freight documents:\n" +
                 "\n".join(f"  • {d}" for d in discrepancies) +
                 f"\n\nImmediate action required:\n"
-                f"Please submit an amended copy of the packing list or waybill immediately to prevent terminal demurrage fees upon vessel arrival."
+                f"Please submit an amended copy of the packing list or waybill immediately to prevent terminal demurrage fees upon vessel arrival at Port of Hamburg."
             )
         else:
             memo_text = (
-                f"SPEDITIONS-BEANSTANDUNG (Red Line / mw1group)\n"
-                f"Bezug: Container {ref_container} - Transportabgleich\n"
-                f"Status: QUARANTÄNE-HOLD (Standgeld-Risiko abgewendet: {demurrage_prevented:,.2f} EUR)\n\n"
+                f"SPEDITIONS-BEANSTANDUNG (Schäfer & SIS Interlogistik GmbH / S-Group)\n"
+                f"Bezug: Container {ref_container} - 3-Wege-Transportabgleich\n"
+                f"Status: QUARANTÄNE-HOLD (Standgeld-Risiko abgewendet: {demurrage_prevented:,.2f} EUR)\n"
+                f"Rechtsgrundlage: ADSp 2017 Ziff. 19 & § 412 HGB (Zollhafen Hamburg Abfertigung)\n\n"
                 f"Festgestellte Abweichungen zwischen Frachtpapieren:\n" +
                 "\n".join(f"  • {d}" for d in discrepancies) +
                 f"\n\nSofortmaßnahme erforderlich:\n"
                 f"Bitte reichen Sie umgehend eine korrigierte Ausfertigung der Packliste bzw. des Frachtbriefs ein, "
-                f"um Standgelder (Demurrage & Detention) bei Schiffsankunft zu verhindern."
+                f"um Standgelder (Demurrage & Detention) bei Schiffsankunft im Hamburger Hafen zu verhindern."
             )
 
     # Extracted Summary chips for the 3 slots
@@ -203,14 +205,14 @@ def reconcile_documents(
             "invoice": f"Value: {inv_val_str} | {invoice.incoterm or '-'}" if invoice else None,
             "packing": f"Packages: {packing_list.total_packages or '-'} | {pack_wt_str}" if packing_list else None
         }
-        action_req = "Auto-dispatch approved for ATLAS filing and mw1 myscm" if is_perfect else "Quarantine Hold: Issue discrepancy notice to shipping agent"
+        action_req = "Auto-dispatch approved for ATLAS filing and S-Group ERP" if is_perfect else "Quarantine Hold: Issue discrepancy notice to shipping line"
     else:
         summary_chips = {
             "bol": f"Container: {bol.container_number or '-'} | {bol_wt_str}" if bol else None,
             "invoice": f"Wert: {inv_val_str} | {invoice.incoterm or '-'}" if invoice else None,
             "packing": f"Colli: {packing_list.total_packages or '-'} | {pack_wt_str}" if packing_list else None
         }
-        action_req = "Freigabe für ATLAS-Zollanmeldung und mw1 myscm erteilt" if is_perfect else "Quarantäne-Hold: Reederei-Reklamation veranlassen"
+        action_req = "Freigabe für ATLAS-Zollanmeldung und S-Group ERP erteilt" if is_perfect else "Quarantäne-Hold: Reederei-Reklamation veranlassen"
 
     return ThreeWayReconciliationResult(
         overall_status="PERFECT_MATCH" if is_perfect else "DISCREPANCY_FLAGGED",

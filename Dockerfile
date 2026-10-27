@@ -1,13 +1,13 @@
 # -----------------------------------------------------------------------------
-# RedLine Gateway - Freight Ingestion & Customs Compliance Gateway
-# Red Line Internationale Spedition GmbH & mw1group
+# S-Group Gateway - Freight Ingestion & Customs Compliance Gateway
+# Schäfer & SIS Interlogistik GmbH & S-Group Logistics Network
 # -----------------------------------------------------------------------------
 FROM python:3.11-slim
 
 # Prevent Python from writing bytecode and enable immediate output flushing
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    PORT=7860 \
+    PORT=8000 \
     HOST=0.0.0.0 \
     ENVIRONMENT=production
 
@@ -38,12 +38,12 @@ RUN mkdir -p /app/app/static/uploads && \
 # Switch to non-root execution user
 USER gateway
 
-# Expose cloud container service port (7860 for Hugging Face Spaces / default cloud)
-EXPOSE 7860
+# Expose cloud container service port
+EXPOSE 8000
 
 # Container health monitoring probe
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD curl -f http://localhost:7860/health || exit 1
+    CMD curl -f http://localhost:8000/health || exit 1
 
 # Production ASGI entrypoint
 CMD ["python", "run.py"]

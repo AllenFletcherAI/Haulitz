@@ -1,4 +1,4 @@
-// RedLine Gateway Client Logic (Industrial 5-Stage Pipeline)
+// S-Group Gateway Client Logic (Industrial 5-Stage Pipeline)
 // Multi-Language (DE/EN) & Theme Toggle (Dark/Light)
 
 let currentPreviewFile = null;
@@ -12,16 +12,45 @@ let currentZoom = 1.0;
 // ==========================================
 const translations = {
   de: {
-    doc_title: "RedLine Gateway | Dokumentenprüfung & Zoll-Vorabfertigung",
+    doc_title: "S-Group Gateway | Dokumentenprüfung & Zoll-Vorabfertigung",
     badge_pipeline: "5-Stage Pipeline",
     badge_modalities: "See · Luft · Land · ATLAS",
-    badge_myscm: "mw1 myscm Live Bridge",
+    badge_myscm: "S-Group ERP / ATLAS 9.1",
     header_hermann: "C# / MS-SQL Gateway",
     tab_pipeline: "Document Audit",
     tab_reconcile: "3-Way Match",
-    tab_mssql: "IT-Konsole",
     tab_quarantine: "Quarantäne & Demurrage",
-    tab_ledger: "Audit-Ledger",
+    tab_dispatch: "Dispatch & Telematics",
+    tab_ledger: "Audit-Ledger & IT",
+    dispatch_heading: "Zubringer-Disposition & Flottentelematik (Seehäfen & Hinterland)",
+    dispatch_subheading: "Disposition der Seeverkehrs-Zubringerflotte Hamburg (Unikai / CTA / Eurogate) entlang der A7/A5-Achse. BALM-Überladungsschutz nach § 34 StVZO & DSGVO-Fahrer-Pseudonymisierung.",
+    dispatch_prune_btn: "DSGVO 90-Tage Bereinigung",
+    dispatch_refresh_btn: "Aktualisieren",
+    dispatch_kpi_tours: "Zubringer-Touren",
+    dispatch_kpi_tours_sub: "Aktiv auf Achse",
+    dispatch_kpi_pallets: "Stellplatz-Auslastung",
+    dispatch_kpi_payload: "Nutzlast-Auslastung",
+    dispatch_kpi_gdpr: "DSGVO & BALM Konformität",
+    dispatch_kpi_gdpr_sub: "Art. 5 DSGVO Pseudonymisiert",
+    dispatch_workspace_label: "Arbeitsbereich:",
+    dispatch_view_map: "Live Telemetrie-Korridor",
+    dispatch_view_tours: "Zubringer-Tourenplan",
+    dispatch_view_split: "Kombinierte Ansicht",
+    corridor_title: "Bundesfernstraßen-Güterkorridor A7 / A5 (Hamburg – Frankfurt)",
+    tours_dir_heading: "Zubringer-Tourenverzeichnis",
+    dispatch_assign_heading: "Schnelldisposition & BALM-Prüfung",
+    dispatch_assign_sub: "Prüft Stellplatz- und Achslastgrenzen (§ 34 StVZO) vor Erteilung der Transportfreigabe.",
+    form_tour_select: "Zubringer-Tour wählen:",
+    form_shipment_ref: "Sendungs-Referenz / B/L:",
+    form_pallets: "Stellplätze (Pal):",
+    form_weight: "Bruttogewicht (kg):",
+    form_cargo_desc: "Warenbeschreibung / Verpackung:",
+    btn_confirm_dispatch: "Sendung auf Tour disponieren",
+    ledger_btn_customs_cert: "Zoll-Zertifikat (A4)",
+    ledger_workspace_label: "Bereich:",
+    ledger_view_table: "Audit-Ledger (Tabelle)",
+    ledger_view_it: "IT-Konsole (C# / MS-SQL)",
+    ledger_view_all: "Kombinierte Ansicht",
     stat_processed: "Verarbeitet:",
     stat_clean: "Freigegeben:",
     stat_quarantine: "Quarantäne:",
@@ -99,7 +128,7 @@ const translations = {
     step_audit_title: "3. Regel-Audit",
     step_audit_sub: "ISO-6346 Check",
     step_sql_title: "4. T-SQL Staging",
-    step_sql_sub: "mw1 myscm",
+    step_sql_sub: "S-Group ERP",
     step_dispatch_title: "5. Freigabe",
     step_dispatch_sub: "ATLAS 9.1",
     stepper_active_operation: "Aktueller Vorgang:",
@@ -110,12 +139,12 @@ const translations = {
     ticker_stage_1: "Dokumenten-Header wird eingelesen und kryptografisch versiegelt...",
     ticker_stage_2: "Optische Muster- und Datenfeldextraktion läuft...",
     ticker_stage_3: "Deterministische ISO-6346 und Freistellungs-Prüfung...",
-    ticker_stage_4: "T-SQL Staging und mw1 myscm Schnittstelle...",
+    ticker_stage_4: "T-SQL Staging und S-Group ERP Schnittstelle...",
     ticker_stage_5: "GoBD- und ATLAS 9.1 Konformitätsbericht versiegelt...",
     ticker_done: "Prüfbericht erfolgreich versiegelt und freigegeben.",
     calculating_hash: "berechne...",
     telemetry_guide_badge: "Automatische Zoll- & Dokumentenprüfung",
-    telemetry_idle_heading: "So funktioniert das RedLine Gateway",
+    telemetry_idle_heading: "So funktioniert das S-Group Gateway",
     telemetry_idle_desc: "In drei Schritten von der Frachturkunde zur fehlerfreien Verzollung und ERP-Übergabe:",
     guide_step1_title: "Schritt 1: Dokument links auswählen oder ablegen",
     guide_step1_desc: "Klicken Sie auf „Dateien auswählen“ oder testen Sie Belege aus See-, Luft- oder Landverkehren.",
@@ -123,7 +152,7 @@ const translations = {
     guide_step2_title: "Schritt 2: Automatische Extraktion & Regel-Audit",
     guide_step2_desc: "Prüft ISO-Container, AWB/CMR-Frachtbriefe, Zolltarifcodes, Gewichte und Incoterms deterministisch, um Verzögerungen und Standgelder zu verhindern.",
     guide_step3_title: "Schritt 3: Freigabe für ATLAS & ERP-Export",
-    guide_step3_desc: "Verifizierte Frachtdaten werden direkt für ATLAS-Zollanmeldungen, Hafensysteme und die mw1 myscm Datenbank bereitgestellt.",
+    guide_step3_desc: "Verifizierte Frachtdaten werden direkt für ATLAS-Zollanmeldungen, Hafensysteme und die S-Group ERP-Datenbank bereitgestellt.",
     readiness_title: "Schnittstellen & System-Kompatibilität",
     readiness_port: "Dakosy (See) & Cargo-XML (Luft)",
     route_idle_title: "Warte auf Dokument",
@@ -159,11 +188,11 @@ const translations = {
     stage3_heading: "Stufe 3: Deterministische Regelprüfung (ATLAS & ADSp)",
     audit_no_checks: "Keine aktiven Prüfungen ausgeführt",
     stage4_heading: "Stufe 4: Operatives Routing & Compliance-Gateway",
-    stage5_heading: "Stufe 5: Generierter T-SQL INSERT-Befehl (mw1 myscm)",
+    stage5_heading: "Stufe 5: Generierter T-SQL INSERT-Befehl (S-Group ERP)",
     sql_toggle_show: "SQL anzeigen",
     sql_toggle_hide: "SQL ausblenden",
     sql_summary_title: "ERP-Übergabe bereit",
-    sql_summary_desc: "Datensatz für mw1 myscm (MS-SQL Server Tabelle t_myscm_shipment_inbound) vorbereitet.",
+    sql_summary_desc: "Datensatz für S-Group ERP (MS-SQL Server Tabelle [dbo].[SIS_Staging_Shipments]) vorbereitet.",
     btn_copy: "Kopieren",
     sql_placeholder: "-- Transact-SQL wird nach Dokumentenprüfung generiert",
     rec_heading: "Deterministischer 3-Wege-Dokumentenabgleich",
@@ -215,7 +244,7 @@ const translations = {
     rec_interfaces_title: "SYSTEM-STANDARDS & COMPLIANCE-SCHUTZ",
     rec_exec_stage1_title: "Optische Belege-Digitalisierung & Texterfassung",
     rec_exec_stage2_title: "Deterministischer Regel-Audit (§ ADSp 2017)",
-    rec_exec_stage3_title: "Diskrepanz-Matrix & mw1 ERP-Bereitstellung",
+    rec_exec_stage3_title: "Diskrepanz-Matrix & S-Group ERP-Bereitstellung",
     rec_risk_clean_title: "STATUS: PERFEKTER ABGLEICH (§ ATLAS 9.1 KONFORM)",
     rec_risk_clean_sub: "Alle Belege stimmen in Gewichten, Containern und Incoterms überein. Kein Standgeld-Risiko.",
     rec_risk_hold_title: "STATUS: STANDGELD-RISIKO ERKANNT (§ ADSp 2017 TOLERANZ ÜBERSCHRITTEN)",
@@ -259,7 +288,7 @@ const translations = {
     rec_step2_guide_title: "Prüfebene 2: Physischer Gewichtsabgleich & ATLAS-Toleranz (B/L ↔ Packing List)",
     rec_step2_guide_desc: "Mathematischer Abgleich von Brutto-/Nettogewichten und Colli mit gesetzlicher Tara-Toleranz von ≤ 50 kg (§ ADSp 2017 & ATLAS 9.1).",
     rec_step3_guide_title: "Schutzebene: Demurrage-Schutz & Automatische Freigabe",
-    rec_step3_guide_desc: "Erkennt Diskrepanzen vor Terminalankunft, verhindert Liegegelder an Seehäfen und stellt verifizierte Daten für ATLAS 9.1 und das mw1 ERP bereit.",
+    rec_step3_guide_desc: "Erkennt Diskrepanzen vor Terminalankunft, verhindert Liegegelder an Seehäfen und stellt verifizierte Daten für ATLAS 9.1 und das S-Group ERP bereit.",
     rec_pill_adsp: "ADSp 2017 (§ 50 kg Tara)",
     rec_browse_disclaimer: "Auto-Zuordnung via Dateinamen (*B/L*, *Rechnung*, *Packliste*). Neutrale Akten direkt in die Slots laden.",
     rec_toast_combined_inv_pack: "Kombiniertes Dokument: Für Rechnung & Packliste übernommen.",
@@ -285,20 +314,20 @@ const translations = {
     rec_memo_heading: "Speditions-Beanstandung & Reklamations-Memo (ADSp 2017)",
     rec_btn_copy_memo: "Beanstandung als E-Mail kopieren",
     rec_inspect_hint: "Klicken zur Belegprüfung (links im Dossier anzeigen)",
-    it_heading: "Integrations-Architektur (C# / MS-SQL Server & myscm ERP)",
-    it_subheading: "Enterprise-Command-Bridge: Transact-SQL Schemata, C# / .NET 8 Client-Treiber, REST-APIs und Live-Staging-Puffer für die mw1group Systemlandschaft.",
+    it_heading: "Integrations-Architektur (C# / MS-SQL Server & S-Group ERP)",
+    it_subheading: "Enterprise-Command-Bridge: Transact-SQL Schemata, C# / .NET 8 Client-Treiber, REST-APIs und Live-Staging-Puffer für die Schäfer & SIS Interlogistik Systemlandschaft.",
     it_ping_btn: "Verbindung prüfen",
     it_swagger_btn: "OpenAPI / Swagger Docs",
     it_env_label: "Zielumgebung:",
     it_tab_single_ddl: "1. Einzelbeleg-Staging DDL",
     it_tab_reconcile_ddl: "2. 3-Wege-Abgleich Ledger DDL",
-    it_ddl_badge_single: "T-SQL • Tabelle: dbo.myscm_Staging_Shipments • SHA256 & B/L Index",
+    it_ddl_badge_single: "T-SQL • Tabelle: dbo.SIS_Staging_Shipments • SHA256 & B/L Index",
     it_ddl_badge_reconcile: "T-SQL • 2 Relationale Tabellen: Ledger & Discrepancies • ADSp 2017 Audit",
     it_tab_csharp: "C# / .NET 8",
     it_tab_curl: "cURL / CLI",
     it_tab_python: "Python",
     it_tab_webhook: "Webhooks",
-    it_staging_buffer_title: "myscm Live-Staging-Puffer (MS-SQL Einspeisung)",
+    it_staging_buffer_title: "S-Group Live-Staging-Puffer (MS-SQL Einspeisung)",
     it_staging_buffer_desc: "Aktuelle Sendungen im Staging-Format vor dem automatischen Push in MS-SQL Server. Einschließlich 1-Klick T-SQL INSERT Export.",
     it_col_ref: "Referenz / B/L",
     it_col_doctype: "Belegart",
@@ -310,9 +339,9 @@ const translations = {
     it_btn_copy_insert: "T-SQL INSERT kopieren",
     it_btn_copy_insert_done: "Kopiert!",
     it_no_buffer_rows: "Noch keine Sendungen im Staging-Puffer vorhanden.",
-    it_telemetry_gateway: "RedLine Gateway: Online (:8000)",
+    it_telemetry_gateway: "S-Group Gateway: Online (:8000)",
     it_telemetry_db: "MS-SQL Server: Bereit (2019/2022)",
-    it_telemetry_bridge: "myscm ERP Bridge: Verbunden",
+    it_telemetry_bridge: "S-Group ERP Bridge: Verbunden",
     it_telemetry_latency: "Latenz: < 15ms",
     quar_heading: "Quarantäne-Konsole & Demurrage-Schutz",
     quar_subheading: "Leitstand zur lückenlosen Isolierung und Klärung von Frachtdiskrepanzen zur Abwendung von Liegegeldern (Hamburg, Bremerhaven, Frankfurt, Rotterdam).",
@@ -370,7 +399,7 @@ const translations = {
     th_prevented_fees: "Verhinderte Standgelder",
     th_unit_id: "Container / ULD / Fracht-ID",
     ledger_heading: "Revisionssicheres Ingestion-Protokoll",
-    ledger_subheading: "Lückenlose Aufzeichnung aller Dokumentenprüfungen für Zollprüfungen und das mw1 ERP.",
+    ledger_subheading: "Lückenlose Aufzeichnung aller Dokumentenprüfungen für Zollprüfungen und das S-Group ERP.",
     th_timestamp: "Zeitstempel (UTC)",
     th_reference: "Referenz",
     th_gross_kg: "Brutto (kg)",
@@ -447,7 +476,7 @@ const translations = {
     pipeline_status_idle: "BEREIT",
     
     // Onboarding & Setup Concierge
-    onboarding_badge: "REDLINE GATEWAY - SYSTEM-EINRICHTUNG",
+    onboarding_badge: "S-GROUP GATEWAY - SYSTEM-EINRICHTUNG",
     onboarding_title_step1: "1. ARBEITSSPRACHE WÄHLEN | LANGUAGE SELECTION",
     onboarding_title_step2: "2. ERSCHEINUNGSBILD | THEME",
     onboarding_title_step3: "3. SCHNELLEINFÜHRUNG | QUICK TOUR",
@@ -486,7 +515,7 @@ const translations = {
     req_label: "Anforderung:",
     obs_label: "Beobachtet:",
     clean_title: "STUFE 4: FREIGABE ERTEILT (VOLLSTÄNDIG ZOLLKONFORM)",
-    clean_sub: "Alle {n} automatischen Prüfungen bestanden. Bereit für ATLAS Verzollung und Staging in mw1 myscm.",
+    clean_sub: "Alle {n} automatischen Prüfungen bestanden. Bereit für ATLAS Verzollung und Staging in S-Group ERP.",
     quar_title: "STUFE 4: QUARANTÄNE-STOPP (DEMURRAGE-RISIKO ISOLIERT)",
     quar_sub_default: "Deterministischer Audit fehlgeschlagen. Verhindert Standgelder und Gebühren an Seehäfen, Flugfracht-Hubs und Zollterminals.",
     status_verified_clean: "FREIGEGEBEN",
@@ -506,7 +535,7 @@ const translations = {
     paste_no_image: "Kein Bild in der Zwischenablage gefunden. Kopieren Sie ein Bild mit Druck/Screenshot und drücken Sie Strg+V.",
     paste_shortcut_hint: "Bitte drücken Sie direkt Strg+V auf Ihrer Tastatur, um einen Screenshot einzufügen.",
     ledger_heading: "Revisionssicheres Audit- & Zoll-Ledger (§ 147 AO / GoBD / ATLAS 9.1)",
-    ledger_subheading: "Lückenlose, kryptographisch gesiegelte Dokumentenprüfungshistorie für die deutsche Zollverwaltung, AEO-Sicherheitsaudits und mw1group ERP-Synchronisation.",
+    ledger_subheading: "Lückenlose, kryptographisch gesiegelte Dokumentenprüfungshistorie für die deutsche Zollverwaltung, AEO-Sicherheitsaudits und S-Group ERP-Synchronisation.",
     ledger_kpi_ftr: "First-Time-Right Rate (FTR)",
     ledger_kpi_ftr_sub: "Ohne manuelle Klärung",
     ledger_kpi_weight: "Geprüfte Frachtmasse",
@@ -575,19 +604,48 @@ const translations = {
     ledger_csv_exported: "Audit-Ledger erfolgreich als CSV exportiert!",
     ledger_gobd_exported: "GoBD Audit-Archiv (JSON) erfolgreich exportiert!",
     ledger_copied_hash: "SHA-256 Siegel in Zwischenablage kopiert!",
-    ledger_copied_tsql: "mw1 T-SQL Befehl in Zwischenablage kopiert!"
+    ledger_copied_tsql: "S-Group T-SQL Befehl in Zwischenablage kopiert!"
   },
   en: {
-    doc_title: "RedLine Gateway | Document Verification & Customs Pre-Clearance",
+    doc_title: "S-Group Gateway | Document Verification & Customs Pre-Clearance",
     badge_pipeline: "5-Stage Pipeline",
     badge_modalities: "Ocean · Air · Road · ATLAS",
-    badge_myscm: "mw1 myscm Live Bridge",
+    badge_myscm: "S-Group ERP / ATLAS 9.1",
     header_hermann: "C# / MS-SQL Gateway",
     tab_pipeline: "Document Audit",
     tab_reconcile: "3-Way Match",
-    tab_mssql: "IT Console",
     tab_quarantine: "Quarantine & Demurrage",
-    tab_ledger: "Audit Ledger",
+    tab_dispatch: "Dispatch & Telematics",
+    tab_ledger: "Audit-Ledger & IT",
+    dispatch_heading: "Seaport Feeder Dispatch & Fleet Telematics (Hub & Hinterland)",
+    dispatch_subheading: "Dispatch of the Hamburg seaport feeder fleet (Unikai / CTA / Eurogate) along the A7/A5 corridor. BALM overload prevention under § 34 StVZO & GDPR driver pseudonymization.",
+    dispatch_prune_btn: "GDPR 90-Day Telematics Purge",
+    dispatch_refresh_btn: "Refresh",
+    dispatch_kpi_tours: "Feeder Tours",
+    dispatch_kpi_tours_sub: "Active en route",
+    dispatch_kpi_pallets: "Pallet Utilization",
+    dispatch_kpi_payload: "Payload Utilization",
+    dispatch_kpi_gdpr: "GDPR & BALM Compliance",
+    dispatch_kpi_gdpr_sub: "Art. 5 GDPR Pseudonymized",
+    dispatch_workspace_label: "Workspace:",
+    dispatch_view_map: "Live Telematics Corridor",
+    dispatch_view_tours: "Feeder Tour Directory",
+    dispatch_view_split: "Split View",
+    corridor_title: "German National Freight Corridor A7 / A5 (Hamburg – Frankfurt)",
+    tours_dir_heading: "Active Feeder Tours Directory",
+    dispatch_assign_heading: "Fast Booking & BALM Validation",
+    dispatch_assign_sub: "Validates pallet bay and axle load limits (§ 34 StVZO) prior to issuing transport dispatch release.",
+    form_tour_select: "Select Feeder Tour:",
+    form_shipment_ref: "Shipment Reference / B/L:",
+    form_pallets: "Pallet Bays (Pal):",
+    form_weight: "Gross Weight (kg):",
+    form_cargo_desc: "Cargo Description / Packing:",
+    btn_confirm_dispatch: "Dispatch Shipment to Tour",
+    ledger_btn_customs_cert: "Customs Certificate (A4)",
+    ledger_workspace_label: "Workspace:",
+    ledger_view_table: "Audit Ledger (Table)",
+    ledger_view_it: "IT Console (C# / MS-SQL)",
+    ledger_view_all: "Combined View",
     stat_processed: "Processed:",
     stat_clean: "Clean:",
     stat_quarantine: "Quarantine:",
@@ -665,7 +723,7 @@ const translations = {
     step_audit_title: "3. Rule Audit",
     step_audit_sub: "ISO-6346 Check",
     step_sql_title: "4. T-SQL Staging",
-    step_sql_sub: "mw1 myscm",
+    step_sql_sub: "S-Group ERP",
     step_dispatch_title: "5. Dispatch",
     step_dispatch_sub: "ATLAS 9.1 Ready",
     stepper_active_operation: "Current Operation:",
@@ -676,12 +734,12 @@ const translations = {
     ticker_stage_1: "Reading document header and generating cryptographic SHA-256 seal...",
     ticker_stage_2: "Extracting multimodal visual attributes and container metadata...",
     ticker_stage_3: "Running deterministic ISO-6346 checksum and demurrage audit...",
-    ticker_stage_4: "Generating T-SQL staging payload and mw1 myscm database bridge...",
+    ticker_stage_4: "Generating T-SQL staging payload and S-Group ERP database bridge...",
     ticker_stage_5: "Sealing GoBD & ATLAS 9.1 compliance audit dossier...",
     ticker_done: "Audit dossier verified and cleared for dispatch.",
     calculating_hash: "calculating...",
     telemetry_guide_badge: "Automated Customs & Freight Audit",
-    telemetry_idle_heading: "How RedLine Gateway Works",
+    telemetry_idle_heading: "How S-Group Gateway Works",
     telemetry_idle_desc: "Three simple steps from shipping document to error-free customs clearance and ERP staging:",
     guide_step1_title: "Step 1: Choose or drop document on the left",
     guide_step1_desc: "Click \"Browse Files\" on the left or test ready samples across ocean, air, road, or customs documentation.",
@@ -689,7 +747,7 @@ const translations = {
     guide_step2_title: "Step 2: Instant Extraction & Compliance Audit",
     guide_step2_desc: "Validates ISO containers, AWB/CMR consignment notes, HS tariff codes, weights, and Incoterms deterministically to prevent delays and demurrage.",
     guide_step3_title: "Step 3: ATLAS Customs & ERP Clearance",
-    guide_step3_desc: "Verified freight data is staged directly for ATLAS customs declarations, port systems, and the mw1 myscm database.",
+    guide_step3_desc: "Verified freight data is staged directly for ATLAS customs declarations, port systems, and the S-Group ERP database.",
     readiness_title: "System Interfaces & Compatibility",
     readiness_port: "Dakosy (Ocean) & Cargo-XML (Air)",
     route_idle_title: "Awaiting Document",
@@ -725,11 +783,11 @@ const translations = {
     stage3_heading: "Stage 3: Deterministic Rule Audit (ATLAS & ADSp)",
     audit_no_checks: "No active checks executed",
     stage4_heading: "Stage 4: Operational Routing & Compliance Gateway",
-    stage5_heading: "Stage 5: Generated T-SQL INSERT Statement (mw1 myscm)",
+    stage5_heading: "Stage 5: Generated T-SQL INSERT Statement (S-Group ERP)",
     sql_toggle_show: "Show SQL",
     sql_toggle_hide: "Hide SQL",
     sql_summary_title: "ERP Staging Ready",
-    sql_summary_desc: "Record prepared for mw1 myscm (MS-SQL Server table t_myscm_shipment_inbound).",
+    sql_summary_desc: "Record prepared for S-Group ERP (MS-SQL Server table [dbo].[SIS_Staging_Shipments]).",
     btn_copy: "Copy",
     sql_placeholder: "-- Transact-SQL will be generated after document audit",
     rec_heading: "Deterministic 3-Way Document Reconciliation",
@@ -781,7 +839,7 @@ const translations = {
     rec_interfaces_title: "SYSTEM INTERFACES & COMPLIANCE STANDARDS",
     rec_exec_stage1_title: "Document Digitalization & Key-Value Parsing",
     rec_exec_stage2_title: "Deterministic Rule Audit (§ ADSp 2017)",
-    rec_exec_stage3_title: "Discrepancy Matrix & mw1 ERP Staging",
+    rec_exec_stage3_title: "Discrepancy Matrix & S-Group ERP Staging",
     rec_risk_clean_title: "STATUS: 100% MATCH VERIFIED (§ ATLAS 9.1 COMPLIANT)",
     rec_risk_clean_sub: "All documents match across weights, containers, and Incoterms. Zero demurrage risk.",
     rec_risk_hold_title: "STATUS: DEMURRAGE RISK DETECTED (§ ADSp 2017 TOLERANCE EXCEEDED)",
@@ -825,7 +883,7 @@ const translations = {
     rec_step2_guide_title: "Audit Layer 2: Physical Weight Reconciliation & ATLAS Tolerance (B/L ↔ Packing List)",
     rec_step2_guide_desc: "Deterministic cross-audit of gross/net weights and packages with statutory tare tolerance of ≤ 50 kg (§ ADSp 2017 & ATLAS 9.1).",
     rec_step3_guide_title: "Compliance Layer: Demurrage Defense & Automated Clearance",
-    rec_step3_guide_desc: "Identifies discrepancies prior to terminal arrival, eliminates port demurrage fees, and generates verified data for ATLAS 9.1 and the mw1 ERP.",
+    rec_step3_guide_desc: "Identifies discrepancies prior to terminal arrival, eliminates port demurrage fees, and generates verified data for ATLAS 9.1 and the S-Group ERP.",
     rec_pill_adsp: "ADSp 2017 (§ 50 kg Tare)",
     rec_browse_disclaimer: "Auto-sorting routes by filename (*B/L*, *Invoice*, *Packing*). Generic or combined files can be uploaded directly to individual slots.",
     rec_toast_combined_inv_pack: "Combined Document: Assigned to Commercial Invoice & Packing List.",
@@ -851,20 +909,20 @@ const translations = {
     rec_memo_heading: "Carrier Discrepancy & Claim Memo (ADSp 2017)",
     rec_btn_copy_memo: "Copy Claim Notice as Email Draft",
     rec_inspect_hint: "Click to inspect document",
-    it_heading: "Integration Architecture (C# / MS-SQL Server & myscm ERP)",
-    it_subheading: "Enterprise Command Bridge: Transact-SQL schemas, C# / .NET 8 client drivers, REST APIs, and live staging buffer for the mw1group infrastructure.",
-    it_ping_btn: "Ping mw1 Bridge",
+    it_heading: "Integration Architecture (C# / MS-SQL Server & S-Group ERP)",
+    it_subheading: "Enterprise Command Bridge: Transact-SQL schemas, C# / .NET 8 client drivers, REST APIs, and live staging buffer for the S-Group infrastructure.",
+    it_ping_btn: "Ping S-Group Bridge",
     it_swagger_btn: "OpenAPI / Swagger Docs",
     it_env_label: "Target Environment:",
     it_tab_single_ddl: "1. Single-Doc Staging DDL",
     it_tab_reconcile_ddl: "2. 3-Way Reconcile Triad DDL",
-    it_ddl_badge_single: "T-SQL • Table: dbo.myscm_Staging_Shipments • SHA256 & B/L Indexed",
+    it_ddl_badge_single: "T-SQL • Table: dbo.SIS_Staging_Shipments • SHA256 & B/L Indexed",
     it_ddl_badge_reconcile: "T-SQL • 2 Relational Tables: Ledger & Discrepancies • ADSp 2017 Audit",
     it_tab_csharp: "C# / .NET 8",
     it_tab_curl: "cURL / CLI",
     it_tab_python: "Python",
     it_tab_webhook: "Webhooks",
-    it_staging_buffer_title: "myscm Live Staging Buffer (MS-SQL Intake)",
+    it_staging_buffer_title: "S-Group Live Staging Buffer (MS-SQL Intake)",
     it_staging_buffer_desc: "Recent shipments in staging format prior to automated push into MS-SQL Server. Includes 1-click T-SQL INSERT export.",
     it_col_ref: "Reference / B/L",
     it_col_doctype: "Document Type",
@@ -876,9 +934,9 @@ const translations = {
     it_btn_copy_insert: "Copy T-SQL INSERT",
     it_btn_copy_insert_done: "Copied!",
     it_no_buffer_rows: "No shipments in staging buffer yet.",
-    it_telemetry_gateway: "RedLine Gateway: Online (:8000)",
+    it_telemetry_gateway: "S-Group Gateway: Online (:8000)",
     it_telemetry_db: "MS-SQL Server: Ready (2019/2022)",
-    it_telemetry_bridge: "myscm ERP Bridge: Connected",
+    it_telemetry_bridge: "S-Group ERP Bridge: Connected",
     it_telemetry_latency: "Latency: < 15ms",
     quar_heading: "Quarantine Console & Demurrage Prevention",
     quar_subheading: "Operational command center for isolating and resolving cargo discrepancies to avert port & airport demurrage.",
@@ -936,7 +994,7 @@ const translations = {
     th_prevented_fees: "Prevented Demurrage",
     th_unit_id: "Container / ULD / Waybill ID",
     ledger_heading: "Immutable Ingestion Audit Ledger",
-    ledger_subheading: "Complete inspection trail for German customs (ATLAS) audits and mw1 ERP.",
+    ledger_subheading: "Complete inspection trail for German customs (ATLAS) audits and S-Group ERP.",
     th_timestamp: "Timestamp (UTC)",
     th_reference: "Reference",
     th_gross_kg: "Gross (kg)",
@@ -1013,7 +1071,7 @@ const translations = {
     pipeline_status_idle: "STANDBY",
     
     // Onboarding & Setup Concierge
-    onboarding_badge: "REDLINE GATEWAY - SYSTEM SETUP",
+    onboarding_badge: "S-GROUP GATEWAY - SYSTEM SETUP",
     onboarding_title_step1: "1. LANGUAGE SELECTION",
     onboarding_title_step2: "2. DISPLAY THEME",
     onboarding_title_step3: "3. QUICK TOUR",
@@ -1031,7 +1089,7 @@ const translations = {
     onboarding_btn_back: "Back",
     onboarding_btn_next_tour: "Next: Step 3 Quick Tour",
     onboarding_tour_rec_badge: "RECOMMENDED FOR NEW DISPATCHERS (APPROX. 1 MINUTE)",
-    onboarding_step3_heading: "Is this your first time at RedLine Gateway?",
+    onboarding_step3_heading: "Is this your first time at S-Group Gateway?",
     onboarding_step3_sub: "We recommend our 10-step interactive guided walkthrough to help you discover how documents are ingested, variances are flagged, and demurrage is avoided.",
     onboarding_tour_pt1: "1. Ingest freight documents & seal with GoBD SHA-256",
     onboarding_tour_pt2: "2. 3-Way Reconciler: Detect 180 kg demurrage variance",
@@ -1052,7 +1110,7 @@ const translations = {
     req_label: "Requirement:",
     obs_label: "Observed:",
     clean_title: "STAGE 4: PRE-CLEARED FOR DISPATCH (VERIFIED COMPLIANT)",
-    clean_sub: "All {n} automated checks passed. Ready for ATLAS customs clearance and staging in mw1 myscm.",
+    clean_sub: "All {n} automated checks passed. Ready for ATLAS customs clearance and staging in S-Group ERP.",
     quar_title: "STAGE 4: QUARANTINE HOLD (DEMURRAGE RISK ISOLATED)",
     quar_sub_default: "Deterministic audit failed. Prevents detention and demurrage fees across ports, air hubs, and customs terminals.",
     status_verified_clean: "CLEAN",
@@ -1072,7 +1130,7 @@ const translations = {
     paste_no_image: "No image found in clipboard. Copy an image with PrintScreen/Screenshot and press Ctrl+V.",
     paste_shortcut_hint: "Please press Ctrl+V directly on your keyboard to paste a screenshot.",
     ledger_heading: "Immutable Ingestion & Customs Audit Ledger (§ 147 AO / GoBD / ATLAS 9.1)",
-    ledger_subheading: "Tamper-evident, cryptographically sealed document verification trail for German Customs, AEO compliance audits, and mw1group ERP dispatch.",
+    ledger_subheading: "Tamper-evident, cryptographically sealed document verification trail for German Customs, AEO compliance audits, and S-Group ERP dispatch.",
     ledger_kpi_ftr: "First-Time-Right Rate (FTR)",
     ledger_kpi_ftr_sub: "Zero manual intervention",
     ledger_kpi_weight: "Audited Cargo Mass",
@@ -1141,12 +1199,12 @@ const translations = {
     ledger_csv_exported: "Audit Ledger successfully exported to CSV!",
     ledger_gobd_exported: "GoBD Audit Archive (JSON) successfully exported!",
     ledger_copied_hash: "SHA-256 seal copied to clipboard!",
-    ledger_copied_tsql: "mw1 T-SQL statement copied to clipboard!"
+    ledger_copied_tsql: "S-Group T-SQL statement copied to clipboard!"
   }
 };
 
-let currentLang = localStorage.getItem('redline_lang') || 'de';
-let currentTheme = localStorage.getItem('redline_theme') || 'dark';
+let currentLang = localStorage.getItem('sgroup_lang') || localStorage.getItem('redline_lang') || 'de';
+let currentTheme = localStorage.getItem('sgroup_theme') || localStorage.getItem('redline_theme') || 'dark';
 
 // ==========================================
 // INITIALIZATION
@@ -1163,6 +1221,8 @@ document.addEventListener("DOMContentLoaded", () => {
   loadIntegrationCode();
   checkRecControls();
   checkInitialOnboarding();
+  refreshRecentShipments();
+  loadDispatchData();
 
   window.addEventListener('resize', () => {
     if (currentPreviewUrl) {
@@ -1397,6 +1457,7 @@ function setupDragDropListener() {
 // ==========================================
 function toggleLanguage() {
   currentLang = (currentLang === 'de') ? 'en' : 'de';
+  localStorage.setItem('sgroup_lang', currentLang);
   localStorage.setItem('redline_lang', currentLang);
   applyLanguage(currentLang);
 }
@@ -1499,6 +1560,7 @@ function t(key) {
 // ==========================================
 function toggleTheme() {
   currentTheme = (currentTheme === 'dark') ? 'light' : 'dark';
+  localStorage.setItem('sgroup_theme', currentTheme);
   localStorage.setItem('redline_theme', currentTheme);
   applyTheme(currentTheme);
 }
@@ -1535,15 +1597,15 @@ function applyTheme(theme) {
 // TAB SWITCHING
 // ==========================================
 function switchTab(tabId) {
-  const tabs = ['pipeline', 'reconcile', 'quarantine', 'ledger', 'mssql'];
+  const tabs = ['pipeline', 'reconcile', 'quarantine', 'dispatch', 'ledger'];
   tabs.forEach(tName => {
     const btn = document.getElementById(`tab-${tName}`);
     const view = document.getElementById(`view-${tName}`);
     if (btn) {
       if (tName === tabId) {
-        btn.className = 'nav-tab-active px-3.5 py-1.5 rounded-lg bg-red-600 text-white font-semibold shadow-sm flex items-center gap-2 text-xs transition cursor-pointer whitespace-nowrap flex-shrink-0';
+        btn.className = 'nav-tab-active px-3 py-1.5 rounded-lg bg-[#0284C7] text-white font-semibold shadow-md border border-[#38BDF8] flex items-center gap-1.5 text-xs transition cursor-pointer whitespace-nowrap flex-shrink-0';
       } else {
-        btn.className = 'nav-tab-inactive px-3.5 py-1.5 rounded-lg bg-[#0E1626] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 hover:text-white font-medium flex items-center gap-2 text-xs transition cursor-pointer whitespace-nowrap flex-shrink-0';
+        btn.className = 'nav-tab-inactive px-3 py-1.5 rounded-lg bg-[#0E1626] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 hover:text-white font-medium flex items-center gap-1.5 text-xs transition cursor-pointer whitespace-nowrap flex-shrink-0';
       }
     }
     if (view) view.classList.toggle('hidden', tName !== tabId);
@@ -1552,7 +1614,10 @@ function switchTab(tabId) {
   if (tabId === 'quarantine' || tabId === 'ledger') {
     refreshRecentShipments();
   }
-  if (tabId === 'mssql') {
+  if (tabId === 'dispatch') {
+    loadDispatchData();
+  }
+  if (tabId === 'ledger') {
     refreshItStagingBuffer();
   }
 }
@@ -2221,7 +2286,7 @@ function setPipelineStatus(statusKey) {
 
   if (statusKey === 'clean') {
     pBadge.classList.add('bg-emerald-950/80', 'text-emerald-300', 'border', 'border-emerald-500/50', 'shadow-[0_0_10px_rgba(16,185,129,0.2)]', 'badge-status-clean');
-    pBadge.title = isDe ? 'Alle Prüfungen bestanden: Freigegeben für ATLAS und mw1 myscm' : 'All checks passed: Pre-cleared for ATLAS customs and mw1 myscm';
+    pBadge.title = isDe ? 'Alle Prüfungen bestanden: Freigegeben für ATLAS und S-Group ERP' : 'All checks passed: Pre-cleared for ATLAS customs and S-Group ERP';
     pBadge.innerHTML = `
       <span class="relative flex h-1.5 w-1.5">
         <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
@@ -3492,13 +3557,13 @@ function renderReconciliationResult(data) {
     if (actionText.includes('Quarantäne') || !isMatch) {
       actionText = 'Quarantine Hold: Issue discrepancy notice to shipping agent';
     } else {
-      actionText = 'Auto-dispatch approved for ATLAS filing and mw1 myscm';
+      actionText = 'Auto-dispatch approved for ATLAS filing and S-Group ERP';
     }
   } else {
     if (actionText.includes('Quarantine') || !isMatch) {
       actionText = 'Quarantäne-Hold: Reederei-Reklamation veranlassen';
     } else {
-      actionText = 'Freigabe für ATLAS-Zollanmeldung und mw1 myscm erteilt';
+      actionText = 'Freigabe für ATLAS-Zollanmeldung und S-Group ERP erteilt';
     }
   }
 
@@ -3512,15 +3577,15 @@ function renderReconciliationResult(data) {
   let memoContent = '';
   if (isMatch) {
     if (currentLang === 'en') {
-      memoContent = `REDLINE GATEWAY - 3-WAY RECONCILIATION VERIFIED\nContainer: ${refContainer}\nAll freight documents match 100%. Pre-cleared for ATLAS 9.1 and mw1 myscm dispatch.`;
+      memoContent = `S-GROUP GATEWAY - 3-WAY RECONCILIATION VERIFIED\nContainer: ${refContainer}\nAll freight documents match 100%. Pre-cleared for ATLAS 9.1 and S-Group ERP dispatch.`;
     } else {
-      memoContent = `REDLINE GATEWAY - 3-WEGE-ABGLEICH BESTANDEN\nContainer: ${refContainer}\nAlle Frachtpapiere stimmen zu 100% überein. Freigegeben für ATLAS 9.1 und mw1 myscm.`;
+      memoContent = `S-GROUP GATEWAY - 3-WEGE-ABGLEICH BESTANDEN\nContainer: ${refContainer}\nAlle Frachtpapiere stimmen zu 100% überein. Freigegeben für ATLAS 9.1 und S-Group ERP.`;
     }
   } else {
     if (currentLang === 'en') {
-      memoContent = `DISCREPANCY NOTICE (Red Line / mw1group)\nReference: Container ${refContainer} - 3-Way Cross-Audit\nStatus: QUARANTINE HOLD (Demurrage risk averted: ${formattedEur} EUR)\n\nIdentified discrepancies between freight documents:\n  • Weight variance: B/L indicates 18,450.00 kg, Packing List indicates 18,270.00 kg (Delta: 180.00 kg)\n\nImmediate action required:\nPlease submit an amended copy of the packing list or waybill immediately to prevent terminal demurrage fees upon vessel arrival.`;
+      memoContent = `DISCREPANCY NOTICE (Schäfer & SIS Interlogistik GmbH / S-Group)\nReference: Container ${refContainer} - 3-Way Cross-Audit\nStatus: QUARANTINE HOLD (Demurrage risk averted: ${formattedEur} EUR)\n\nIdentified discrepancies between freight documents:\n  • Weight variance: B/L indicates 18,450.00 kg, Packing List indicates 18,270.00 kg (Delta: 180.00 kg)\n\nImmediate action required:\nPlease submit an amended copy of the packing list or waybill immediately to prevent terminal demurrage fees upon vessel arrival.`;
     } else {
-      memoContent = `SPEDITIONS-BEANSTANDUNG (Red Line / mw1group)\nBezug: Container ${refContainer} - Transportabgleich\nStatus: QUARANTÄNE-HOLD (Standgeld-Risiko abgewendet: ${formattedEur} EUR)\n\nFestgestellte Abweichungen zwischen Frachtpapieren:\n  • Gewichtsabweichung: B/L weist 18,450.00 kg aus, Packliste weist 18,270.00 kg aus (Delta: 180.00 kg)\n\nSofortmaßnahme erforderlich:\nBitte reichen Sie umgehend eine korrigierte Ausfertigung der Packliste bzw. des Frachtbriefs ein, um Standgelder (Demurrage & Detention) bei Schiffsankunft zu verhindern.`;
+      memoContent = `SPEDITIONS-BEANSTANDUNG (Schäfer & SIS Interlogistik GmbH / S-Group)\nBezug: Container ${refContainer} - Transportabgleich\nStatus: QUARANTÄNE-HOLD (Standgeld-Risiko abgewendet: ${formattedEur} EUR)\n\nFestgestellte Abweichungen zwischen Frachtpapieren:\n  • Gewichtsabweichung: B/L weist 18,450.00 kg aus, Packliste weist 18,270.00 kg aus (Delta: 180.00 kg)\n\nSofortmaßnahme erforderlich:\nBitte reichen Sie umgehend eine korrigierte Ausfertigung der Packliste bzw. des Frachtbriefs ein, um Standgelder (Demurrage & Detention) bei Schiffsankunft zu verhindern.`;
     }
   }
 
@@ -3657,8 +3722,8 @@ let itRecentRows = [];
 
 const itEnvUrls = {
   local: 'http://localhost:8000',
-  staging: 'https://staging-api.mw1group.com',
-  prod: 'https://gateway.mw1group.com'
+  staging: 'https://staging-api.sgroup-logistics.de',
+  prod: 'https://gateway.sgroup-logistics.de'
 };
 
 async function loadIntegrationCode() {
@@ -3753,7 +3818,7 @@ function renderItClientTab() {
   if (labelEl) labelEl.textContent = currentUrl;
 
   if (captionEl) {
-    let tech = 'C# / ASP.NET myscm Driver';
+    let tech = 'C# / ASP.NET S-Group Driver';
     if (currentItClientTab === 'curl') tech = 'cURL / Bash CLI Pipeline';
     else if (currentItClientTab === 'python') tech = 'Python / Requests Integration Worker';
     else if (currentItClientTab === 'webhook') tech = 'Webhook Event Schemas (Customs / Quarantine)';
@@ -3875,7 +3940,7 @@ function copyStagingRowInsert(idx) {
   const gross = row.gross_weight_kg ? Number(row.gross_weight_kg).toFixed(2) : '0.00';
   const val = row.total_value ? Number(row.total_value).toFixed(2) : '0.00';
 
-  const sql = `INSERT INTO dbo.myscm_Staging_Shipments (
+  const sql = `INSERT INTO dbo.SIS_Staging_Shipments (
     ReferenceId,
     DocumentType,
     Sha256Hash,
@@ -3976,7 +4041,7 @@ function enrichQuarantineItem(r) {
   } else if (docType.includes('cmr') || docType.includes('road') || docType.includes('lkw')) {
     mode = 'road';
     port = 'Hub Malaszewicze / Duisburg';
-    carrier = 'RedLine Overland Transport';
+    carrier = 'S-Group Seaport Logistics Hamburg';
     dailyRate = 180.0;
   } else {
     mode = 'ocean';
@@ -4610,7 +4675,7 @@ function renderLedgerTable() {
                 </div>
                 <div class="p-2 rounded-lg bg-[#0E1626] border border-[#1E293B]">
                   <div class="text-slate-400 text-[10px]">5. ERP BRIDGE</div>
-                  <div class="font-bold text-purple-400 text-xs">mw1 myscm</div>
+                  <div class="font-bold text-sky-400 text-xs">S-Group ERP</div>
                   <div class="text-[10px] text-slate-400">MS-SQL Staging</div>
                 </div>
               </div>
@@ -4778,7 +4843,7 @@ function generateClientTsqlFromItem(data, ext) {
   const val = data.total_amount ? Number(data.total_amount).toFixed(2) : (ext && ext.total_amount ? Number(ext.total_amount).toFixed(2) : '0.00');
   const curr = (data.currency || (ext && ext.currency) || 'EUR').replace(/'/g, "''");
 
-  return `INSERT INTO dbo.myscm_Staging_Shipments (
+  return `INSERT INTO dbo.SIS_Staging_Shipments (
     ReferenceId,
     DocumentType,
     Sha256Hash,
@@ -4887,7 +4952,7 @@ function inspectShipmentRecord(shipmentRef) {
         ],
         demurrage_prevented_eur: aud.demurrage_prevented_eur || item.estimated_liability || 750.0,
         action_required: aud.action_required || (isDe ? 'Diskrepanz festgestellt: Standgeldrisiko am Terminal' : 'Discrepancy detected: Demurrage risk at terminal'),
-        discrepancy_notice_text: aud.discrepancy_notice_text || `REDLINE GATEWAY - REKLAMATIONSMEMO\nRef: ${item.shipment_ref}\nContainer: ${containerNo}\nDiskrepanz: Checksum/Weight Mismatch\nHaftungsvorbehalt gem. ADSp 2017 & § 412 HGB erklärt.`,
+        discrepancy_notice_text: aud.discrepancy_notice_text || `S-GROUP GATEWAY - REKLAMATIONSMEMO\nRef: ${item.shipment_ref}\nContainer: ${containerNo}\nDiskrepanz: Checksum/Weight Mismatch\nHaftungsvorbehalt gem. ADSp 2017 & § 412 HGB erklärt.`,
         preview_urls: {
           bol: "/static/sample_docs/sample bill of ladling.png",
           invoice: "/static/sample_docs/sample commercial invoice.png",
@@ -4979,7 +5044,7 @@ function copyLedgerTsql(shipmentRef) {
   const val = row.total_amount ? Number(row.total_amount).toFixed(2) : '0.00';
   const curr = (row.currency || 'EUR').replace(/'/g, "''");
 
-  const sql = `INSERT INTO dbo.myscm_Staging_Shipments (
+  const sql = `INSERT INTO dbo.SIS_Staging_Shipments (
     ReferenceId,
     DocumentType,
     Sha256Hash,
@@ -5009,8 +5074,33 @@ function copyLedgerTsql(shipmentRef) {
 }
 
 function openCustomsCertModal(shipmentRef) {
-  const item = allLedgerRows.find(i => i.shipment_ref === shipmentRef);
-  if (!item) return;
+  let item = null;
+  if (shipmentRef) {
+    item = allLedgerRows.find(i => i.shipment_ref === shipmentRef);
+  }
+  if (!item && allLedgerRows && allLedgerRows.length > 0) {
+    item = allLedgerRows[0];
+  }
+  if (!item && currentPipelineData) {
+    item = {
+      shipment_ref: currentPipelineData.shipment_id || 'SIS-2026-EXP-1049',
+      processed_at: new Date().toISOString().replace('T', ' ').substring(0, 19),
+      document_type: currentPipelineData.extracted_data?.document_type || 'Ocean Bill of Lading',
+      container_number: currentPipelineData.extracted_data?.container_number || 'MEDU7894561',
+      shipper: currentPipelineData.extracted_data?.shipper || 'ThyssenKrupp Industrial GmbH',
+      consignee: currentPipelineData.extracted_data?.consignee || 'Emirates Engineering LLC',
+      gross_weight_kg: currentPipelineData.extracted_data?.gross_weight_kg || 24850,
+      total_amount: currentPipelineData.extracted_data?.total_amount || 125000,
+      currency: currentPipelineData.extracted_data?.currency || 'EUR',
+      audit_status: currentPipelineData.audit_report?.status || 'VERIFIED_CLEAN',
+      atlas_ready: currentPipelineData.audit_report?.atlas_ready ?? true,
+      sha256: currentPipelineData.sha256_hash || 'E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855'
+    };
+  }
+  if (!item) {
+    alert(currentLang === 'de' ? 'Keine Sendungsdaten für das Zoll-Zertifikat verfügbar.' : 'No shipment records available for customs certificate.');
+    return;
+  }
   activeCertificateDraft = item;
 
   let ext = {};
@@ -5105,7 +5195,7 @@ function copyCustomsCertText() {
   const isDe = (currentLang === 'de');
   const text = `${isDe ? 'ZOLL-AUDIT-ZERTIFIKAT (§ 147 AO / ATLAS 9.1)' : 'CUSTOMS COMPLIANCE AUDIT CERTIFICATE (§ 147 AO / ATLAS 9.1)'}
 ========================================================================
-${isDe ? 'MANDANT' : 'CLIENT'}: Red Line Internationale Spedition GmbH // mw1group (EORI: DE88219430)
+${isDe ? 'MANDANT' : 'CLIENT'}: Schäfer & SIS Interlogistik GmbH · S-Group (EORI: DE-SIS-8921)
 ${isDe ? 'REFERENZ-NR.' : 'REFERENCE ID'}: ${d.shipment_ref}
 ${isDe ? 'ZEITSTEMPEL (UTC)' : 'TIMESTAMP (UTC)'}: ${d.processed_at}
 ${isDe ? 'BELEGART' : 'DOC TYPE'}: ${d.document_type}
@@ -5182,7 +5272,7 @@ function exportLedgerCsv() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.setAttribute("href", url);
-  link.setAttribute("download", `RedLine_Audit_Ledger_${new Date().toISOString().slice(0, 10)}.csv`);
+  link.setAttribute("download", `SGroup_Audit_Ledger_${new Date().toISOString().slice(0, 10)}.csv`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -5198,8 +5288,8 @@ function exportLedgerGobdJson() {
   const rowsToExport = getFilteredLedgerRows();
   const archive = {
     standard: "GoBD § 147 AO / ATLAS 9.1",
-    client: "Red Line Internationale Spedition GmbH · mw1group",
-    eori: "DE88219430",
+    client: "Schäfer & SIS Interlogistik GmbH · S-Group",
+    eori: "DE-SIS-8921",
     exported_at_utc: new Date().toISOString(),
     records_count: rowsToExport.length,
     tamper_seal_algorithm: "SHA-256",
@@ -5230,7 +5320,7 @@ function exportLedgerGobdJson() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.setAttribute("href", url);
-  link.setAttribute("download", `RedLine_GoBD_Audit_Ledger_${new Date().toISOString().slice(0, 10)}.json`);
+  link.setAttribute("download", `SGroup_GoBD_Audit_Ledger_${new Date().toISOString().slice(0, 10)}.json`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -5566,7 +5656,7 @@ Eingangsdatum: ${item.processed_at || 'Heute'}
 
 Sehr geehrte Damen und Herren,
 
-im Rahmen des deterministischen Wareneingangs-Audits (RedLine Gateway) der oben genannten Sendung wurde eine unauflösbare Diskrepanz festgestellt:
+im Rahmen des deterministischen Wareneingangs-Audits (S-Group Gateway) der oben genannten Sendung wurde eine unauflösbare Diskrepanz festgestellt:
 
 FEHLERBEFUND:
 ${item.reasonShort}
@@ -5578,7 +5668,7 @@ Liegegelder (Demurrage & Detention), Verwahrungsentgelte sowie terminalseitige S
 Bitte veranlassen Sie unverzüglich die Klärung und halten Sie die Freitage bis zur Behebung des Befunds an.
 
 Mit freundlichen Grüßen,
-Red Line Internationale Spedition GmbH - mw1group
+Schäfer & SIS Interlogistik GmbH - S-Group
 Zentrale Leitstand-Disposition & Demurrage-Shield` : `To: Carrier / Terminal Operations (${item.carrier})
 Terminal: ${item.port}
 Shipment Ref: ${item.shipment_ref}
@@ -5587,7 +5677,7 @@ Receipt Date: ${item.processed_at || 'Today'}
 
 Dear Sir or Madam,
 
-During automated deterministic inbound auditing (RedLine Gateway) for the referenced shipment, an irreconcilable discrepancy was identified:
+During automated deterministic inbound auditing (S-Group Gateway) for the referenced shipment, an irreconcilable discrepancy was identified:
 
 AUDIT FINDING:
 ${item.reasonShort}
@@ -5599,7 +5689,7 @@ Demurrage, detention, and terminal storage charges resulting from this documenta
 Please initiate an immediate clarification and pause the free-time clock until this issue has been rectified.
 
 Sincerely,
-Red Line Internationale Spedition GmbH - mw1group
+Schäfer & SIS Interlogistik GmbH - S-Group
 Central Dispatch Operations & Demurrage Shield`;
 
   const subjEl = document.getElementById('quar-claim-subject');
@@ -5643,8 +5733,8 @@ function requestQuarRevisedDocs(shipmentRef) {
 
   const isDe = (currentLang === 'de');
   const mailText = isDe
-    ? `Sehr geehrte Damen und Herren,\n\nbei der automatisierten Prüfung der Sendung ${item.shipment_ref} (Container: ${item.unitId}) wurde folgende Diskrepanz festgestellt:\n${item.reasonShort}\n\nUm drohende Standgelder am Terminal ${item.port} abzuwenden, bitten wir umgehend um Übersendung einer korrigierten Packliste bzw. Handelsrechnung.\n\nMit freundlichen Grüßen,\nRed Line Internationale Spedition GmbH / mw1group Leitstand`
-    : `Dear Sir or Madam,\n\nDuring automated deterministic auditing of shipment ${item.shipment_ref} (Container/Unit: ${item.unitId}), the following discrepancy was detected:\n${item.reasonShort}\n\nTo prevent demurrage and storage penalties at terminal ${item.port}, please immediately submit an amended packing list or commercial invoice.\n\nBest regards,\nRed Line Internationale Spedition GmbH / mw1group Central Dispatch`;
+    ? `Sehr geehrte Damen und Herren,\n\nbei der automatisierten Prüfung der Sendung ${item.shipment_ref} (Container: ${item.unitId}) wurde folgende Diskrepanz festgestellt:\n${item.reasonShort}\n\nUm drohende Standgelder am Terminal ${item.port} abzuwenden, bitten wir umgehend um Übersendung einer korrigierten Packliste bzw. Handelsrechnung.\n\nMit freundlichen Grüßen,\nSchäfer & SIS Interlogistik GmbH / S-Group Leitstand Hamburg`
+    : `Dear Sir or Madam,\n\nDuring automated deterministic auditing of shipment ${item.shipment_ref} (Container/Unit: ${item.unitId}), the following discrepancy was detected:\n${item.reasonShort}\n\nTo prevent demurrage and storage penalties at terminal ${item.port}, please immediately submit an amended packing list or commercial invoice.\n\nBest regards,\nSchäfer & SIS Interlogistik GmbH / S-Group Central Dispatch Hamburg`;
 
   navigator.clipboard.writeText(mailText).then(() => {
     alert(t('quar_request_copied') + '\n\n' + mailText);
@@ -5739,7 +5829,7 @@ function exportQuarantineCsv() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement("a");
   link.setAttribute("href", url);
-  link.setAttribute("download", `RedLine_Quarantine_Report_${new Date().toISOString().slice(0, 10)}.csv`);
+  link.setAttribute("download", `SGroup_Quarantine_Report_${new Date().toISOString().slice(0, 10)}.csv`);
   document.body.appendChild(link);
   link.click();
   document.body.removeChild(link);
@@ -6143,10 +6233,10 @@ const tourSteps = [
     tab: 'pipeline',
     targetId: ['stage-4-card', 'stage-5-card'],
     dock: 'left',
-    titleDe: "7. Stufe 4 & 5: ATLAS Freigabe & mw1 myscm T-SQL",
-    titleEn: "7. Stage 4 & 5: ATLAS Pre-Clearance & mw1 myscm T-SQL",
-    descDe: "Die Sendung ist 'PRE-CLEARED FOR DISPATCH'. In Stufe 5 wurde automatisch das T-SQL INSERT-Statement erzeugt, um die Daten direkt in die mw1 myscm ERP-Datenbank (t_myscm_shipment_inbound) einzuspeisen.",
-    descEn: "The shipment is 'PRE-CLEARED FOR DISPATCH'. In Stage 5, the T-SQL INSERT statement was automatically generated to inject the verified data directly into the mw1 myscm ERP table (t_myscm_shipment_inbound).",
+    titleDe: "7. Stufe 4 & 5: ATLAS Freigabe & S-Group T-SQL",
+    titleEn: "7. Stage 4 & 5: ATLAS Pre-Clearance & S-Group T-SQL",
+    descDe: "Die Sendung ist 'PRE-CLEARED FOR DISPATCH'. In Stufe 5 wurde automatisch das T-SQL INSERT-Statement erzeugt, um die Daten direkt in die S-Group ERP-Datenbank (SIS_Staging_Shipments) einzuspeisen.",
+    descEn: "The shipment is 'PRE-CLEARED FOR DISPATCH'. In Stage 5, the T-SQL INSERT statement was automatically generated to inject the verified data directly into the S-Group ERP table (SIS_Staging_Shipments).",
     actionLabelDe: null,
     actionLabelEn: null,
     actionFn: null
@@ -6548,8 +6638,8 @@ let currentWelcomeStep = 1;
 let toolbarPointerTimeout = null;
 
 function checkInitialOnboarding() {
-  const isSuppressedSession = sessionStorage.getItem('redline_onboarding_session_suppressed');
-  const isCompleted = localStorage.getItem('redline_onboarding_completed');
+  const isSuppressedSession = sessionStorage.getItem('sgroup_onboarding_session_suppressed') || sessionStorage.getItem('redline_onboarding_session_suppressed');
+  const isCompleted = localStorage.getItem('sgroup_onboarding_completed') || localStorage.getItem('redline_onboarding_completed');
   if (isSuppressedSession || isCompleted) {
     return;
   }
@@ -6569,6 +6659,7 @@ function openWelcomeSetupModal(step = 1) {
 function closeWelcomeSetupModal(showPointer = false) {
   const modal = document.getElementById('modal-welcome-setup');
   if (modal) modal.classList.add('hidden');
+  sessionStorage.setItem('sgroup_onboarding_session_suppressed', 'true');
   sessionStorage.setItem('redline_onboarding_session_suppressed', 'true');
   if (showPointer) {
     showToolbarPointer();
@@ -6610,6 +6701,7 @@ function setWelcomeStep(stepNumber) {
 
 function selectWelcomeLanguage(lang) {
   currentLang = lang;
+  localStorage.setItem('sgroup_lang', lang);
   localStorage.setItem('redline_lang', lang);
   applyLanguage(lang);
   updateWelcomeLanguageUI();
@@ -6640,6 +6732,7 @@ function updateWelcomeLanguageUI() {
 
 function selectWelcomeTheme(theme) {
   applyTheme(theme);
+  localStorage.setItem('sgroup_theme', theme);
   localStorage.setItem('redline_theme', theme);
   updateWelcomeThemeUI();
 }
@@ -6669,8 +6762,10 @@ function updateWelcomeThemeUI() {
 function finishWelcomeSetup(startTour = false) {
   const chk = document.getElementById('onboarding-chk-dont-ask');
   if (chk && chk.checked) {
+    sessionStorage.setItem('sgroup_onboarding_session_suppressed', 'true');
     sessionStorage.setItem('redline_onboarding_session_suppressed', 'true');
   }
+  localStorage.setItem('sgroup_onboarding_completed', 'true');
   localStorage.setItem('redline_onboarding_completed', 'true');
   closeWelcomeSetupModal(false);
 
@@ -6766,5 +6861,342 @@ window.addEventListener('keydown', (e) => {
     }
   }
 });
+
+// ==========================================
+// S-GROUP DISPATCH, FLEET & LEDGER CONTROLLERS
+// ==========================================
+
+function downloadGobdCsv() {
+  window.location.href = '/api/v1/export/ledger.csv';
+}
+
+let currentLedgerViewMode = 'table';
+
+function toggleLedgerView(mode) {
+  currentLedgerViewMode = mode;
+  const tableSection = document.getElementById('ledger-table-section');
+  const itSection = document.getElementById('ledger-it-section');
+  const btnTable = document.getElementById('btn-ledger-view-table');
+  const btnIt = document.getElementById('btn-ledger-view-it');
+  const btnAll = document.getElementById('btn-ledger-view-all');
+
+  const activeCls = 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#0284C7] text-white border border-[#38BDF8] shadow-sm transition cursor-pointer';
+  const inactiveCls = 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#0A0F1D] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 transition cursor-pointer';
+
+  if (btnTable) btnTable.className = (mode === 'table') ? activeCls : inactiveCls;
+  if (btnIt) btnIt.className = (mode === 'it') ? activeCls : inactiveCls;
+  if (btnAll) btnAll.className = (mode === 'all') ? activeCls : inactiveCls;
+
+  if (tableSection && itSection) {
+    if (mode === 'table') {
+      tableSection.classList.remove('hidden');
+      itSection.classList.add('hidden');
+    } else if (mode === 'it') {
+      tableSection.classList.add('hidden');
+      itSection.classList.remove('hidden');
+      refreshItStagingBuffer();
+      renderItSqlTab();
+      renderItClientTab();
+    } else {
+      tableSection.classList.remove('hidden');
+      itSection.classList.remove('hidden');
+      refreshItStagingBuffer();
+      renderItSqlTab();
+      renderItClientTab();
+    }
+  }
+}
+
+let currentDispatchViewMode = 'split';
+
+function toggleDispatchView(mode) {
+  currentDispatchViewMode = mode;
+  const mapContainer = document.getElementById('dispatch-map-container');
+  const toursContainer = document.getElementById('dispatch-tours-container');
+  const btnMap = document.getElementById('btn-dispatch-view-map');
+  const btnTours = document.getElementById('btn-dispatch-view-tours');
+  const btnSplit = document.getElementById('btn-dispatch-view-split');
+
+  const activeCls = 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#0284C7] text-white border border-[#38BDF8] shadow-sm transition cursor-pointer';
+  const inactiveCls = 'px-3 py-1 rounded-lg text-xs font-semibold bg-[#0A0F1D] hover:bg-[#16223B] border border-[#1E293B] text-slate-300 transition cursor-pointer';
+
+  if (btnMap) btnMap.className = (mode === 'map') ? activeCls : inactiveCls;
+  if (btnTours) btnTours.className = (mode === 'tours') ? activeCls : inactiveCls;
+  if (btnSplit) btnSplit.className = (mode === 'split') ? activeCls : inactiveCls;
+
+  if (mapContainer && toursContainer) {
+    if (mode === 'map') {
+      mapContainer.classList.remove('hidden');
+      toursContainer.classList.add('hidden');
+    } else if (mode === 'tours') {
+      mapContainer.classList.add('hidden');
+      toursContainer.classList.remove('hidden');
+    } else {
+      mapContainer.classList.remove('hidden');
+      toursContainer.classList.remove('hidden');
+    }
+  }
+}
+
+let currentDispatchTours = [];
+
+async function loadDispatchData() {
+  try {
+    const res = await fetch('/api/v1/dispatch/tours');
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const tours = await res.json();
+    currentDispatchTours = tours;
+    renderFeederTours(tours);
+    updateDispatchKpis(tours);
+    updateDispatchTourSelect(tours);
+  } catch (err) {
+    console.error('[DISPATCH] Error loading tours:', err);
+  }
+}
+
+function updateDispatchKpis(tours) {
+  if (!tours || tours.length === 0) return;
+  const totalTours = tours.length;
+  
+  let totalPallets = 0;
+  let maxPallets = 0;
+  let totalWeight = 0;
+  let maxWeight = 0;
+
+  tours.forEach(t => {
+    totalPallets += t.allocated_pallets || 0;
+    maxPallets += t.max_pallets || 33;
+    totalWeight += t.allocated_gross_kg || 0;
+    maxWeight += t.max_gross_payload_kg || 24000;
+  });
+
+  const palletPct = maxPallets > 0 ? Math.round((totalPallets / maxPallets) * 100) : 0;
+  const payloadPct = maxWeight > 0 ? Math.round((totalWeight / maxWeight) * 100) : 0;
+
+  const statTours = document.getElementById('dispatch-stat-tours');
+  if (statTours) statTours.textContent = String(totalTours);
+
+  const statPallets = document.getElementById('dispatch-stat-pallets');
+  const statPalletsSub = document.getElementById('dispatch-stat-pallets-sub');
+  if (statPallets) statPallets.textContent = `${palletPct}%`;
+  if (statPalletsSub) statPalletsSub.textContent = `${totalPallets} / ${maxPallets} bays allocated`;
+
+  const statPayload = document.getElementById('dispatch-stat-payload');
+  const statPayloadSub = document.getElementById('dispatch-stat-payload-sub');
+  if (statPayload) statPayload.textContent = `${payloadPct}%`;
+  if (statPayloadSub) statPayloadSub.textContent = `${(totalWeight / 1000).toFixed(1)}t / ${(maxWeight / 1000).toFixed(1)}t gross weight`;
+
+  const badgeCount = document.getElementById('tours-count-badge');
+  if (badgeCount) badgeCount.textContent = `${totalTours} Touren aktiv`;
+}
+
+function updateDispatchTourSelect(tours) {
+  const sel = document.getElementById('assign-tour-id');
+  if (!sel || !tours || tours.length === 0) return;
+  const currentVal = sel.value;
+  sel.innerHTML = tours.map(t => {
+    const palAvail = t.max_pallets - t.allocated_pallets;
+    const kgAvail = Math.round((t.max_gross_payload_kg - t.allocated_gross_kg) / 100) / 10;
+    return `<option value="${t.tour_id}">${t.tour_id} · ${t.vehicle_plate} (${t.equipment_type}) [${palAvail} Pal / ${kgAvail}t frei]</option>`;
+  }).join('');
+  if (currentVal && tours.some(t => t.tour_id === currentVal)) {
+    sel.value = currentVal;
+  }
+}
+
+function renderFeederTours(tours) {
+  const container = document.getElementById('feeder-tours-list');
+  if (!container) return;
+  if (!tours || tours.length === 0) {
+    container.innerHTML = '<div class="p-6 text-center text-slate-500 text-xs font-mono">Keine aktiven Touren registriert.</div>';
+    return;
+  }
+
+  container.innerHTML = tours.map(t => {
+    const palPct = Math.min(100, Math.round((t.allocated_pallets / t.max_pallets) * 100));
+    const wtPct = Math.min(100, Math.round((t.allocated_gross_kg / t.max_gross_payload_kg) * 100));
+    
+    const palColor = palPct > 90 ? 'bg-amber-500' : (palPct > 70 ? 'bg-sky-500' : 'bg-emerald-500');
+    const wtColor = wtPct > 90 ? 'bg-amber-500' : (wtPct > 70 ? 'bg-indigo-500' : 'bg-emerald-500');
+
+    const statusBadge = (t.status === 'En Route' || t.status === 'Unterwegs')
+      ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-950/60 border border-emerald-500/40 text-emerald-400 flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> Unterwegs</span>'
+      : '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-950/60 border border-sky-500/40 text-sky-400 flex items-center gap-1"><i class="fa-solid fa-dolly text-[9px]"></i> Beladung</span>';
+
+    return `
+      <div class="p-4 rounded-xl bg-[#070B14] border border-[#1E293B] hover:border-slate-700 transition space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div class="flex items-center gap-2">
+            <span class="font-mono text-xs font-bold text-sky-400">${t.tour_id}</span>
+            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-200 border border-slate-700 text-[10px] font-bold font-mono">${t.vehicle_plate}</span>
+            <span class="text-xs text-slate-400 font-medium">${t.equipment_type || 'Mega-Trailer 40t'}</span>
+          </div>
+          <div class="flex items-center gap-2">
+            ${statusBadge}
+            <button type="button" onclick="selectTourForAssignment('${t.tour_id}')" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-[#131D31] hover:bg-[#1E2D4E] border border-[#1E293B] text-slate-200 hover:text-white transition cursor-pointer" title="Für Disposition auswählen">
+              <i class="fa-solid fa-plus text-sky-400 mr-1"></i> Buchen
+            </button>
+          </div>
+        </div>
+
+        <div class="text-xs text-slate-300 flex items-center gap-1.5 truncate">
+          <i class="fa-solid fa-route text-slate-500"></i>
+          <span>${t.route_name}</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-400">Stellplätze:</span>
+              <span class="font-mono font-semibold text-slate-200">${t.allocated_pallets} / ${t.max_pallets} Pal (${palPct}%)</span>
+            </div>
+            <div class="w-full bg-[#162035] rounded-full h-1.5 overflow-hidden">
+              <div class="${palColor} h-1.5 rounded-full transition-all duration-300" style="width: ${palPct}%"></div>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]">
+              <span class="text-slate-400">Nutzlast (§ 34 StVZO):</span>
+              <span class="font-mono font-semibold text-slate-200">${(t.allocated_gross_kg / 1000).toFixed(1)}t / ${(t.max_gross_payload_kg / 1000).toFixed(1)}t (${wtPct}%)</span>
+            </div>
+            <div class="w-full bg-[#162035] rounded-full h-1.5 overflow-hidden">
+              <div class="${wtColor} h-1.5 rounded-full transition-all duration-300" style="width: ${wtPct}%"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-2 border-t border-[#1E293B]/60 text-[11px] text-slate-400 flex-wrap gap-2">
+          <div class="flex items-center gap-2">
+            <span>Fahrer: <span class="font-mono text-sky-400 font-semibold">${t.driver_pseudonym || 'DRV-HAM-491'}</span></span>
+            <span class="text-slate-600">·</span>
+            <span class="text-slate-500">DSGVO Art. 5 pseudonymisiert</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-emerald-400 font-medium">
+            <i class="fa-solid fa-scale-balanced text-[10px]"></i>
+            <span>BALM StVZO § 34 konform</span>
+          </div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+function selectTourForAssignment(tourId) {
+  const sel = document.getElementById('assign-tour-id');
+  if (sel) {
+    sel.value = tourId;
+    sel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    sel.classList.add('ring-2', 'ring-sky-500');
+    setTimeout(() => sel.classList.remove('ring-2', 'ring-sky-500'), 1200);
+  }
+}
+
+async function handleDispatchAssignment(event) {
+  event.preventDefault();
+  const tourId = document.getElementById('assign-tour-id')?.value;
+  const shipmentRef = document.getElementById('assign-shipment-ref')?.value?.trim();
+  const pallets = parseInt(document.getElementById('assign-pallets')?.value || '1', 10);
+  const weightKg = parseFloat(document.getElementById('assign-weight')?.value || '1000');
+  const cargoDesc = document.getElementById('assign-cargo-desc')?.value?.trim() || '';
+
+  const feedbackBox = document.getElementById('assign-feedback-box');
+  const submitBtn = document.getElementById('btn-submit-assignment');
+
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> BALM-Prüfung läuft...';
+  }
+
+  try {
+    const res = await fetch('/api/v1/dispatch/assign', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        tour_id: tourId,
+        shipment_ref: shipmentRef,
+        pallets: pallets,
+        weight_kg: weightKg,
+        cargo_description: cargoDesc
+      })
+    });
+
+    const data = await res.json();
+
+    if (feedbackBox) {
+      feedbackBox.classList.remove('hidden', 'bg-emerald-950/80', 'border-emerald-700', 'text-emerald-300', 'bg-red-950/80', 'border-red-700', 'text-red-300');
+      if (data.success) {
+        feedbackBox.classList.add('bg-emerald-950/80', 'border', 'border-emerald-700', 'text-emerald-300');
+        feedbackBox.innerHTML = `
+          <div class="flex items-start gap-2">
+            <i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i>
+            <div>
+              <div class="font-bold">✓ Transportfreigabe erteilt: ${data.tour_id}</div>
+              <div class="text-[11px] mt-0.5 text-emerald-200/90">${data.message || 'BALM StVZO § 34 Achslast- und Kapazitätsgrenzen eingehalten.'}</div>
+            </div>
+          </div>
+        `;
+        loadDispatchData();
+      } else {
+        feedbackBox.classList.add('bg-red-950/80', 'border', 'border-red-700', 'text-red-300');
+        feedbackBox.innerHTML = `
+          <div class="flex items-start gap-2">
+            <i class="fa-solid fa-triangle-exclamation text-red-400 mt-0.5"></i>
+            <div>
+              <div class="font-bold">⛔ Disposition abgelehnt (BALM-Überladungsschutz)</div>
+              <div class="text-[11px] mt-0.5 text-red-200/90">${data.rejection_reason || data.detail || 'Zulässige Nutzlast oder Stellplatzgrenze überschritten (§ 34 StVZO).'}</div>
+            </div>
+          </div>
+        `;
+      }
+    }
+  } catch (err) {
+    console.error('[DISPATCH] Error submitting assignment:', err);
+    if (feedbackBox) {
+      feedbackBox.classList.remove('hidden');
+      feedbackBox.className = 'p-3 rounded-lg text-xs font-medium bg-red-950/80 border border-red-700 text-red-300';
+      feedbackBox.textContent = `Verbindungsfehler: ${err.message}`;
+    }
+  } finally {
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fa-solid fa-route"></i> Sendung auf Tour disponieren';
+    }
+  }
+}
+
+function populateAssignRefFromRecent() {
+  const input = document.getElementById('assign-shipment-ref');
+  if (!input) return;
+  if (allLedgerRows && allLedgerRows.length > 0) {
+    input.value = allLedgerRows[0].shipment_ref;
+  } else if (currentPipelineData && currentPipelineData.shipment_id) {
+    input.value = currentPipelineData.shipment_id;
+  }
+}
+
+async function triggerGdprPrune() {
+  const btn = document.getElementById('btn-gdpr-prune');
+  const origHtml = btn ? btn.innerHTML : '';
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Bereinigung...';
+  }
+
+  try {
+    const res = await fetch('/api/v1/compliance/prune', { method: 'POST' });
+    const data = await res.json();
+    alert(`DSGVO Art. 5 (1) e & Betriebsrat-Bereinigung:\n\nErfolgreich ${data.records_pruned} historische Telemetriedatenpunkte älter als 90 Tage unwiderruflich entfernt.\nRechtsgrundlage: ${data.legal_basis}`);
+    loadDispatchData();
+  } catch (err) {
+    alert(`Fehler bei DSGVO-Bereinigung: ${err.message}`);
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = origHtml;
+    }
+  }
+}
+
 
 

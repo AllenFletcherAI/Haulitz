@@ -1,0 +1,1397 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAULITZ // Autonomous Freight Terminal</title>
+    <style>
+        :root {
+            --bg-canvas: #090c10;
+            --bg-surface: #111622;
+            --bg-elevated: #161d2d;
+            --bg-highlight: #1d263a;
+
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-strong: rgba(255, 255, 255, 0.16);
+
+            --text-hero: #ffffff;
+            --text-body: #e2e8f0;
+            --text-muted: #8b9bb4;
+            --text-dim: #546682;
+
+            --apple-blue: #0071e3;
+            --apple-blue-hover: #0077ed;
+            --apple-blue-bright: #0a84ff;
+            --apple-cyan: #30d158;
+            --apple-emerald: #34c759;
+            --apple-amber: #ff9f0a;
+            --apple-rose: #ff453a;
+            --whatsapp-green: #25D366;
+
+            --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", sans-serif;
+            --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100vh;
+            overflow: hidden;
+            background-color: var(--bg-canvas);
+            color: var(--text-body);
+            font-family: var(--font-display);
+            -webkit-font-smoothing: antialiased;
+            user-select: none;
+        }
+
+        /* Top Navigation Bar */
+        .top-bar {
+            height: 52px;
+            padding: 0 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-subtle);
+            background: rgba(17, 22, 34, 0.7);
+            backdrop-filter: blur(20px);
+            z-index: 50;
+            flex-shrink: 0;
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-name {
+            font-family: var(--font-display);
+            font-size: 16px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            color: var(--text-hero);
+        }
+
+        .brand-pill {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: rgba(10, 132, 255, 0.14);
+            color: var(--apple-blue-bright);
+            border: 1px solid rgba(10, 132, 255, 0.28);
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .system-status {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--apple-emerald);
+            letter-spacing: 0.02em;
+        }
+
+        .pulse {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--apple-emerald);
+            box-shadow: 0 0 10px var(--apple-emerald);
+        }
+
+        .quarantine-tag {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 999px;
+            background: rgba(255, 69, 58, 0.12);
+            border: 1px solid rgba(255, 69, 58, 0.28);
+            color: var(--apple-rose);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+        }
+
+        .quarantine-tag:hover {
+            background: var(--apple-rose);
+            color: #fff;
+        }
+
+        /* Screen Layout Grid */
+        .app-viewport {
+            display: grid;
+            grid-template-columns: 46% 54%;
+            height: calc(100vh - 52px);
+            overflow: hidden;
+        }
+
+        /* Left Half: Inspector */
+        .left-inspector {
+            display: flex;
+            flex-direction: column;
+            border-right: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            overflow: hidden;
+            height: 100%;
+            position: relative;
+        }
+
+        .inspector-header {
+            height: 48px;
+            padding: 0 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--border-subtle);
+            flex-shrink: 0;
+        }
+
+        .inspector-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-hero);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .inspector-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .upload-btn {
+            background-color: var(--apple-blue);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            padding: 5px 14px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.02em;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0, 113, 227, 0.4);
+            transition: background-color 0.15s ease, transform 0.1s ease, box-shadow 0.15s ease;
+        }
+
+        .upload-btn:hover {
+            background-color: var(--apple-blue-hover);
+            box-shadow: 0 3px 10px rgba(0, 113, 227, 0.6);
+            transform: translateY(-0.5px);
+        }
+
+        .upload-btn:active {
+            transform: translateY(0.5px);
+        }
+
+        .pdf-scroll-view {
+            flex: 1;
+            overflow-y: auto;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 18px;
+            background: #05070a;
+            position: relative;
+        }
+
+        .pdf-paper {
+            max-width: 100%;
+            background: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.7);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .pdf-paper img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        .drag-drop-overlay {
+            position: absolute;
+            inset: 8px;
+            border: 2px dashed var(--apple-blue-bright);
+            background: rgba(10, 132, 255, 0.12);
+            backdrop-filter: blur(6px);
+            border-radius: 12px;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            z-index: 40;
+            pointer-events: none;
+            animation: fadeIn 0.15s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.98);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .drag-drop-overlay.active {
+            display: flex;
+        }
+
+        .drag-drop-icon {
+            font-size: 32px;
+            color: var(--apple-blue-bright);
+        }
+
+        .drag-drop-text {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-hero);
+            letter-spacing: 0.02em;
+        }
+
+        .drag-drop-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .activity-feedback-pill {
+            position: absolute;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%) translateY(-6px);
+            background: rgba(17, 22, 34, 0.88);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), 0 0 14px rgba(10, 132, 255, 0.25);
+            backdrop-filter: blur(16px);
+            padding: 8px 18px;
+            border-radius: 999px;
+            display: none;
+            align-items: center;
+            gap: 12px;
+            z-index: 60;
+            opacity: 0;
+            transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .activity-feedback-pill.active {
+            display: flex;
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .pill-spinner {
+            width: 15px;
+            height: 15px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-top-color: var(--apple-blue-bright);
+            border-radius: 50%;
+            animation: spinSmooth 0.7s linear infinite;
+        }
+
+        @keyframes spinSmooth {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .pill-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-hero);
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+        }
+
+        .ingest-skeleton-box {
+            width: 82%;
+            max-width: 520px;
+            height: 680px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 25%, rgba(255, 255, 255, 0.06) 50%, rgba(255, 255, 255, 0.02) 75%);
+            background-size: 200% 200%;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.6);
+            display: none;
+            flex-direction: column;
+            padding: 36px 32px;
+            gap: 16px;
+            animation: pulseShimmer 1.8s ease-in-out infinite;
+        }
+
+        @keyframes pulseShimmer {
+            0% {
+                background-position: 200% 0;
+                opacity: 0.6;
+            }
+
+            50% {
+                opacity: 0.9;
+            }
+
+            100% {
+                background-position: -200% 0;
+                opacity: 0.6;
+            }
+        }
+
+        .skeleton-line {
+            height: 14px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 4px;
+        }
+
+        /* Right Half: Control & Data Deck */
+        .right-deck {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            background: var(--bg-canvas);
+            overflow: hidden;
+        }
+
+        .segment-bar {
+            height: 48px;
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+            border-bottom: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            gap: 6px;
+            flex-shrink: 0;
+        }
+
+        .segment-btn {
+            background: transparent;
+            border: none;
+            padding: 6px 14px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .segment-btn.active {
+            background: var(--bg-highlight);
+            color: var(--text-hero);
+        }
+
+        .segment-btn:hover:not(.active) {
+            color: var(--text-hero);
+        }
+
+        .deck-panel {
+            flex: 1;
+            display: none;
+            padding: 20px;
+            overflow: hidden;
+            flex-direction: column;
+        }
+
+        .deck-panel.active {
+            display: flex;
+        }
+
+        .hero-stat-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 18px;
+            flex-shrink: 0;
+        }
+
+        .stat-tile {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: border-color 0.2s ease;
+        }
+
+        .stat-tile:hover {
+            border-color: var(--border-strong);
+        }
+
+        .stat-caption {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .stat-figure {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-hero);
+            letter-spacing: -0.02em;
+        }
+
+        .stat-figure.highlight {
+            color: #38bdf8;
+        }
+
+        .deck-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            margin-bottom: 16px;
+        }
+
+        .deck-card-header {
+            padding: 12px 18px;
+            border-bottom: 1px solid var(--border-subtle);
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stop-row-item {
+            display: grid;
+            grid-template-columns: 50px 100px 1fr 1fr 220px;
+            align-items: center;
+            padding: 12px 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+            font-size: 13px;
+        }
+
+        .stop-row-item:last-child {
+            border-bottom: none;
+        }
+
+        .stop-seq {
+            font-weight: 700;
+            color: var(--text-dim);
+            font-family: var(--font-mono);
+            font-size: 12px;
+        }
+
+        .stop-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            width: fit-content;
+        }
+
+        .badge-pickup {
+            background: rgba(10, 132, 255, 0.16);
+            color: #60a5fa;
+            border: 1px solid rgba(10, 132, 255, 0.3);
+        }
+
+        .badge-delivery {
+            background: rgba(52, 199, 89, 0.16);
+            color: #4ade80;
+            border: 1px solid rgba(52, 199, 89, 0.3);
+        }
+
+        .facility-title {
+            font-weight: 600;
+            color: var(--text-hero);
+        }
+
+        .location-sub {
+            color: var(--text-muted);
+        }
+
+        .window-group {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: var(--font-mono);
+        }
+
+        .date-badge {
+            background: rgba(6, 182, 212, 0.12);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            color: #38bdf8;
+            font-weight: 700;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: help;
+        }
+
+        .time-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border-subtle);
+            color: #cbd5e1;
+            padding: 3px 8px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .terms-summary-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 16px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .terms-meta-strip {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            font-size: 13px;
+        }
+
+        .meta-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            background: var(--bg-elevated);
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            color: var(--text-body);
+        }
+
+        .meta-chip strong {
+            color: var(--text-hero);
+        }
+
+        .instruction-callout {
+            background: rgba(10, 132, 255, 0.06);
+            border-left: 3px solid var(--apple-blue-bright);
+            border-radius: 0 8px 8px 0;
+            padding: 10px 14px;
+            font-size: 13px;
+            line-height: 1.5;
+            color: var(--text-hero);
+        }
+
+        .btn-action {
+            background: var(--bg-elevated);
+            border: 1px solid var(--border-strong);
+            color: var(--text-hero);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.15s ease;
+        }
+
+        .btn-action:hover:not(:disabled) {
+            background: var(--bg-highlight);
+        }
+
+        .btn-action:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            border-color: var(--border-subtle);
+        }
+
+        .btn-action .progress-bar {
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            height: 3px;
+            width: 0%;
+            background: var(--whatsapp-green);
+            box-shadow: 0 0 10px var(--whatsapp-green);
+            transition: width 0.1s linear;
+        }
+
+        .modal-sheet {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(8px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .modal-sheet.active {
+            display: flex;
+        }
+
+        .modal-inner {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-strong);
+            border-radius: 16px;
+            width: 400px;
+            padding: 24px;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-hero);
+            margin-bottom: 8px;
+        }
+
+        .modal-desc {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .modal-foot {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Top Bar -->
+    <header class="top-bar">
+        <div class="brand-wrap">
+            <span class="brand-name">HAULITZ</span>
+            <span class="brand-pill">AUTONOMOUS DISPATCH</span>
+        </div>
+        <div class="top-actions">
+            <div class="system-status">
+                <div class="pulse"></div>
+                <span>OPERATIONAL</span>
+            </div>
+            <div id="quarantineToggleBtn" class="quarantine-tag">
+                <span>QUARANTINE</span>
+                <span id="quarantineCountBadge">0</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Viewport -->
+    <main class="app-viewport">
+
+        <!-- Left Inspector (Supports Direct Drag & Drop, Paste, Multi-page Navigation) -->
+        <section class="left-inspector" id="leftInspectorSection">
+            <!-- Tactile Ingestion Feedback Pill -->
+            <div id="feedbackPill" class="activity-feedback-pill">
+                <div class="pill-spinner" id="pillSpinnerIcon"></div>
+                <span class="pill-text" id="pillStatusText">Ingesting file...</span>
+            </div>
+
+            <div class="inspector-header">
+                <div class="inspector-title">
+                    <span>SOURCE RATE CONFIRMATION</span>
+                </div>
+                <div class="inspector-actions">
+                    <button id="prevPageBtn" class="btn-action" disabled>&lt;</button>
+                    <span id="pageIndicator"
+                        style="font-size: 12px; font-weight: 600; color: var(--text-muted); margin: 0 4px;">Page
+                        1</span>
+                    <button id="nextPageBtn" class="btn-action" disabled>&gt;</button>
+                    <button class="upload-btn" onclick="document.getElementById('fileInput').click()">Upload
+                        New</button>
+                    <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg" style="display: none;">
+                </div>
+            </div>
+
+            <div id="previewViewport" class="pdf-scroll-view">
+                <div id="emptyNotice"
+                    style="margin-top: 80px; text-align: center; color: var(--text-dim); font-size: 13px; font-weight: 600; line-height: 1.8;">
+                    [ SELECT OR UPLOAD DOCUMENT ]<br>
+                    <span style="font-size: 11px; font-weight: 500; color: var(--apple-blue-bright);">Drag & Drop file
+                        or Paste (Ctrl+V) anywhere</span>
+                </div>
+
+                <div id="ingestSkeleton" class="ingest-skeleton-box">
+                    <div class="skeleton-line" style="width: 45%;"></div>
+                    <div class="skeleton-line" style="width: 75%; height: 18px; margin-top: 10px;"></div>
+                    <div class="skeleton-line" style="width: 60%;"></div>
+                    <div class="skeleton-line" style="width: 90%; margin-top: 24px;"></div>
+                    <div class="skeleton-line" style="width: 85%;"></div>
+                    <div class="skeleton-line" style="width: 80%;"></div>
+                    <div class="skeleton-line" style="width: 50%; margin-top: 24px;"></div>
+                    <div class="skeleton-line" style="width: 70%;"></div>
+                </div>
+
+                <div id="canvasWrapper" class="pdf-paper" style="display: none;">
+                    <img id="documentPreviewImg" src="" alt="Document Preview">
+                </div>
+
+                <div id="dragDropOverlay" class="drag-drop-overlay">
+                    <div class="drag-drop-icon">⇪</div>
+                    <div class="drag-drop-text">Drop Rate Confirmation Here</div>
+                    <div class="drag-drop-sub">PDF, PNG, JPG accepted automatically</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Right Control Deck -->
+        <section class="right-deck">
+            <nav class="segment-bar">
+                <button class="segment-btn active" data-tab="documents">Inbound Ledger</button>
+                <button class="segment-btn" data-tab="extraction">Rate Summary</button>
+                <button class="segment-btn" data-tab="audit">Compliance</button>
+                <button class="segment-btn" data-tab="dispatch">TMS Payload</button>
+            </nav>
+
+            <!-- 1. Inbound Documents Ledger (Default Tab) -->
+            <div id="tab-documents" class="deck-panel active">
+                <div class="deck-card" style="flex: 1;">
+                    <div class="deck-card-header">
+                        <span>Inbound Document Repository</span>
+                        <div style="display: flex; gap: 8px;">
+                            <button id="toggleConfirmSettingBtn" class="btn-action"
+                                onclick="window.toggleDeleteConfirmSetting()">Confirm: ON</button>
+                            <button id="refreshDocsBtn" class="btn-action">
+                                <span>Refresh</span>
+                                <span id="refreshProgressBar" class="progress-bar"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <div style="flex: 1; overflow-y: auto;">
+                        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
+                            <thead>
+                                <tr
+                                    style="border-bottom: 1px solid var(--border-subtle); color: var(--text-dim); font-size: 11px; text-transform: uppercase;">
+                                    <th style="padding: 12px 16px;">Doc ID</th>
+                                    <th style="padding: 12px 16px;">File</th>
+                                    <th style="padding: 12px 16px;">Confidence</th>
+                                    <th style="padding: 12px 16px;">Status</th>
+                                    <th style="padding: 12px 16px; text-align: right;">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="documentsTableBody"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Rate Summary Panel -->
+            <div id="tab-extraction" class="deck-panel">
+                <div class="hero-stat-row">
+                    <div class="stat-tile">
+                        <span class="stat-caption">Line-Haul Agreed</span>
+                        <span class="stat-figure highlight" id="valLineHaul">$0.00</span>
+                    </div>
+                    <div class="stat-tile">
+                        <span class="stat-caption">Certified Weight</span>
+                        <span class="stat-figure" id="valWeight">0 lbs</span>
+                    </div>
+                    <div class="stat-tile">
+                        <span class="stat-caption">Assigned Carrier</span>
+                        <span class="stat-figure" id="valCarrierMC">N/A</span>
+                    </div>
+                    <div class="stat-tile">
+                        <span class="stat-caption">AI Confidence</span>
+                        <span class="stat-figure" id="valConfidence" style="color: var(--apple-emerald);">0.0%</span>
+                    </div>
+                </div>
+
+                <div class="deck-card">
+                    <div class="deck-card-header">
+                        <span>Route Manifest & Appointment Windows</span>
+                        <span id="stopsCountLabel" style="font-size: 11px; color: var(--apple-blue-bright);">2 Stops
+                            Ordered</span>
+                    </div>
+                    <div id="stopsListContainer"></div>
+                </div>
+
+                <div class="terms-summary-card">
+                    <div class="terms-meta-strip" id="termsMetaStrip"></div>
+                    <div id="instructionsWrapper" class="instruction-callout"></div>
+                </div>
+            </div>
+
+            <!-- 3. Compliance Tab -->
+            <div id="tab-audit" class="deck-panel">
+                <div class="deck-card" style="flex: 1; overflow-y: auto;">
+                    <div class="deck-card-header">
+                        <span>Safety & FMCSA Rules Verification</span>
+                    </div>
+                    <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 13px;">
+                        <thead>
+                            <tr
+                                style="border-bottom: 1px solid var(--border-subtle); color: var(--text-dim); font-size: 11px; text-transform: uppercase;">
+                                <th style="padding: 12px 18px;">Audit Policy</th>
+                                <th style="padding: 12px 18px;">Rule Requirement</th>
+                                <th style="padding: 12px 18px;">Observed Metric</th>
+                                <th style="padding: 12px 18px; text-align: right;">Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- 4. TMS Payload Tab -->
+            <div id="tab-dispatch" class="deck-panel">
+                <div class="deck-card" style="flex: 1;">
+                    <div class="deck-card-header">
+                        <span>Outbound McLeod / TMW Dispatch JSON</span>
+                    </div>
+                    <pre id="tmsPayloadViewer"
+                        style="flex: 1; padding: 18px; font-family: var(--font-mono); font-size: 12px; color: var(--apple-blue-bright); overflow: auto; background: var(--bg-canvas);"></pre>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Delete Modal Sheet -->
+    <div id="deleteConfirmModal" class="modal-sheet">
+        <div class="modal-inner">
+            <div class="modal-title">Delete Document?</div>
+            <div id="deleteModalMessage" class="modal-desc">This action permanently deletes this rate confirmation and
+                its ledger records.</div>
+            <div class="modal-foot">
+                <button id="cancelDeleteBtn" class="btn-action">Cancel</button>
+                <button id="confirmDeleteBtn" class="btn-action"
+                    style="background: var(--apple-rose); border-color: var(--apple-rose); color: #fff;">Delete</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentDocId = null;
+        let currentPage = 1;
+        let currentTotalPages = 1;
+        let pendingDeleteDocId = null;
+        let isRefreshing = false;
+        let progressTimer = null;
+
+        const MONTHS = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+
+        function getOrdinal(n) {
+            if (n >= 11 && n <= 13) return 'th';
+            const last = n % 10;
+            return last === 1 ? 'st' : last === 2 ? 'nd' : last === 3 ? 'rd' : 'th';
+        }
+
+        function formatAppointmentWindow(rawWindow, tooltipExplicit) {
+            if (!rawWindow || rawWindow === 'FCFS' || rawWindow === 'N/A') {
+                return { date: 'FCFS', time: '', tooltip: 'First Come, First Served' };
+            }
+
+            let date = '';
+            let time = '';
+            let tooltip = tooltipExplicit || '';
+
+            const parts = rawWindow.trim().split(/\s+/);
+            if (parts.length > 0 && /^\d{2}\/\d{2}\/\d{4}$/.test(parts[0])) {
+                date = parts[0];
+                time = parts.slice(1).join(' ');
+            } else if (parts.length > 0 && /^\d{4}[-/.]\d{1,2}[-/.]\d{1,2}$/.test(parts[0])) {
+                const [y, m, d] = parts[0].split(/[-/.]/).map(Number);
+                date = `${String(m).padStart(2, '0')}/${String(d).padStart(2, '0')}/${y}`;
+                time = parts.slice(1).join(' ');
+            } else {
+                return { date: rawWindow, time: '', tooltip: rawWindow };
+            }
+
+            if (!tooltip && date) {
+                const [m, d, y] = date.split('/').map(Number);
+                tooltip = `${MONTHS[m]} ${d}${getOrdinal(d)}, ${y}`;
+            } else if (tooltip) {
+                tooltip = tooltip.replace(/\s*\(\d{2}:\d{2}\s*-\s*\d{2}:\d{2}\)/g, '').trim();
+            }
+
+            return { date, time, tooltip };
+        }
+
+        const fileInput = document.getElementById('fileInput');
+        const refreshDocsBtn = document.getElementById('refreshDocsBtn');
+        const refreshProgressBar = document.getElementById('refreshProgressBar');
+        const toggleConfirmSettingBtn = document.getElementById('toggleConfirmSettingBtn');
+        const prevPageBtn = document.getElementById('prevPageBtn');
+        const nextPageBtn = document.getElementById('nextPageBtn');
+        const pageIndicator = document.getElementById('pageIndicator');
+        const canvasWrapper = document.getElementById('canvasWrapper');
+        const emptyNotice = document.getElementById('emptyNotice');
+        const ingestSkeleton = document.getElementById('ingestSkeleton');
+        const documentPreviewImg = document.getElementById('documentPreviewImg');
+
+        const feedbackPill = document.getElementById('feedbackPill');
+        const pillSpinnerIcon = document.getElementById('pillSpinnerIcon');
+        const pillStatusText = document.getElementById('pillStatusText');
+
+        const leftInspectorSection = document.getElementById('leftInspectorSection');
+        const dragDropOverlay = document.getElementById('dragDropOverlay');
+
+        const deleteConfirmModal = document.getElementById('deleteConfirmModal');
+        const cancelDeleteBtn = document.getElementById('cancelDeleteBtn');
+        const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
+
+        function showIngestionLoading(fileName) {
+            if (emptyNotice) emptyNotice.style.display = 'none';
+            if (canvasWrapper) canvasWrapper.style.display = 'none';
+            if (ingestSkeleton) ingestSkeleton.style.display = 'flex';
+
+            if (feedbackPill) {
+                feedbackPill.classList.add('active');
+                pillSpinnerIcon.style.display = 'block';
+                pillSpinnerIcon.style.borderColor = 'rgba(255,255,255,0.2)';
+                pillSpinnerIcon.style.borderTopColor = 'var(--apple-blue-bright)';
+                pillStatusText.innerText = fileName ? `Ingesting ${fileName.length > 20 ? fileName.slice(0, 18) + '...' : fileName}...` : 'Ingesting file...';
+            }
+
+            if (progressTimer) clearInterval(progressTimer);
+            const startTime = Date.now();
+
+            progressTimer = setInterval(() => {
+                const elapsed = Date.now() - startTime;
+                if (elapsed > 700 && elapsed < 2000) {
+                    pillStatusText.innerText = 'Validating and rendering...';
+                } else if (elapsed >= 2000) {
+                    pillStatusText.innerText = 'Preparing terminal preview...';
+                }
+            }, 500);
+        }
+
+        function hideIngestionLoading(success = true) {
+            if (progressTimer) {
+                clearInterval(progressTimer);
+                progressTimer = null;
+            }
+
+            if (ingestSkeleton) ingestSkeleton.style.display = 'none';
+
+            if (feedbackPill) {
+                if (success) {
+                    pillSpinnerIcon.style.display = 'none';
+                    pillStatusText.innerHTML = '<span style="color: var(--apple-emerald);">✓</span> Ingestion complete';
+                }
+                setTimeout(() => {
+                    feedbackPill.classList.remove('active');
+                }, 550);
+            }
+        }
+
+        function updateConfirmSettingUI() {
+            const skip = localStorage.getItem('haulitz_skip_delete_confirm') === 'true';
+            if (toggleConfirmSettingBtn) {
+                toggleConfirmSettingBtn.innerText = skip ? 'Confirm: OFF' : 'Confirm: ON';
+            }
+        }
+
+        window.toggleDeleteConfirmSetting = function () {
+            const current = localStorage.getItem('haulitz_skip_delete_confirm') === 'true';
+            localStorage.setItem('haulitz_skip_delete_confirm', (!current).toString());
+            updateConfirmSettingUI();
+        };
+
+        function updatePageControls() {
+            if (!currentDocId) {
+                prevPageBtn.disabled = true;
+                nextPageBtn.disabled = true;
+                pageIndicator.innerText = 'Page 1 of 1';
+                return;
+            }
+            pageIndicator.innerText = `Page ${currentPage} of ${currentTotalPages}`;
+            prevPageBtn.disabled = (currentPage <= 1);
+            nextPageBtn.disabled = (currentPage >= currentTotalPages);
+        }
+
+        function switchTab(name) {
+            document.querySelectorAll('.segment-btn').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.deck-panel').forEach(p => p.classList.remove('active'));
+            const b = document.querySelector(`.segment-btn[data-tab="${name}"]`);
+            const p = document.getElementById(`tab-${name}`);
+            if (b) b.classList.add('active');
+            if (p) p.classList.add('active');
+        }
+
+        document.querySelectorAll('.segment-btn').forEach(btn => {
+            btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+
+        async function processUploadedFile(file) {
+            if (!file) return;
+
+            showIngestionLoading(file.name);
+
+            const fd = new FormData();
+            fd.append('file', file);
+            try {
+                const res = await fetch('/api/documents/upload', { method: 'POST', body: fd });
+                if (res.ok) {
+                    const doc = await res.json();
+                    await loadDocuments();
+                    await window.selectDocument(doc.id, false);
+                    hideIngestionLoading(true);
+                } else {
+                    hideIngestionLoading(false);
+                    const err = await res.json().catch(() => ({}));
+                    alert('Upload failed: ' + (err.detail || 'Server error'));
+                }
+            } catch (err) {
+                hideIngestionLoading(false);
+                console.error('[Haulitz] Ingestion error:', err);
+                alert('File upload error.');
+            }
+        }
+
+        if (fileInput) {
+            fileInput.addEventListener('change', (e) => {
+                if (e.target.files && e.target.files.length > 0) {
+                    processUploadedFile(e.target.files[0]);
+                }
+            });
+        }
+
+        // ── Drag & Drop Implementation ──────────────────────────────────────
+        let dragCounter = 0;
+
+        if (leftInspectorSection && dragDropOverlay) {
+            ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+                leftInspectorSection.addEventListener(eventName, (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                });
+            });
+
+            leftInspectorSection.addEventListener('dragenter', (e) => {
+                dragCounter++;
+                if (e.dataTransfer && e.dataTransfer.types && Array.from(e.dataTransfer.types).includes('Files')) {
+                    dragDropOverlay.classList.add('active');
+                }
+            });
+
+            leftInspectorSection.addEventListener('dragleave', () => {
+                dragCounter--;
+                if (dragCounter <= 0) {
+                    dragCounter = 0;
+                    dragDropOverlay.classList.remove('active');
+                }
+            });
+
+            leftInspectorSection.addEventListener('drop', (e) => {
+                dragCounter = 0;
+                dragDropOverlay.classList.remove('active');
+                const dt = e.dataTransfer;
+                if (dt && dt.files && dt.files.length > 0) {
+                    processUploadedFile(dt.files[0]);
+                }
+            });
+        }
+
+        // ── Clipboard Paste (Ctrl+V / Cmd+V) Implementation ─────────────────
+        window.addEventListener('paste', async (e) => {
+            if (['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) return;
+
+            const clipboardData = e.clipboardData || window.clipboardData;
+            if (!clipboardData) return;
+
+            const items = clipboardData.items;
+            if (!items) return;
+
+            for (let i = 0; i < items.length; i++) {
+                const item = items[i];
+                if (item.kind === 'file') {
+                    const file = item.getAsFile();
+                    if (file) {
+                        e.preventDefault();
+                        let uploadFile = file;
+                        if (!file.name || file.name === 'image.png') {
+                            const ext = file.type === 'application/pdf' ? '.pdf' : '.png';
+                            uploadFile = new File([file], `Pasted_RateCon_${Date.now()}${ext}`, { type: file.type });
+                        }
+                        await processUploadedFile(uploadFile);
+                        return;
+                    }
+                }
+            }
+        });
+
+        async function triggerRefresh() {
+            if (isRefreshing) return;
+            isRefreshing = true;
+            refreshDocsBtn.disabled = true;
+
+            if (refreshProgressBar) {
+                refreshProgressBar.style.transition = 'width 0.25s ease-out';
+                refreshProgressBar.style.width = '60%';
+            }
+
+            await loadDocuments();
+
+            if (refreshProgressBar) {
+                refreshProgressBar.style.transition = 'width 0.1s ease-in';
+                refreshProgressBar.style.width = '100%';
+            }
+
+            setTimeout(() => {
+                if (refreshProgressBar) {
+                    refreshProgressBar.style.transition = 'none';
+                    refreshProgressBar.style.width = '0%';
+                }
+                refreshDocsBtn.disabled = false;
+                isRefreshing = false;
+            }, 250);
+        }
+
+        if (refreshDocsBtn) refreshDocsBtn.addEventListener('click', triggerRefresh);
+
+        async function loadDocuments() {
+            try {
+                const res = await fetch('/api/documents');
+                if (!res.ok) return;
+                const docs = await res.json();
+                const tbody = document.getElementById('documentsTableBody');
+                tbody.innerHTML = '';
+
+                docs.forEach(d => {
+                    const isCurrent = currentDocId === d.id;
+                    const tr = document.createElement('tr');
+                    tr.style.borderBottom = '1px solid rgba(255, 255, 255, 0.05)';
+                    tr.innerHTML = `
+            <td style="padding: 12px 16px; font-family: var(--font-mono); color: var(--text-dim);">#${d.id}</td>
+            <td style="padding: 12px 16px; font-weight: 600; color: var(--text-hero);">${d.filename}</td>
+            <td style="padding: 12px 16px; font-family: var(--font-mono); color: var(--apple-emerald);">${d.confidence_score ? (d.confidence_score * 100).toFixed(1) + '%' : 'Pending'}</td>
+            <td style="padding: 12px 16px;">
+              <span class="stop-badge ${d.status === 'dispatched' ? 'badge-delivery' : 'badge-pickup'}">${(d.status || '').toUpperCase()}</span>
+            </td>
+            <td style="padding: 12px 16px; text-align: right;">
+              <div style="display: inline-flex; gap: 6px;">
+                <button class="btn-action" onclick="window.selectDocument(${d.id}, true)">${isCurrent ? 'Viewing' : 'Inspect'}</button>
+                <button class="btn-action" style="background: var(--apple-blue); color: #fff; border-color: var(--apple-blue);" onclick="window.processDocument(${d.id})">Process</button>
+                <button class="btn-action" style="color: var(--apple-rose);" onclick="window.deleteDoc(${d.id})">×</button>
+              </div>
+            </td>
+          `;
+                    tbody.appendChild(tr);
+                });
+
+                const quarantined = docs.filter(d => (d.status || '').toLowerCase() === 'quarantined');
+                document.getElementById('quarantineCountBadge').innerText = quarantined.length;
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        window.selectDocument = async function (id, autoSwitchTab = false) {
+            currentDocId = id;
+            currentPage = 1;
+
+            if (emptyNotice) emptyNotice.style.display = 'none';
+            if (ingestSkeleton) ingestSkeleton.style.display = 'none';
+            if (canvasWrapper) canvasWrapper.style.display = 'block';
+            documentPreviewImg.src = `/api/documents/${id}/pages/${currentPage}?t=${Date.now()}`;
+
+            await loadDetails(id);
+
+            if (autoSwitchTab) switchTab('extraction');
+        };
+
+        window.processDocument = async function (id) {
+            try {
+                const res = await fetch(`/api/documents/${id}/process`, { method: 'POST' });
+                if (res.ok) {
+                    await loadDocuments();
+                    await window.selectDocument(id, true);
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        };
+
+        window.deleteDoc = function (id) {
+            if (localStorage.getItem('haulitz_skip_delete_confirm') === 'true') {
+                executeDelete(id);
+                return;
+            }
+            pendingDeleteDocId = id;
+            deleteConfirmModal.classList.add('active');
+        };
+
+        cancelDeleteBtn.addEventListener('click', () => {
+            deleteConfirmModal.classList.remove('active');
+            pendingDeleteDocId = null;
+        });
+
+        confirmDeleteBtn.addEventListener('click', async () => {
+            deleteConfirmModal.classList.remove('active');
+            if (pendingDeleteDocId !== null) {
+                const id = pendingDeleteDocId;
+                pendingDeleteDocId = null;
+                await executeDelete(id);
+            }
+        });
+
+        async function executeDelete(id) {
+            try {
+                const res = await fetch(`/api/documents/${id}`, { method: 'DELETE' });
+                if (res.ok) {
+                    if (currentDocId === id) {
+                        currentDocId = null;
+                        canvasWrapper.style.display = 'none';
+                        emptyNotice.style.display = 'block';
+                        updatePageControls();
+                    }
+                    await loadDocuments();
+                }
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        async function loadDetails(id) {
+            try {
+                const res = await fetch(`/api/documents/${id}`);
+                if (!res.ok) return;
+                const doc = await res.json();
+
+                // Accurately set total pages from backend document record
+                currentTotalPages = Number(doc.page_count) || 1;
+                updatePageControls();
+
+                // Populate Hero Metrics
+                const ext = doc.extraction || {};
+                document.getElementById('valLineHaul').innerText = ext.line_haul_rate ? `$${Number(ext.line_haul_rate).toLocaleString()}` : '$0.00';
+                document.getElementById('valWeight').innerText = ext.total_weight ? `${Number(ext.total_weight).toLocaleString()} lbs` : 'N/A';
+                document.getElementById('valCarrierMC').innerText = ext.carrier_mc ? (String(ext.carrier_mc).startsWith('MC-') ? ext.carrier_mc : `MC-${ext.carrier_mc}`) : 'N/A';
+                document.getElementById('valConfidence').innerText = doc.confidence_score ? (doc.confidence_score * 100).toFixed(1) + '%' : '0.0%';
+
+                // Populate Stops Manifest
+                const stopsContainer = document.getElementById('stopsListContainer');
+                stopsContainer.innerHTML = '';
+                if (ext.stops && ext.stops.length > 0) {
+                    document.getElementById('stopsCountLabel').innerText = `${ext.stops.length} Stops Sequence`;
+                    ext.stops.forEach(st => {
+                        const win = formatAppointmentWindow(st.appointment_window, st.appointment_tooltip);
+                        const row = document.createElement('div');
+                        row.className = 'stop-row-item';
+                        row.innerHTML = `
+              <span class="stop-seq">#${st.stop_number || 1}</span>
+              <span class="stop-badge ${st.stop_type === 'PICKUP' ? 'badge-pickup' : 'badge-delivery'}">${st.stop_type || 'STOP'}</span>
+              <span class="facility-title">${st.facility_name || 'N/A'}</span>
+              <span class="location-sub">${st.city || ''}, ${st.state || ''}</span>
+              <div class="window-group">
+                <span class="date-badge" title="${win.tooltip}">${win.date}</span>
+                ${win.time ? `<span class="time-badge">${win.time}</span>` : ''}
+              </div>
+            `;
+                        stopsContainer.appendChild(row);
+                    });
+                } else {
+                    stopsContainer.innerHTML = '<div style="padding: 16px; color: var(--text-dim);">No stops detected.</div>';
+                }
+
+                // Populate Special Terms & Instructions
+                const termsStrip = document.getElementById('termsMetaStrip');
+                const terms = ext.special_terms || {};
+                const mins = terms.detention?.free_time_minutes;
+                const detentionText = mins ? `Free Time: ${(mins / 60).toFixed(1).replace(/\.0$/, '')} hrs (${mins}m)` : 'Standard Detention';
+
+                termsStrip.innerHTML = `
+          <div class="meta-chip">
+            <span style="color: var(--apple-blue-bright); font-size: 14px;">⏱</span>
+            <span><strong>Detention:</strong> ${detentionText}</span>
+          </div>
+          <div class="meta-chip">
+            <span style="color: var(--apple-emerald); font-size: 14px;">❄</span>
+            <span><strong>Reefer:</strong> Exempt (Dry Freight)</span>
+          </div>
+          <div class="meta-chip">
+            <span style="color: var(--apple-amber); font-size: 14px;">⚖</span>
+            <span><strong>Penalties:</strong> Standard 30-Day Terms</span>
+          </div>
+        `;
+
+                const instWrap = document.getElementById('instructionsWrapper');
+                instWrap.innerText = terms.special_instructions ? `"${terms.special_instructions}"` : '"Standard carrier check-in protocol."';
+
+                // Populate Compliance Tab
+                const auditBody = document.getElementById('auditTableBody');
+                auditBody.innerHTML = '';
+                if (doc.audit_results && doc.audit_results.length > 0) {
+                    doc.audit_results.forEach(a => {
+                        const tr = document.createElement('tr');
+                        tr.style.borderBottom = '1px solid rgba(255, 255, 255, 0.05)';
+                        tr.innerHTML = `
+              <td style="padding: 12px 18px; font-weight: 700; color: var(--text-hero);">${a.rule_name}</td>
+              <td style="padding: 12px 18px; color: var(--text-muted);">${a.requirement}</td>
+              <td style="padding: 12px 18px; font-family: var(--font-mono); color: #38bdf8;">${a.observed_value}</td>
+              <td style="padding: 12px 18px; text-align: right;">
+                <span class="stop-badge ${a.passed ? 'badge-delivery' : 'badge-pickup'}">${a.passed ? 'PASS' : 'FAIL'}</span>
+              </td>
+            `;
+                        auditBody.appendChild(tr);
+                    });
+                }
+
+                // Populate TMS Dispatch Payload
+                document.getElementById('tmsPayloadViewer').innerText = JSON.stringify(doc.tms_payload || {}, null, 2);
+
+            } catch (err) {
+                console.error(err);
+            }
+        }
+
+        // ── Pagination Click Handlers ─────────────────────────────────────────
+        prevPageBtn.addEventListener('click', () => {
+            if (currentDocId && currentPage > 1) {
+                currentPage--;
+                documentPreviewImg.src = `/api/documents/${currentDocId}/pages/${currentPage}?t=${Date.now()}`;
+                updatePageControls();
+            }
+        });
+
+        nextPageBtn.addEventListener('click', () => {
+            if (currentDocId && currentPage < currentTotalPages) {
+                currentPage++;
+                documentPreviewImg.src = `/api/documents/${currentDocId}/pages/${currentPage}?t=${Date.now()}`;
+                updatePageControls();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            updateConfirmSettingUI();
+            updatePageControls();
+            loadDocuments();
+        });
+    </script>
+</body>
+
+</html>

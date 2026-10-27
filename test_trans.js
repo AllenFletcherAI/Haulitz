@@ -1,0 +1,1 @@
+const translations = ; console.log('Parsed successfully! DE keys:', Object.keys(translations.de).length, 'EN keys:', Object.keys(translations.en).length);

@@ -5,18 +5,18 @@ import sys
 import fitz  # PyMuPDF
 
 def build_html() -> str:
-    # Embedded official Red Line SVG Logo
+    # Official S-Group (Schäfer & SIS Interlogistik GmbH) SVG Logo in Deep Navy & Sky Blue
     logo_svg = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="40" height="40">
-  <rect width="64" height="64" rx="8" fill="#312783"/>
-  <path d="M11.496875 44.369375000000005V19.630625000000002H22.009999999999998Q25.975625 19.630625000000002 27.7728125 20.297187500000003Q29.57 20.963750000000005 30.65 22.668125000000003Q31.73 24.372500000000002 31.73 26.566250000000004Q31.73 29.350625000000004 30.093125 31.164687500000007Q28.45625 32.978750000000005 25.199375 33.45125Q26.819375 34.39625 27.8740625 35.526875000000004Q28.92875 36.657500000000006 30.7175 39.543125L33.738125 44.369375000000005H27.764375L24.153125000000003 38.986250000000005Q22.229375 36.10062500000001 21.520625000000003 35.3496875Q20.811875 34.59875 20.01875 34.3203125Q19.225625 34.041875000000005 17.504375 34.041875000000005H16.491875V44.369375000000005ZM16.491875 30.093125000000004H20.1875Q23.781875 30.093125000000004 24.67625 29.789375000000007Q25.570625 29.485625000000006 26.076875 28.743125000000006Q26.583125 28.000625000000003 26.583125 26.886875000000003Q26.583125 25.638125000000002 25.916562499999998 24.870312500000004Q25.25 24.102500000000003 24.035 23.900000000000002Q23.427500000000002 23.815625000000004 20.39 23.815625000000004H16.491875Z" fill="#FFFFFF"/>
-  <path d="M36.573125 44.369375000000005V19.833125000000003H41.568124999999995V40.20125H53.988125V44.369375000000005Z" fill="#FFFFFF"/>
+  <rect width="64" height="64" rx="8" fill="#003366"/>
+  <text x="32" y="38" font-family="'Inter', -apple-system, sans-serif" font-size="20" font-weight="900" fill="#FFFFFF" text-anchor="middle" letter-spacing="-0.05em">SIS</text>
+  <circle cx="50" cy="18" r="4" fill="#38BDF8"/>
 </svg>"""
 
     html = f"""<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<title>RedLine Gateway - Technical Integration Specification (Asset 4)</title>
+<title>S-Group Gateway - Technical Integration Specification (Asset 4)</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 
@@ -65,7 +65,7 @@ def build_html() -> str:
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 2px solid #312783;
+    border-bottom: 2px solid #003366;
     padding-bottom: 6px;
     margin-bottom: 10px;
   }}
@@ -92,88 +92,73 @@ def build_html() -> str:
   .header-subtitle {{
     font-size: 7.5pt;
     font-weight: 600;
-    color: #312783;
+    color: #003366;
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }}
 
   .header-badge {{
-    background: #EEF2FF;
-    border: 1px solid #C7D2FE;
-    color: #312783;
     font-size: 7pt;
     font-weight: 700;
-    padding: 2.5px 7px;
+    color: #003366;
+    background-color: #E0F2FE;
+    border: 1px solid #BAE6FD;
+    padding: 3px 8px;
     border-radius: 4px;
     text-transform: uppercase;
-    letter-spacing: 0.04em;
+    letter-spacing: 0.05em;
   }}
 
   .page-footer {{
-    border-top: 1px solid #E2E8F0;
+    border-top: 1px solid #CBD5E1;
     padding-top: 4px;
-    margin-top: 6px;
     display: flex;
     justify-content: space-between;
-    align-items: center;
-    font-size: 7pt;
+    font-size: 6.5pt;
     color: #64748B;
+    font-family: 'JetBrains Mono', monospace;
   }}
 
   .footer-confidential {{
-    font-weight: 700;
-    color: #DC2626;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
+    font-weight: 600;
+    color: #94A3B8;
   }}
 
   /* TYPOGRAPHY */
-  h1 {{
-    font-size: 13pt;
-    font-weight: 800;
-    color: #0F172A;
-    margin-bottom: 4px;
-    letter-spacing: -0.02em;
-  }}
-
   h2 {{
     font-size: 10pt;
-    font-weight: 700;
-    color: #312783;
+    font-weight: 800;
+    color: #0F172A;
     margin-top: 8px;
     margin-bottom: 4px;
     display: flex;
     align-items: center;
     gap: 6px;
-    border-bottom: 1px solid #E2E8F0;
-    padding-bottom: 2px;
+    letter-spacing: -0.01em;
   }}
 
   h2::before {{
-    content: "";
+    content: '';
     display: inline-block;
     width: 3.5px;
-    height: 11px;
-    background: #312783;
+    height: 11pt;
+    background: #003366;
     border-radius: 2px;
   }}
 
   h3 {{
     font-size: 8.5pt;
     font-weight: 700;
-    color: #0F172A;
-    margin-top: 4px;
+    color: #1E293B;
+    margin-top: 5px;
     margin-bottom: 2px;
   }}
 
   p {{
     margin-bottom: 5px;
+    font-size: 8.2pt;
+    color: #334155;
     text-align: justify;
-  }}
-
-  strong {{
-    font-weight: 700;
-    color: #0F172A;
   }}
 
   /* METADATA GRID */
@@ -181,7 +166,7 @@ def build_html() -> str:
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 6px;
-    background: #F8FAFC;
+    background-color: #F8FAFC;
     border: 1px solid #E2E8F0;
     border-radius: 6px;
     padding: 6px 10px;
@@ -202,176 +187,153 @@ def build_html() -> str:
   }}
 
   .meta-val {{
-    font-size: 8pt;
-    font-weight: 700;
+    font-size: 7.5pt;
+    font-weight: 600;
     color: #0F172A;
+    font-family: 'JetBrains Mono', monospace;
   }}
 
-  /* HIGHLIGHT CALLOUT BOXES */
-  .callout {{
-    border-radius: 6px;
-    padding: 6px 10px;
-    margin: 6px 0;
-    font-size: 8pt;
-    line-height: 1.35;
-  }}
-
-  .callout-blue {{
-    background: #EFF6FF;
-    border-left: 3.5px solid #2563EB;
-    color: #1E3A8A;
-  }}
-
-  .callout-purple {{
-    background: #F5F3FF;
-    border-left: 3.5px solid #312783;
-    color: #2E1065;
-  }}
-
-  .callout-amber {{
-    background: #FFFBEB;
-    border-left: 3.5px solid #D97706;
-    color: #78350F;
-  }}
-
-  .callout-emerald {{
-    background: #ECFDF5;
-    border-left: 3.5px solid #059669;
-    color: #064E3B;
-  }}
-
-  /* ARCHITECTURE DIAGRAM */
+  /* DIAGRAM & ARCHITECTURE */
   .arch-container {{
-    background: #0F172A;
-    color: #F8FAFC;
+    background-color: #0B132B;
     border-radius: 6px;
     padding: 8px 10px;
-    margin: 6px 0;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 7pt;
-    line-height: 1.3;
+    margin: 6px 0 8px 0;
+    color: #FFFFFF;
   }}
 
   .flow-row {{
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 6px;
-    margin: 3px 0;
+    gap: 4px;
   }}
 
   .flow-node {{
-    background: #1E293B;
-    border: 1px solid #334155;
-    border-radius: 4px;
-    padding: 5px 8px;
-    text-align: center;
+    background: #1C2541;
+    border: 1px solid #3A506B;
+    border-radius: 5px;
+    padding: 5px 6px;
     flex: 1;
+    text-align: center;
+    font-size: 7pt;
+    font-weight: 600;
   }}
 
   .flow-node.highlight {{
-    background: #312783;
-    border-color: #6366F1;
+    background: #003366;
+    border-color: #38BDF8;
     color: #FFFFFF;
-    font-weight: 700;
   }}
 
   .flow-node.success {{
     background: #064E3B;
     border-color: #10B981;
-    color: #A7F3D0;
-    font-weight: 700;
+    color: #ECFDF5;
   }}
 
   .flow-node.erp {{
-    background: #1E3A8A;
-    border-color: #3B82F6;
-    color: #BFDBFE;
-    font-weight: 700;
+    background: #1E293B;
+    border-color: #38BDF8;
+    color: #E0F2FE;
   }}
 
   .flow-arrow {{
-    color: #94A3B8;
-    font-weight: 800;
-    font-size: 9pt;
-    flex-shrink: 0;
+    font-size: 8pt;
+    color: #38BDF8;
+    font-weight: 700;
   }}
 
-  /* CODE BOXES */
+  /* CODE BLOCKS */
+  .code-header {{
+    background-color: #1E293B;
+    color: #94A3B8;
+    font-size: 6.8pt;
+    font-family: 'JetBrains Mono', monospace;
+    padding: 3px 8px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid #334155;
+    margin-top: 6px;
+  }}
+
   .code-block {{
-    background: #0F172A;
+    background-color: #0F172A;
     color: #E2E8F0;
     font-family: 'JetBrains Mono', monospace;
     font-size: 6.8pt;
-    line-height: 1.34;
-    border-radius: 5px;
+    line-height: 1.35;
     padding: 6px 8px;
-    margin: 4px 0;
+    border-bottom-left-radius: 5px;
+    border-bottom-right-radius: 5px;
+    margin-bottom: 6px;
     overflow: hidden;
-    border: 1px solid #1E293B;
-    white-space: pre-wrap;
-    word-break: break-all;
+    white-space: pre;
   }}
 
-  .code-header {{
-    background: #1E293B;
-    color: #94A3B8;
-    font-size: 6.8pt;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 2.5px 8px;
-    border-top-left-radius: 5px;
-    border-top-right-radius: 5px;
-    margin-top: 5px;
-    display: flex;
-    justify-content: space-between;
-    border: 1px solid #334155;
-    border-bottom: none;
-  }}
-
-  .code-header + .code-block {{
-    margin-top: 0;
-    border-top-left-radius: 0;
-    border-top-right-radius: 0;
-  }}
-
-  /* SYNTAX HIGHLIGHTING SIMULATION */
-  .kw {{ color: #F43F5E; font-weight: 700; }}
-  .typ {{ color: #38BDF8; }}
-  .str {{ color: #34D399; }}
-  .fn {{ color: #FBBF24; }}
-  .num {{ color: #A78BFA; }}
-  .cm {{ color: #64748B; font-style: italic; }}
+  .code-block .kw {{ color: #F472B6; font-weight: 600; }}
+  .code-block .fn {{ color: #60A5FA; }}
+  .code-block .str {{ color: #34D399; }}
+  .code-block .typ {{ color: #38BDF8; }}
+  .code-block .num {{ color: #FBBF24; }}
+  .code-block .cm {{ color: #64748B; font-style: italic; }}
 
   /* TABLES */
-  table.data-table {{
+  .data-table {{
     width: 100%;
     border-collapse: collapse;
-    margin: 5px 0;
-    font-size: 7.5pt;
+    margin: 5px 0 8px 0;
+    font-size: 7.2pt;
   }}
 
-  table.data-table th {{
-    background: #F1F5F9;
+  .data-table th {{
+    background-color: #F1F5F9;
     color: #0F172A;
-    font-weight: 700;
     text-align: left;
     padding: 4px 6px;
+    font-weight: 700;
     border: 1px solid #CBD5E1;
+    font-size: 7pt;
     text-transform: uppercase;
-    font-size: 6.8pt;
     letter-spacing: 0.03em;
   }}
 
-  table.data-table td {{
-    padding: 3.5px 6px;
+  .data-table td {{
+    padding: 4px 6px;
     border: 1px solid #E2E8F0;
-    vertical-align: middle;
+    color: #334155;
+    vertical-align: top;
   }}
 
-  table.data-table tr:nth-child(even) {{
-    background: #F8FAFC;
+  .data-table tr:nth-child(even) td {{
+    background-color: #F8FAFC;
+  }}
+
+  /* CALLOUTS */
+  .callout {{
+    border-left: 3.5px solid #003366;
+    background-color: #F0F9FF;
+    padding: 6px 10px;
+    border-radius: 0 5px 5px 0;
+    margin: 6px 0;
+    font-size: 7.8pt;
+  }}
+
+  .callout-purple {{
+    border-left-color: #003366;
+    background-color: #F0F7FF;
+  }}
+
+  .callout-blue {{
+    border-left-color: #0284C7;
+    background-color: #F0F9FF;
+  }}
+
+  .callout-emerald {{
+    border-left-color: #059669;
+    background-color: #ECFDF5;
   }}
 
   .pill {{
@@ -382,17 +344,15 @@ def build_html() -> str:
     font-weight: 700;
     text-transform: uppercase;
   }}
-  .pill-green {{ background: #DCFCE7; color: #15803D; }}
-  .pill-blue {{ background: #DBEAFE; color: #1D4ED8; }}
-  .pill-amber {{ background: #FEF3C7; color: #B45309; }}
-  .pill-red {{ background: #FEE2E2; color: #B91C1C; }}
 
-  /* TWO COLUMN LAYOUT */
+  .pill-green {{ background: #DCFCE7; color: #15803D; }}
+  .pill-amber {{ background: #FEF3C7; color: #B45309; }}
+  .pill-blue {{ background: #E0F2FE; color: #0369A1; }}
+
   .two-col {{
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 8px;
-    margin: 4px 0;
   }}
 </style>
 </head>
@@ -411,18 +371,18 @@ def build_html() -> str:
           <div class="header-subtitle">Automated Freight Document Audit & Enterprise MS-SQL Staging Bridge</div>
         </div>
       </div>
-      <div class="header-badge">Confidential · mw1group</div>
+      <div class="header-badge">Confidential · S-Group / Schäfer & SIS Interlogistik GmbH</div>
     </div>
 
     <!-- Metadata Block -->
     <div class="meta-grid">
       <div class="meta-item">
         <span class="meta-label">Zielpersonen</span>
-        <span class="meta-val">H. Schmidt (IT-Ltg) / J. Grotebrune (GF)</span>
+        <span class="meta-val">Geschäftsführung & IT-Leitung</span>
       </div>
       <div class="meta-item">
         <span class="meta-label">Zielinfrastruktur</span>
-        <span class="meta-val">myscm · C# / .NET 8 · MS-SQL 2022</span>
+        <span class="meta-val">S-Group ERP · C# / .NET 8 · MS-SQL · ATLAS 9.1</span>
       </div>
       <div class="meta-item">
         <span class="meta-label">Autor / Fachgebiet</span>
@@ -436,7 +396,7 @@ def build_html() -> str:
 
     <h2>1. Management Summary & Zielsetzung</h2>
     <p>
-      Die <strong>Red Line Intern. Spedition GmbH</strong> und die <strong>mw1group</strong> wickeln anspruchsvolle globale See-, Luft- und Landfrachtverkehre mit Schwerpunkt auf LATAM, Nahost und Nordseehäfen (Hamburg, Rotterdam, Antwerpen) ab. In der speditionellen Praxis führt die manuelle Prüfung von Frachtbriefen (B/L, AWB, CMR), Handelsrechnungen und Packlisten zu zwei gravierenden operativen Risiken:
+      Die <strong>Schäfer & SIS Interlogistik GmbH</strong> (Markenauftritt: <strong>S-Group</strong>) wickelt anspruchsvolle globale See-, Luft- und Landfrachtverkehre über den Seehafen-Hub Hamburg (Schuppen 37 / Unikai) sowie die Terminals CTA, CTB, CTT und Eurogate CTH ab. In der speditionellen Praxis führt die manuelle Prüfung von Frachtbriefen (B/L, AWB, CMR), Handelsrechnungen und Packlisten zu zwei gravierenden operativen Risiken:
     </p>
     <ul style="margin-left: 18px; margin-bottom: 5px; font-size: 8.2pt;">
       <li><strong>Standgeld- & Demurrage-Kosten (€150 bis €350/Tag/Container):</strong> Unentdeckte Zahlendreher in ISO 6346 Container-Prüfziffern oder Gewichtsabweichungen (>50 kg Tara-Grenze) blockieren das Gate-in an Seeterminals und verzögern die zollrechtliche Gestellung.</li>
@@ -444,7 +404,7 @@ def build_html() -> str:
     </ul>
 
     <div class="callout callout-purple">
-      <strong>Das Integrationsprinzip (Zero-Disruption Sidecar):</strong> RedLine Gateway wurde speziell für die gewachsene Systemlandschaft der mw1group (C#, ASP.NET, MS-SQL Server 2022, <code>myscm</code>) konzipiert. Es ersetzt weder das führende ERP noch erfordert es risikobehaftete Tabellenänderungen. Die Lösung agiert als <strong>vorgelagerte Prüf- und Validierungs-Schleuse</strong>, die fehlerfreie Datensätze direkt in eine isolierte Staging-Tabelle schreibt.
+      <strong>Das Integrationsprinzip (Zero-Disruption Sidecar):</strong> S-Group Gateway wurde speziell für die gewachsene Systemlandschaft der S-Group (C#, ASP.NET, MS-SQL Server, S-Group ERP) konzipiert. Es ersetzt weder das führende ERP noch erfordert es risikobehaftete Tabellenänderungen. Die Lösung agiert als <strong>vorgelagerte Prüf- und Validierungs-Schleuse</strong>, die fehlerfreie Datensätze direkt in eine isolierte Staging-Tabelle schreibt.
     </div>
 
     <h2>2. End-to-End Systemarchitektur & Datenfluss</h2>
@@ -454,7 +414,7 @@ def build_html() -> str:
 
     <div class="arch-container">
       <div style="color: #94A3B8; margin-bottom: 4px; font-weight: 700; text-transform: uppercase;">
-        [System-Topologie: RedLine Gateway -> mw1 myscm Staging Pipeline]
+        [System-Topologie: S-Group Gateway -> S-Group ERP Staging Pipeline]
       </div>
       <div class="flow-row">
         <div class="flow-node">
@@ -462,11 +422,11 @@ def build_html() -> str:
         </div>
         <div class="flow-arrow">-></div>
         <div class="flow-node highlight">
-          RedLine Gateway API<br><span style="color:#C7D2FE; font-size: 6.5pt;">FastAPI · Frankfurt (EU)</span>
+          S-Group Gateway API<br><span style="color:#C7D2FE; font-size: 6.5pt;">FastAPI · Hamburg Seaport Hub</span>
         </div>
         <div class="flow-arrow">-></div>
         <div class="flow-node">
-          Deterministische Prüfung<br><span style="color:#94A3B8; font-size: 6.5pt;">ISO 6346 · ATLAS · ADSp</span>
+          Deterministische Prüfung<br><span style="color:#94A3B8; font-size: 6.5pt;">ISO 6346 · ATLAS 9.1 · ADSp</span>
         </div>
         <div class="flow-arrow">-></div>
         <div class="flow-node success">
@@ -474,7 +434,7 @@ def build_html() -> str:
         </div>
         <div class="flow-arrow">-></div>
         <div class="flow-node erp">
-          [myscm_Staging]<br><span style="color:#BFDBFE; font-size: 6.5pt;">mw1 MS-SQL 2022 ERP</span>
+          [SIS_Staging_Shipments]<br><span style="color:#BFDBFE; font-size: 6.5pt;">S-Group MS-SQL ERP</span>
         </div>
       </div>
     </div>
@@ -502,7 +462,7 @@ def build_html() -> str:
   </div>
 
   <div class="page-footer">
-    <span>RedLine Gateway v1.0 · Technische Integrationsspezifikation für Hermann Schmidt & Jens Grotebrune</span>
+    <span>S-Group Gateway v1.0 · Technische Integrationsspezifikation für Schäfer & SIS Interlogistik GmbH</span>
     <span class="footer-confidential">Vertraulich / Nur für internen Dienstgebrauch</span>
     <span>Seite 1 von 4</span>
   </div>
@@ -526,20 +486,20 @@ def build_html() -> str:
 
     <h2>3. Datenbank-Architektur: Das Entkoppelte Staging-Modell</h2>
     <p>
-      Um absolute Stabilität für die produktiven <code>myscm</code>-Tabellen zu garantieren, schreibt RedLine Gateway ausschließlich in dedizierte Staging-Relationen. Ein bestehender mw1-Hintergrunddienst oder ein SQL-Agent-Job kann validierte Datensätze per <code>MERGE</code> oder Trigger in den Kernbestand überführen.
+      Um absolute Stabilität für die produktiven Tabellen der S-Group zu garantieren, schreibt S-Group Gateway ausschließlich in dedizierte Staging-Relationen. Ein bestehender Hintergrunddienst oder ein SQL-Agent-Job kann validierte Datensätze per <code>MERGE</code> oder Trigger in den Kernbestand überführen.
     </p>
 
     <div class="code-header">
-      <span>1. Transact-SQL DDL: Einzelbeleg-Staging [dbo].[myscm_Staging_Shipments]</span>
+      <span>1. Transact-SQL DDL: Einzelbeleg-Staging [dbo].[SIS_Staging_Shipments]</span>
       <span>MS-SQL Server 2019 / 2022 Target</span>
     </div>
     <div class="code-block"><span class="cm">-- ==============================================================================
--- RedLine Gateway -> mw1 myscm Staging Schema (Single Document Buffer)
--- Author: Allen Fletcher | Target: Microsoft SQL Server (mw1 ERP Database)
+-- S-Group Gateway -> S-Group ERP Staging Schema (Single Document Buffer)
+-- Author: Allen Fletcher | Target: Microsoft SQL Server (S-Group ERP Database)
 -- ==============================================================================</span>
-<span class="kw">IF NOT EXISTS</span> (<span class="kw">SELECT</span> * <span class="kw">FROM</span> sys.tables <span class="kw">WHERE</span> name = <span class="str">'myscm_Staging_Shipments'</span>)
+<span class="kw">IF NOT EXISTS</span> (<span class="kw">SELECT</span> * <span class="kw">FROM</span> sys.tables <span class="kw">WHERE</span> name = <span class="str">'SIS_Staging_Shipments'</span>)
 <span class="kw">BEGIN</span>
-    <span class="kw">CREATE TABLE</span> [dbo].[myscm_Staging_Shipments] (
+    <span class="kw">CREATE TABLE</span> [dbo].[SIS_Staging_Shipments] (
         [StagingID]             <span class="typ">INT IDENTITY</span>(<span class="num">1</span>,<span class="num">1</span>) <span class="kw">PRIMARY KEY</span>,
         [ShipmentRef]           <span class="typ">NVARCHAR</span>(<span class="num">50</span>)   <span class="kw">NOT NULL</span>,
         [ContainerNumber]       <span class="typ">NVARCHAR</span>(<span class="num">11</span>)   <span class="kw">NULL</span>,          <span class="cm">-- ISO 6346 (z.B. 'MSKU2264802')</span>
@@ -561,21 +521,21 @@ def build_html() -> str:
         [IngestedAtUtc]         <span class="typ">DATETIME2</span>      <span class="kw">DEFAULT</span> <span class="fn">SYSUTCDATETIME</span>()
     );
 
-    <span class="kw">CREATE INDEX</span> IX_Staging_Container <span class="kw">ON</span> [dbo].[myscm_Staging_Shipments] ([ContainerNumber]);
-    <span class="kw">CREATE INDEX</span> IX_Staging_Status    <span class="kw">ON</span> [dbo].[myscm_Staging_Shipments] ([AuditStatus]);
-    <span class="kw">CREATE INDEX</span> IX_Staging_Sha       <span class="kw">ON</span> [dbo].[myscm_Staging_Shipments] ([Sha256Hash]);
+    <span class="kw">CREATE INDEX</span> IX_Staging_Container <span class="kw">ON</span> [dbo].[SIS_Staging_Shipments] ([ContainerNumber]);
+    <span class="kw">CREATE INDEX</span> IX_Staging_Status    <span class="kw">ON</span> [dbo].[SIS_Staging_Shipments] ([AuditStatus]);
+    <span class="kw">CREATE INDEX</span> IX_Staging_Sha       <span class="kw">ON</span> [dbo].[SIS_Staging_Shipments] ([Sha256Hash]);
 <span class="kw">END</span>;</div>
 
     <div class="code-header">
-      <span>2. Transact-SQL DDL: 3-Wege-Reconciliation Triad [dbo].[myscm_Reconciliation_Ledger]</span>
+      <span>2. Transact-SQL DDL: 3-Wege-Reconciliation Triad [dbo].[SIS_Staging_ReconciliationTriad]</span>
       <span>Cross-Audit Engine</span>
     </div>
     <div class="code-block"><span class="cm">-- ==============================================================================
 -- 3-Wege-Dossier-Abgleich: B/L Frachturkunde vs. Rechnung vs. Packliste
 -- ==============================================================================</span>
-<span class="kw">IF NOT EXISTS</span> (<span class="kw">SELECT</span> * <span class="kw">FROM</span> sys.tables <span class="kw">WHERE</span> name = <span class="str">'myscm_Reconciliation_Ledger'</span>)
+<span class="kw">IF NOT EXISTS</span> (<span class="kw">SELECT</span> * <span class="kw">FROM</span> sys.tables <span class="kw">WHERE</span> name = <span class="str">'SIS_Staging_ReconciliationTriad'</span>)
 <span class="kw">BEGIN</span>
-    <span class="kw">CREATE TABLE</span> [dbo].[myscm_Reconciliation_Ledger] (
+    <span class="kw">CREATE TABLE</span> [dbo].[SIS_Staging_ReconciliationTriad] (
         [AuditID]               <span class="typ">INT IDENTITY</span>(<span class="num">1</span>,<span class="num">1</span>) <span class="kw">PRIMARY KEY</span>,
         [ShipmentRef]           <span class="typ">NVARCHAR</span>(<span class="num">50</span>)   <span class="kw">NOT NULL UNIQUE</span>,
         [ContainerNumber]       <span class="typ">NVARCHAR</span>(<span class="num">11</span>)   <span class="kw">NULL</span>,
@@ -587,7 +547,7 @@ def build_html() -> str:
         [ReconciledAtUtc]       <span class="typ">DATETIME2</span>      <span class="kw">DEFAULT</span> <span class="fn">SYSUTCDATETIME</span>()
     );
 
-    <span class="kw">CREATE INDEX</span> IX_Rec_ShipmentRef <span class="kw">ON</span> [dbo].[myscm_Reconciliation_Ledger] ([ShipmentRef]);
+    <span class="kw">CREATE INDEX</span> IX_Rec_ShipmentRef <span class="kw">ON</span> [dbo].[SIS_Staging_ReconciliationTriad] ([ShipmentRef]);
 <span class="kw">END</span>;</div>
 
     <div class="callout callout-blue">
@@ -596,7 +556,7 @@ def build_html() -> str:
   </div>
 
   <div class="page-footer">
-    <span>RedLine Gateway v1.0 · Technische Integrationsspezifikation für Hermann Schmidt & Jens Grotebrune</span>
+    <span>S-Group Gateway v1.0 · Technische Integrationsspezifikation für Schäfer & SIS Interlogistik GmbH</span>
     <span class="footer-confidential">Vertraulich / Nur für internen Dienstgebrauch</span>
     <span>Seite 2 von 4</span>
   </div>
@@ -612,36 +572,36 @@ def build_html() -> str:
         {logo_svg}
         <div class="header-titles">
           <div class="header-title">Enterprise Client Integration (.NET 8 / C#)</div>
-          <div class="header-subtitle">Ready-to-Paste Client Service for mw1 ASP.NET Core Backend</div>
+          <div class="header-subtitle">Ready-to-Paste Client Service for S-Group ASP.NET Core Backend</div>
         </div>
       </div>
       <div class="header-badge">Developer Spec · Page 3</div>
     </div>
 
-    <h2>4. C# / .NET 8 Client-Bibliothek für myscm</h2>
+    <h2>4. C# / .NET 8 Client-Bibliothek für S-Group ERP</h2>
     <p>
-      Für die nahtlose Anbindung an die bestehenden ASP.NET / C# Microservices von Herrn Schmidt steht ein leichtgewichtiger, asynchroner Client zur Verfügung, der moderne Best Practices (<code>IHttpClientFactory</code>, <code>System.Net.Http.Json</code>, Zero-Copy Streaming) implementiert:
+      Für die nahtlose Anbindung an die bestehenden ASP.NET / C# Microservices der S-Group steht ein leichtgewichtiger, asynchroner Client zur Verfügung, der moderne Best Practices (<code>IHttpClientFactory</code>, <code>System.Net.Http.Json</code>, Zero-Copy Streaming) implementiert:
     </p>
 
     <div class="code-header">
-      <span>RedLineGatewayClient.cs - ASP.NET Core Integration Service</span>
+      <span>SGroupGatewayClient.cs - ASP.NET Core Integration Service</span>
       <span>C# 12 / .NET 8 Target</span>
     </div>
     <div class="code-block"><span class="kw">using</span> System.Net.Http.Json;
 
-<span class="kw">namespace</span> mw1.Logistik.Integration.RedLine;
+<span class="kw">namespace</span> SGroup.Gateway.Client;
 
-<span class="kw">public interface</span> <span class="typ">IRedLineGatewayClient</span>
+<span class="kw">public interface</span> <span class="typ">ISGroupGatewayClient</span>
 {{
     <span class="typ">Task</span>&lt;<span class="typ">StagingResponse</span>&gt; <span class="fn">IngestDocumentAsync</span>(<span class="typ">byte</span>[] fileBytes, <span class="typ">string</span> fileName);
     <span class="typ">Task</span>&lt;<span class="typ">ReconciliationResponse</span>&gt; <span class="fn">ReconcileDossierAsync</span>(<span class="typ">byte</span>[] bolBytes, <span class="typ">byte</span>[] invoiceBytes, <span class="typ">byte</span>[] packingBytes);
 }}
 
-<span class="kw">public class</span> <span class="typ">RedLineGatewayClient</span> : <span class="typ">IRedLineGatewayClient</span>
+<span class="kw">public class</span> <span class="typ">SGroupGatewayClient</span> : <span class="typ">ISGroupGatewayClient</span>
 {{
     <span class="kw">private readonly</span> <span class="typ">HttpClient</span> _httpClient;
 
-    <span class="kw">public</span> <span class="fn">RedLineGatewayClient</span>(<span class="typ">HttpClient</span> httpClient)
+    <span class="kw">public</span> <span class="fn">SGroupGatewayClient</span>(<span class="typ">HttpClient</span> httpClient)
     {{
         _httpClient = httpClient; <span class="cm">// Konfiguriert via Dependency Injection in Program.cs</span>
     }}
@@ -677,11 +637,11 @@ def build_html() -> str:
 
     <h2>5. Terminal Ingestion (cURL / CLI Pipeline)</h2>
     <p>
-      Für automatisierte Cronjobs oder direkte Anbindung an Mailroom-Dämonen kann RedLine Gateway direkt per cURL aufgerufen werden:
+      Für automatisierte Cronjobs oder direkte Anbindung an Mailroom-Dämonen kann S-Group Gateway direkt per cURL aufgerufen werden:
     </p>
 
     <div class="code-block"><span class="cm"># Automatisierte 3-Wege-Prüfung per cURL Bash-Script:</span>
-curl -X POST "https://redline-gateway.onrender.com/api/v1/reconcile-live" \
+curl -X POST "http://localhost:8000/api/v1/reconcile-live" \
      -H "Accept: application/json" \
      -F "bol_file=@/dossiers/2026/BL_Hamburg_MSKU2264802.pdf" \
      -F "invoice_file=@/dossiers/2026/INV_Rechnung_6620.pdf" \
@@ -689,7 +649,7 @@ curl -X POST "https://redline-gateway.onrender.com/api/v1/reconcile-live" \
   </div>
 
   <div class="page-footer">
-    <span>RedLine Gateway v1.0 · Technische Integrationsspezifikation für Hermann Schmidt & Jens Grotebrune</span>
+    <span>S-Group Gateway v1.0 · Technische Integrationsspezifikation für Schäfer & SIS Interlogistik GmbH</span>
     <span class="footer-confidential">Vertraulich / Nur für internen Dienstgebrauch</span>
     <span>Seite 3 von 4</span>
   </div>
@@ -713,21 +673,21 @@ curl -X POST "https://redline-gateway.onrender.com/api/v1/reconcile-live" \
 
     <h2>6. Datenschutz (DSGVO), Revisionssicherheit (GoBD) & Compliance</h2>
     <p>
-      Für deutsche Logistikunternehmen sind Rechtssicherheit und Datenschutz nicht verhandelbar. RedLine Gateway erfüllt sämtliche Vorgaben der Finanzverwaltung und europäischen Datenschutzgesetze:
+      Für deutsche Logistikunternehmen sind Rechtssicherheit und Datenschutz nicht verhandelbar. S-Group Gateway erfüllt sämtliche Vorgaben der Finanzverwaltung und europäischen Datenschutzgesetze:
     </p>
 
     <table class="data-table">
       <thead>
         <tr>
           <th style="width: 26%;">Compliance-Bereich</th>
-          <th style="width: 46%;">Architektur-Maßnahme in RedLine Gateway</th>
+          <th style="width: 46%;">Architektur-Maßnahme in S-Group Gateway</th>
           <th style="width: 28%;">Rechtlicher Standard</th>
         </tr>
       </thead>
       <tbody>
         <tr>
           <td><strong>DSGVO / Datensouveränität</strong></td>
-          <td>Serverstandort Frankfurt am Main (EU-Central). Keine Übertragung in Drittstaaten. Ephemere In-Memory-Verarbeitung ohne persistente Speicherung sensibler Kundendaten im Gateway.</td>
+          <td>Serverstandort Frankfurt am Main (EU-Central) bzw. On-Premises Hamburg. Keine Übertragung in Drittstaaten. Ephemere In-Memory-Verarbeitung ohne persistente Speicherung sensibler Kundendaten im Gateway.</td>
           <td><span class="pill pill-green">Art. 28 DSGVO (AVV)</span></td>
         </tr>
         <tr>
@@ -770,8 +730,8 @@ curl -X POST "https://redline-gateway.onrender.com/api/v1/reconcile-live" \
       </div>
       <div>
         <div class="callout callout-blue" style="margin-top: 0; padding: 5px 8px;">
-          <strong>Skalierbarkeit für mw1:</strong><br>
-          Konzipiert für einen Durchsatz von <strong>&gt; 50.000 Dokumenten / Monat</strong>. Kann wahlweise in der gesicherten Cloud (Frankfurt) oder vollständig On-Premise via Docker in der mw1-Serverumgebung betrieben werden.
+          <strong>Skalierbarkeit für S-Group:</strong><br>
+          Konzipiert für einen Durchsatz von <strong>&gt; 50.000 Dokumenten / Monat</strong>. Kann wahlweise in der gesicherten Cloud (Frankfurt) oder vollständig On-Premise via Docker in der S-Group Serverumgebung betrieben werden.
         </div>
       </div>
     </div>
@@ -788,18 +748,18 @@ curl -X POST "https://redline-gateway.onrender.com/api/v1/reconcile-live" \
       <tbody>
         <tr>
           <td><strong>Tag 1 (0–24h): Bereitstellung</strong></td>
-          <td>Ausführung des T-SQL Staging-Skripts auf der MS-SQL Testdatenbank. Bereitstellung der API-Schlüssel & Gateway-Endpunkte. Zero Handholding für mw1 IT.</td>
-          <td>Hermann Schmidt (IT)<br>Allen Fletcher</td>
+          <td>Ausführung des T-SQL Staging-Skripts auf der MS-SQL Testdatenbank. Bereitstellung der API-Schlüssel & Gateway-Endpunkte. Zero Handholding für S-Group IT.</td>
+          <td>IT-Leitung S-Group<br>Allen Fletcher</td>
         </tr>
         <tr>
           <td><strong>Tag 2 (24–48h): Shadow-Betrieb</strong></td>
-          <td>Einbindung der <code>RedLineGatewayClient.cs</code> in den bestehenden Dispositions-Workflow. Parallele Schattenprüfung von 50 echten Sendungsdossiers ohne ERP-Schreibzugriff.</td>
+          <td>Einbindung der <code>SGroupGatewayClient.cs</code> in den bestehenden Dispositions-Workflow. Parallele Schattenprüfung von 50 echten Sendungsdossiers ohne ERP-Schreibzugriff.</td>
           <td>Leitender Disponent<br>Allen Fletcher</td>
         </tr>
         <tr>
           <td><strong>Go-Live (ab 48h)</strong></td>
-          <td>Aktivierung der automatischen Standgeld-Quarantäne und Übertragung verifizierter Dossiers in <code>[dbo].[myscm_Staging_Shipments]</code>.</td>
-          <td>Jens Grotebrune (CEO)<br>Hermann Schmidt</td>
+          <td>Aktivierung der automatischen Standgeld-Quarantäne und Übertragung verifizierter Dossiers in <code>[dbo].[SIS_Staging_Shipments]</code>.</td>
+          <td>Geschäftsführung<br>IT-Leitung S-Group</td>
         </tr>
       </tbody>
     </table>
@@ -807,12 +767,13 @@ curl -X POST "https://redline-gateway.onrender.com/api/v1/reconcile-live" \
     <div class="callout callout-purple" style="margin-top: 5px; padding: 5px 8px;">
       <strong>Direkter Kontakt für das technische Onboarding:</strong><br>
       <strong>Allen Fletcher</strong> · Data Automation & AI Systems Specialist<br>
-      Live-System Demonstration: <a href="https://redline-gateway.onrender.com" style="color: #312783; font-weight: 700; text-decoration: none;">https://redline-gateway.onrender.com</a> · GitHub: <a href="https://github.com/AllenFletcherAI/Redline-Gateway" style="color: #312783; font-weight: 700; text-decoration: none;">AllenFletcherAI/Redline-Gateway</a>
+      <strong>Schäfer & SIS Interlogistik GmbH (S-Group)</strong> · Seaport Hub Hamburg (Schuppen 37 / Unikai)<br>
+      Live-System Demonstration: <a href="https://gateway.sgroup-logistics.de" style="color: #003366; font-weight: 700; text-decoration: none;">https://gateway.sgroup-logistics.de</a>
     </div>
   </div>
 
   <div class="page-footer">
-    <span>RedLine Gateway v1.0 · Technische Integrationsspezifikation für Hermann Schmidt & Jens Grotebrune</span>
+    <span>S-Group Gateway v1.0 · Technische Integrationsspezifikation für Schäfer & SIS Interlogistik GmbH</span>
     <span class="footer-confidential">Vertraulich / Nur für internen Dienstgebrauch</span>
     <span>Seite 4 von 4</span>
   </div>
@@ -827,9 +788,11 @@ def main():
     print("=== Generating Asset 4: Technical Integration Specification PDF ===")
     html_content = build_html()
     
-    project_root = r"c:\Users\admin\Documents\RedLine Gateway"
+    # Dynamically resolve project root from script directory
+    script_dir = os.path.dirname(os.path.abspath(__file__))
+    project_root = os.path.dirname(script_dir)
     static_dir = os.path.join(project_root, "app", "static")
-    artifact_dir = r"C:\Users\admin\.gemini\antigravity\brain\3a957243-4bd2-43a3-94ce-13856e152903"
+    artifact_dir = r"C:\Users\admin\.gemini\antigravity\brain\70e9a2fe-3fc4-4a15-b17a-d43f183092ae"
     
     out_root = os.path.join(project_root, "Technical Integration Spec.pdf")
     out_static = os.path.join(static_dir, "Technical Integration Spec.pdf")
@@ -870,7 +833,11 @@ def main():
     pdf_bytes = open(pdf_temp, "rb").read()
     print(f"Generated PDF Size: {len(pdf_bytes):,} bytes")
     
-    for target in [out_root, out_static, out_artifact]:
+    targets = [out_root, out_static]
+    if os.path.exists(os.path.dirname(out_artifact)):
+        targets.append(out_artifact)
+
+    for target in targets:
         os.makedirs(os.path.dirname(target), exist_ok=True)
         with open(target, "wb") as f:
             f.write(pdf_bytes)
@@ -886,11 +853,12 @@ def main():
     doc.close()
     
     # Re-render PNGs for validation
-    for i, page in enumerate(fitz.open(out_root)):
-        pix = page.get_pixmap(dpi=150)
-        img_path = os.path.join(artifact_dir, f"asset_4_page_{i+1}.png")
-        pix.save(img_path)
-        print(f"Updated Page {i+1} preview: {img_path}")
+    if os.path.exists(artifact_dir):
+        for i, page in enumerate(fitz.open(out_root)):
+            pix = page.get_pixmap(dpi=150)
+            img_path = os.path.join(artifact_dir, f"asset_4_page_{i+1}.png")
+            pix.save(img_path)
+            print(f"Updated Page {i+1} preview: {img_path}")
 
     print("\n[SUCCESS] Asset 4 PDF generated and verified successfully!")
 
