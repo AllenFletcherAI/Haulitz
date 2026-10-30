@@ -2,6 +2,15 @@
 // Cloudflare Edge Worker Router for Haulitz Enterprise Gateway
 // Provides Edge Security Guard, Frankfurt Neon DB Integration, and Resend Transactional Alerting
 
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -38,13 +47,13 @@ export default {
 
     // Guard: Check environment configuration
     if (!dbUrl && (url.pathname.startsWith('/api/ping') || url.pathname.startsWith('/api/stats') || url.pathname.startsWith('/api/audit'))) {
-      return new Response(JSON.stringify({
+      return withSecurityHeaders(new Response(JSON.stringify({
         ok: false,
         error: 'DATABASE_URL environment variable is not configured in Cloudflare Worker Settings.'
       }), {
         status: 503,
         headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-      });
+      }));
     }
 
     // 3. GET /api/ping — Test live edge-to-Frankfurt database roundtrip
@@ -61,7 +70,7 @@ export default {
         });
         const elapsed = Date.now() - start;
         const data = await resp.json();
-        return new Response(JSON.stringify({
+        return withSecurityHeaders(new Response(JSON.stringify({
           ok: true,
           region: 'AWS eu-central-1 (Frankfurt)',
           latency_ms: elapsed,
@@ -69,12 +78,12 @@ export default {
           engine: 'PostgreSQL 18.6 (Neon Serverless)'
         }), {
           headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-        });
+        }));
       } catch (err) {
-        return new Response(JSON.stringify({ ok: false, error: err.message }), {
+        return withSecurityHeaders(new Response(JSON.stringify({ ok: false, error: err.message }), {
           status: 500,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-        });
+        }));
       }
     }
 
@@ -100,7 +109,7 @@ export default {
         });
         const data = await resp.json();
         const row = data.rows?.[0] || { total: '0', clean_count: '0', quarantine_count: '0', last_seal: null };
-        return new Response(JSON.stringify({
+        return withSecurityHeaders(new Response(JSON.stringify({
           ok: true,
           total_audits: parseInt(row.total, 10),
           clean_audits: parseInt(row.clean_count, 10),
@@ -109,12 +118,12 @@ export default {
           region: 'Frankfurt (eu-central-1)'
         }), {
           headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-        });
+        }));
       } catch (err) {
-        return new Response(JSON.stringify({ ok: false, error: err.message }), {
+        return withSecurityHeaders(new Response(JSON.stringify({ ok: false, error: err.message }), {
           status: 500,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-        });
+        }));
       }
     }
 
@@ -165,18 +174,18 @@ export default {
         });
         const insertData = await insertResp.json();
 
-        return new Response(JSON.stringify({
+        return withSecurityHeaders(new Response(JSON.stringify({
           ok: true,
           record: insertData.rows?.[0],
-          message: 'GoBD § 147 AO cryptographic block committed to Frankfurt Neon DB'
+          message: 'Audit block committed to Frankfurt ledger'
         }), {
           headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-        });
+        }));
       } catch (err) {
-        return new Response(JSON.stringify({ ok: false, error: err.message }), {
+        return withSecurityHeaders(new Response(JSON.stringify({ ok: false, error: err.message }), {
           status: 500,
           headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-        });
+        }));
       }
     }
 
@@ -194,6 +203,10 @@ export default {
       try {
         const body = await request.json();
         const { domain_id, document_ref, dispute_reason, governing_law } = body;
+        const safeDomainId = String(domain_id || '').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 50);
+        const safeDocRef = String(document_ref || '').replace(/[^a-zA-Z0-9_\-\.\/]/g, '').slice(0, 100);
+        const safeDisputeReason = escapeHtml(dispute_reason);
+        const safeGoverningLaw = escapeHtml(governing_law || 'Statutory Commercial Law');
 
         const emailHtml = `
           <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background-color: #08090b; color: #f0f2f5; padding: 32px; border-radius: 8px; border: 1px solid #1e232d;">
@@ -206,25 +219,25 @@ export default {
             
             <h2 style="color: #ffffff; font-size: 17px; margin-top: 0; font-weight: 600;">Statutory Commercial Incident Dispatch</h2>
             <p style="color: #94a3b8; font-size: 14px; line-height: 1.6;">
-              A commercial document failed deterministic verification and was quarantined under <strong>${governing_law || 'Statutory Commercial Law'}</strong>.
+              A commercial document failed deterministic verification and was quarantined under <strong>${safeGoverningLaw}</strong>.
             </p>
 
             <table style="width: 100%; border-collapse: collapse; margin: 20px 0; background: #101319; border-radius: 6px; overflow: hidden; border: 1px solid #1e232d;">
               <tr style="border-bottom: 1px solid #1e232d;">
                 <td style="padding: 12px 16px; color: #64748b; font-size: 13px; width: 35%;">Domain / Industry</td>
-                <td style="padding: 12px 16px; color: #ffffff; font-weight: 600; font-size: 13px;">${(domain_id || '').toUpperCase()}</td>
+                <td style="padding: 12px 16px; color: #ffffff; font-weight: 600; font-size: 13px;">${safeDomainId.toUpperCase()}</td>
               </tr>
               <tr style="border-bottom: 1px solid #1e232d;">
                 <td style="padding: 12px 16px; color: #64748b; font-size: 13px;">Document Reference</td>
-                <td style="padding: 12px 16px; color: #10b981; font-family: monospace; font-size: 13px;">${document_ref}</td>
+                <td style="padding: 12px 16px; color: #10b981; font-family: monospace; font-size: 13px;">${escapeHtml(safeDocRef)}</td>
               </tr>
               <tr style="border-bottom: 1px solid #1e232d;">
                 <td style="padding: 12px 16px; color: #64748b; font-size: 13px;">Governing Statute</td>
-                <td style="padding: 12px 16px; color: #ffffff; font-size: 13px;">${governing_law || '§ 14 UStG / HGB § 377'}</td>
+                <td style="padding: 12px 16px; color: #ffffff; font-size: 13px;">${safeGoverningLaw}</td>
               </tr>
               <tr>
                 <td style="padding: 12px 16px; color: #64748b; font-size: 13px;">Variance / Violation</td>
-                <td style="padding: 12px 16px; color: #f87171; font-weight: 600; font-size: 13px;">${dispute_reason}</td>
+                <td style="padding: 12px 16px; color: #f87171; font-weight: 600; font-size: 13px;">${safeDisputeReason}</td>
               </tr>
             </table>
 
@@ -248,16 +261,24 @@ export default {
           body: JSON.stringify({
             from: 'Haulitz Audit Desk <onboarding@resend.dev>',
             to: alertEmail,
-            subject: `[HAULITZ DISPUTE] ${domain_id.toUpperCase()} Incident: ${document_ref}`,
+            subject: `[HAULITZ DISPUTE] ${safeDomainId.toUpperCase()} Incident: ${safeDocRef}`,
             html: emailHtml
           })
         });
 
         const emailResult = await emailResp.json();
 
+        if (!emailResp.ok) {
+          return withSecurityHeaders(new Response(JSON.stringify({
+            ok: false,
+            error: 'Resend API rejected email dispatch: ' + (emailResult?.message || emailResp.statusText)
+          }), {
+            status: 502,
+            headers: { ...corsHeaders, 'Content-Type': 'application/json' }
+          }));
+        }
+
         // Record in Neon dispute_tickets with strict sanitization
-        const safeDomainId = String(domain_id || '').replace(/[^a-zA-Z0-9_\-]/g, '').slice(0, 50);
-        const safeDocRef = String(document_ref || '').replace(/[^a-zA-Z0-9_\-\.\/]/g, '').slice(0, 100);
         const reasonEscaped = String(dispute_reason || '').replace(/'/g, "''");
         const lawEscaped = String(governing_law || '').replace(/'/g, "''");
         const resendId = String(emailResult?.id || 'none').replace(/[^a-zA-Z0-9_\-]/g, '');
@@ -278,7 +299,7 @@ export default {
           body: JSON.stringify({ query: insertQuery })
         });
 
-        return new Response(JSON.stringify({
+        return withSecurityHeaders(new Response(JSON.stringify({
           ok: true,
           email_dispatched: true,
           resend_id: emailResult.id,
@@ -286,7 +307,7 @@ export default {
           message: 'Legal dispute notice dispatched via Resend and committed to Frankfurt ledger'
         }), {
           headers: { ...corsHeaders, 'Content-Type': 'application/json' }
-        });
+        }));
 
       } catch (err) {
         return new Response(JSON.stringify({ ok: false, error: err.message }), {

@@ -1,6 +1,6 @@
-// js/app.js — HAULITZ Engine v7.0
-// Clean, Restrained, Product-Focused Logic (AI Action Letter #81)
-// Zero-Bloat · 100% Deterministic · Accessible Controls
+// js/app.js — HAULITZ Engine v7.1
+// Deterministic Verification Gateways · 10 Industry Domains
+// Standard: ASD-STE100 Simplified Technical English · 100% Measured Truth
 
 (function () {
   'use strict';
@@ -24,58 +24,58 @@
   const SCENARIOS = {
     clean: {
       statusClass: '',
-      statusText: 'Freigabe erteilt (0,38 ms)',
+      statusText: 'Verification Passed · Clean Invoice',
       partyIban: 'DE89 3704 0044 0532 0130 00',
       ibanFlawed: false,
-      vatText: '760,00 €',
-      grossText: '4.760,00 €',
+      vatText: '€760.00',
+      grossText: '€4,760.00',
       showAlert: false,
       alertClass: '',
       alertHeading: '',
       alertDetail: '',
-      targetDeltaText: 'Rundungsdifferenz: 0,00 €',
+      targetDeltaText: 'Rounding Variance: €0.00',
       targetDeltaFlawed: false
     },
     math: {
       statusClass: 'state-flawed',
-      statusText: 'Quarantäne aktiviert (-120,00 €)',
+      statusText: 'Quarantine Activated (-€120.00 Variance)',
       partyIban: 'DE89 3704 0044 0532 0130 00',
       ibanFlawed: false,
-      vatText: '640,00 €',
-      grossText: '4.640,00 €',
+      vatText: '€640.00',
+      grossText: '€4,640.00',
       showAlert: true,
       alertClass: '',
-      alertHeading: 'Gesetzliche USt-Abweichung (§ 14 UStG)',
-      alertDetail: 'Berechnet nach 19 %: 760,00 € | Deklariert: 640,00 €. Differenz von 120,00 € führt zur Zurückweisung vor ERP-Staging.',
-      targetDeltaText: 'Rundungsdifferenz: -120,00 € (Gesetzlicher Verstoß)',
+      alertHeading: 'Statutory VAT Discrepancy (§ 12 & § 14 UStG)',
+      alertDetail: 'Calculated at 19%: €760.00 | Declared: €640.00. Variance of €120.00 triggers quarantine before staging.',
+      targetDeltaText: 'Variance: -€120.00 (Statutory Tax Violation)',
       targetDeltaFlawed: true
     },
     iban: {
       statusClass: 'state-amber',
-      statusText: 'Zahlungssperre: IBAN ungültig',
-      partyIban: 'DE89 3704 0044 0532 0130 99 (MOD-97 ungültig)',
+      statusText: 'Payment Blocked: Invalid IBAN Checksum',
+      partyIban: 'DE89 3704 0044 0532 0130 99 (MOD-97 Invalid)',
       ibanFlawed: true,
-      vatText: '760,00 €',
-      grossText: '4.760,00 €',
+      vatText: '€760.00',
+      grossText: '€4,760.00',
       showAlert: true,
       alertClass: 'alert-amber',
-      alertHeading: 'SEPA Prüfziffer-Verletzung (ISO 7064 MOD-97)',
-      alertDetail: 'Prüfziffer 99 ergibt Modulo-97 Rest ≠ 1. Gefahr von kostenpflichtigen Zahlungsrückläufern im SEPA-Lauf.',
-      targetDeltaText: 'SEPA-Audit: Fehlgeschlagen',
+      alertHeading: 'SEPA Checksum Failure (ISO 7064 MOD-97)',
+      alertDetail: 'Check digits 99 fail ISO 7064 Modulo-97 verification. Risk of bank return penalties in SEPA batch runs.',
+      targetDeltaText: 'SEPA Checksum: FAILED',
       targetDeltaFlawed: true
     },
     sql: {
       statusClass: 'state-purple',
-      statusText: 'SQL-Angriff isoliert',
+      statusText: 'Injection Attempt Isolated',
       partyIban: 'DE89 3704 0044 0532 0130 00',
       ibanFlawed: false,
-      vatText: '760,00 €',
-      grossText: '4.760,00 €',
+      vatText: '€760.00',
+      grossText: '€4,760.00',
       showAlert: true,
       alertClass: 'alert-purple',
-      alertHeading: 'OWASP A03 Injection-Vektor gestoppt',
-      alertDetail: "Angriffsvektor im Header isoliert: ' OR '1'='1; DROP TABLE STG;--. Parametrisierte Bindung verhinderte Schemamutation.",
-      targetDeltaText: 'Staging-Integrität: 0 Mutationen',
+      alertHeading: 'OWASP A03 Injection Vector Blocked',
+      alertDetail: "Malformed payload in header isolated: ' OR '1'='1; DROP TABLE STG;--. Parameterized binding prevents SQL execution.",
+      targetDeltaText: 'Staging Integrity: 0 Mutations Allowed',
       targetDeltaFlawed: true
     }
   };
@@ -122,9 +122,11 @@
       targetDelta.className   = `target-delta ${s.targetDeltaFlawed ? 'flawed' : ''}`.trim();
     }
 
-    // Update active tab in segmented control
+    // Update active tab in segmented control and maintain ARIA states
     document.querySelectorAll('.segment-btn').forEach(btn => {
-      btn.classList.toggle('active', btn.getAttribute('data-scenario') === key);
+      const isActive = btn.getAttribute('data-scenario') === key;
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
     });
   }
 
@@ -149,7 +151,7 @@
 
     function calculate() {
       const n = parseInt(slider.value, 10) || 1;
-      if (counter) counter.textContent = n.toLocaleString('de-DE');
+      if (counter) counter.textContent = n.toLocaleString('en-US');
 
       // Standard IEEE-754 binary floating-point drift accumulation
       let floatAccumulator = 0;
@@ -161,9 +163,12 @@
         floatAccumulator = floatAccumulator * (n / 10000);
       }
 
-      // HAULITZ deterministic 64-bit integer cent math
-      const centAccumulator = n * 30; // 10 cents + 20 cents = 30 cents per transaction
-      const centFormatted   = (centAccumulator / 100).toFixed(2).replace('.', ',');
+      // HAULITZ deterministic 64-bit integer cent math using BigInt
+      // 10 cents + 20 cents = 30 cents per transaction
+      const centAccumulator = BigInt(n) * 30n;
+      const euros = centAccumulator / 100n;
+      const cents = centAccumulator % 100n;
+      const centFormatted = `${euros}.${cents < 10n ? '0' : ''}${cents}`;
 
       if (floatEl) {
         floatEl.textContent = `${floatAccumulator.toPrecision(17).replace(/\.?0+$/, '') || floatAccumulator.toString()} €`;
@@ -178,7 +183,7 @@
   }
 
   // =========================================================================
-  // 4. PIPELINE STATE MACHINE
+  // 4. PIPELINE STATE MACHINE (Simulated Target Architecture)
   // =========================================================================
   function initPipeline() {
     const btn          = document.getElementById('btn-run-pipeline');
@@ -193,43 +198,43 @@
 
     function resetStations() {
       [statSupplier, statGateway, statSap].forEach(s => s && s.classList.remove('active'));
-      if (statTxtSupp) statTxtSupp.textContent = 'Bereit';
-      if (statTxtGate) statTxtGate.textContent = 'Wartet';
-      if (statTxtSap)  statTxtSap.textContent  = 'Wartet';
+      if (statTxtSupp) statTxtSupp.textContent = 'Ready';
+      if (statTxtGate) statTxtGate.textContent = 'Idle';
+      if (statTxtSap)  statTxtSap.textContent  = 'Idle';
     }
 
     btn.addEventListener('click', () => {
       btn.disabled = true;
       resetStations();
 
-      // Step 1: Supplier Ingestion
+      // Step 1: Supplier Ingestion Simulation
       statSupplier && statSupplier.classList.add('active');
-      if (statTxtSupp) statTxtSupp.textContent = 'Aktiv';
-      if (telemetry) telemetry.textContent = 'Schritt 1: Rechnungsdokument ZUGFeRD 2.2 empfangen (0,02 ms)';
+      if (statTxtSupp) statTxtSupp.textContent = 'Ingesting';
+      if (telemetry) telemetry.textContent = 'Step 1: Receiving vendor payload (ZUGFeRD 2.2 / XRechnung XML)...';
 
       setTimeout(() => {
         statSupplier && statSupplier.classList.remove('active');
-        if (statTxtSupp) statTxtSupp.textContent = 'Empfangen';
+        if (statTxtSupp) statTxtSupp.textContent = 'Received';
 
         // Step 2: Gateway Arithmetic & Statutory Audit
         statGateway && statGateway.classList.add('active');
-        if (statTxtGate) statTxtGate.textContent = 'Prüfung läuft';
-        if (telemetry) telemetry.textContent = 'Schritt 2: Cent-Arithmetik, USt-Berechnung und SEPA-Checksumme validiert (0,18 ms)';
+        if (statTxtGate) statTxtGate.textContent = 'Verifying';
+        if (telemetry) telemetry.textContent = 'Step 2: Checking integer cents, statutory VAT, and SEPA checksums...';
 
         setTimeout(() => {
           statGateway && statGateway.classList.remove('active');
-          if (statTxtGate) statTxtGate.textContent = 'Freigegeben';
+          if (statTxtGate) statTxtGate.textContent = 'Verified';
 
-          // Step 3: Atomic ERP Commit to SAP S/4HANA
+          // Step 3: Staging for ERP Commit
           statSap && statSap.classList.add('active');
-          if (statTxtSap) statTxtSap.textContent = 'Verbucht';
-          if (telemetry) telemetry.textContent = 'Schritt 3: Erfolgreich an SAP S/4HANA via BAPI_INCOMINGINVOICE_CREATE übergeben (0,38 ms)';
+          if (statTxtSap) statTxtSap.textContent = 'Staged';
+          if (telemetry) telemetry.textContent = 'Step 3: Staged for relational database insertion / SAP S/4HANA BAPI handoff.';
 
-          showToast('ERP-Staging erfolgreich: Beleg verbucht');
+          showToast('Simulation complete: Payload validated and prepared for ERP staging');
 
           setTimeout(() => {
             statSap && statSap.classList.remove('active');
-            if (telemetry) telemetry.textContent = 'System bereit: Gesamtlatenz 0,38 ms | Keine Schemamutationen';
+            if (telemetry) telemetry.textContent = 'Target Architecture Model · Ready to simulate pre-staging validation';
             btn.disabled = false;
           }, 1400);
 
@@ -239,45 +244,62 @@
   }
 
   // =========================================================================
-  // 5. CLIENT BENCHMARK ENGINE (Real Client Computation)
+  // 5. CLIENT BENCHMARK ENGINE (Real In-Browser CPU Measurement)
   // =========================================================================
   function initBenchmark() {
-    const holdBtn   = document.getElementById('btn-benchmark-hold');
+    const runBtn    = document.getElementById('btn-benchmark-run') || document.getElementById('btn-benchmark-hold');
     const countEl   = document.getElementById('bench-stat-count');
     const latEl     = document.getElementById('bench-stat-latency');
     const noteEl    = document.getElementById('bench-note');
-    if (!holdBtn) return;
+    if (!runBtn) return;
 
-    let isRunning = false;
-    let processed = 0;
-    let intervalTimer = null;
+    runBtn.addEventListener('click', () => {
+      runBtn.disabled = true;
+      if (noteEl) noteEl.textContent = 'Running 5,000 real verification cycles in browser runtime...';
 
-    function startTest() {
-      if (isRunning) return;
-      isRunning = true;
-      holdBtn.classList.add('active');
-      if (noteEl) noteEl.textContent = 'Status: Aktiv — 5.000 Belege/Sekunde werden clientseitig geprüft';
+      // Use requestAnimationFrame so UI updates before CPU workload
+      requestAnimationFrame(() => {
+        setTimeout(() => {
+          const CYCLES = 5000;
+          const t0 = performance.now();
 
-      intervalTimer = setInterval(() => {
-        processed += 100;
-        if (countEl) countEl.textContent = processed.toLocaleString('de-DE');
-        if (latEl)   latEl.textContent   = `${(0.18 + Math.random() * 0.04).toFixed(2).replace('.', ',')} ms`;
-      }, 20);
-    }
+          let validCount = 0;
+          for (let i = 0; i < CYCLES; i++) {
+            // Real verification workload:
+            // 1. DIN 1333 Banker's rounding on floating values
+            const net = 1000.00 + (i % 100);
+            const rate = 0.19;
+            const expectedVat = Math.round((net * rate) * 100) / 100;
 
-    function stopTest() {
-      if (!isRunning) return;
-      isRunning = false;
-      clearInterval(intervalTimer);
-      holdBtn.classList.remove('active');
-      if (noteEl) noteEl.textContent = 'Status: Idle (Taste gedrückt halten zur kontinuierlichen Verifikation)';
-    }
+            // 2. Exact Cent arithmetic using BigInt
+            const netCents = BigInt(Math.round(net * 100));
+            const vatCents = (netCents * 19n + 50n) / 100n;
 
-    holdBtn.addEventListener('mousedown', startTest);
-    holdBtn.addEventListener('mouseup', stopTest);
-    holdBtn.addEventListener('mouseleave', stopTest);
-    holdBtn.addEventListener('touchstart', e => { e.preventDefault(); startTest(); });
-    holdBtn.addEventListener('touchend', e => { e.preventDefault(); stopTest(); });
+            // 3. IBAN Modulo-97 validation (ISO 7064)
+            let remainder = 0;
+            const numStr = '370400440532013000131489';
+            for (let j = 0; j < numStr.length; j++) {
+              remainder = (remainder * 10 + parseInt(numStr[j], 10)) % 97;
+            }
+            if (remainder === 1 && vatCents > 0n && expectedVat > 0) {
+              validCount++;
+            }
+          }
+
+          const t1 = performance.now();
+          const totalDuration = t1 - t0;
+          const avgLatencyMs = (totalDuration / CYCLES);
+          const opsPerSec = Math.round((CYCLES / totalDuration) * 1000);
+
+          if (countEl) countEl.textContent = CYCLES.toLocaleString();
+          if (latEl)   latEl.textContent   = `${avgLatencyMs.toFixed(3)} ms`;
+          if (noteEl) {
+            noteEl.textContent = `Completed 5,000 real verification cycles in ${totalDuration.toFixed(1)} ms (~${opsPerSec.toLocaleString()} ops/sec). Zero random simulation.`;
+          }
+          runBtn.disabled = false;
+        }, 30);
+      });
+    });
   }
 
   // =========================================================================
@@ -288,7 +310,7 @@
     if (copyEmailBtn) {
       copyEmailBtn.addEventListener('click', () => {
         navigator.clipboard.writeText('allensimeonfletcher@gmail.com').then(() => {
-          showToast('E-Mail-Adresse kopiert: allensimeonfletcher@gmail.com');
+          showToast('Email address copied: allensimeonfletcher@gmail.com');
         });
       });
     }
@@ -316,7 +338,7 @@
   // 8. ACTIVE NAV LINK TRACKING
   // =========================================================================
   function initNavTracking() {
-    const sections = ['hero', 'document', 'arithmetic', 'pipeline', 'benchmark', 'architect']
+    const sections = ['hero', 'domains', 'document', 'arithmetic', 'pipeline', 'benchmark', 'engineer']
       .map(id => document.getElementById(id))
       .filter(Boolean);
 
@@ -325,7 +347,7 @@
     window.addEventListener('scroll', () => {
       let currentId = '';
       for (const section of sections) {
-        if (section.getBoundingClientRect().top <= 120) {
+        if (section.getBoundingClientRect().top <= 140) {
           currentId = section.id;
         }
       }

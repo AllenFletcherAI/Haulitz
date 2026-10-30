@@ -4,10 +4,10 @@
  * 
  * Verifications implemented:
  * 1. Line-Item Product Verification (Quantity * Unit Price = Total)
- * 2. Statutory German VAT Calculation (§ 14 UStG - 19% standard, 7% reduced)
- * 3. Commercial Mass Law (§ 412 HGB - Gross Weight >= Net Weight)
- * 4. Heating Cost Apportionment (HeizkostenV § 7 - 70/30 or 50/50 consumption/area)
- * 5. Medical Fee Schedule Multiplier (GOÄ § 5 / § 12 - 2.3x standard ceiling)
+ * 2. Statutory German VAT Calculation (§ 12 UStG rates & § 14 UStG invoice math)
+ * 3. Logistics Mass Consistency Rule (Gross Weight >= Net Weight + Tare)
+ * 4. Heating Cost Apportionment (HeizkostenV § 7 - 50% to 70% statutory consumption range)
+ * 5. Medical Fee Schedule Multiplier (GOÄ § 5 / § 12 - 2.3x standard threshold)
  * 6. Photovoltaic Grid Inverter Capacity (VDE-AR-N 4105 - String Wattage vs Grid Service)
  */
 
@@ -17,10 +17,18 @@
   const Arithmetic = {};
 
   /**
-   * Helper: Round float to 2 decimal places with banker's / financial precision
+   * Helper: Banker's Rounding (Round-Half-to-Even / DIN 1333 financial precision)
+   * Eliminates systematic statistical drift in accounting batches.
    */
   function roundToCents(amount) {
-    return Math.round((amount + Number.EPSILON) * 100) / 100;
+    if (typeof amount !== 'number' || isNaN(amount)) return 0;
+    const cents = amount * 100;
+    const floor = Math.floor(cents);
+    const diff = cents - floor;
+    if (Math.abs(diff - 0.5) < 1e-9) {
+      return (floor % 2 === 0 ? floor : floor + 1) / 100;
+    }
+    return Math.round(cents) / 100;
   }
 
   /**
@@ -125,8 +133,8 @@
   };
 
   /**
-   * Mass Law Verification (§ 412 HGB)
-   * Enforces that Gross Weight must be greater than or equal to Net Weight
+   * Logistics Mass Consistency Verification
+   * Enforces that Gross Weight must be greater than or equal to Net Weight + Tare
    * @param {number} grossKg - Declared gross mass in kg
    * @param {number} netKg - Declared net mass in kg
    * @param {number} tareKg - Declared or calculated tare in kg
@@ -147,20 +155,21 @@
       tareKg: tare,
       expectedMinGross,
       weightDeficit: isValid ? 0 : roundToCents(net - gross),
-      rule: '§ 412 HGB (Gross Mass >= Net Mass + Tare)'
+      rule: 'Logistics Mass Consistency (Gross Mass >= Net Mass + Tare)'
     };
   };
 
   /**
    * German Heating Cost Apportionment (HeizkostenV § 7)
-   * Statutory rule: 70% based on measured consumption, 30% based on square meters
+   * Statutory rule: Between 50% and 70% must be allocated based on measured consumption.
+   * Splits below 50% (e.g. 30/70 or 40/60) violate statutory consumer protection (§ 7 Abs. 1).
    * @param {number} totalCost - Total heating bill for the building
    * @param {number} tenantM2 - Area of tenant apartment
    * @param {number} totalM2 - Total area of the building
    * @param {number} tenantUnits - Units measured by tenant meter
    * @param {number} totalUnits - Total units across building meters
    * @param {number} declaredTenantShare - What landlord billed
-   * @param {string} splitRatio - "70/30" (statutory) or "50/50" (conditional/invalid)
+   * @param {string} splitRatio - "70/30" or "50/50" (statutory compliant) or below 50% (non-compliant)
    * @returns {Object} Apportionment audit result
    */
   Arithmetic.verifyHeatingApportionment = function(totalCost, tenantM2, totalM2, tenantUnits, totalUnits, declaredTenantShare, splitRatio = "70/30") {
@@ -175,10 +184,19 @@
     let areaFactor = 0.30;
     let isSplitStatutory = true;
 
-    if (splitRatio === "50/50") {
-      consumptionFactor = 0.50;
-      areaFactor = 0.50;
-      isSplitStatutory = false; // Flag potential violation under standard residential HeizkostenV
+    const parts = String(splitRatio).split('/').map(p => parseFloat(p.trim()));
+    if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+      const consumptionPct = parts[0] / 100.0;
+      const areaPct = parts[1] / 100.0;
+      consumptionFactor = consumptionPct;
+      areaFactor = areaPct;
+
+      // § 7 Abs. 1 HeizkostenV: 50% to 70% is lawful. Below 50% is non-compliant.
+      if (consumptionPct < 0.50 || consumptionPct > 0.70 || Math.abs(consumptionPct + areaPct - 1.0) > 0.01) {
+        isSplitStatutory = false;
+      }
+    } else {
+      isSplitStatutory = false;
     }
 
     const consumptionPool = total * consumptionFactor;
@@ -201,8 +219,8 @@
       consumptionCost: roundToCents(tenantConsumptionCost),
       areaCost: roundToCents(tenantAreaCost),
       splitUsed: splitRatio,
-      expectedSplit: "70/30",
-      rule: 'Heizkostenverordnung (HeizkostenV) § 7'
+      expectedSplitRange: "50/50 to 70/30",
+      rule: 'Heizkostenverordnung (HeizkostenV) § 7 (50%–70% statutory consumption range)'
     };
   };
 

@@ -645,3 +645,45 @@ Analysis of the site against the core principles of AI Action Letter #81 reveale
 
 ### 3. The Decision
 We chose **Option 3**. The resulting interface delivers calm, confident, product-focused clarity that matches top-tier enterprise marketing benchmarks. All 30 deterministic verification scenarios in `tests/verify_haulitz.js` remain 100% green.
+
+
+---
+
+## ADR-019: Multi-Domain Verification Gateways & Truthful Candidate Representation
+- **Date:** 2026-10-30
+- **Author:** Allen Simeon Fletcher
+- **AI Model Assisting:** Antigravity / Google DeepMind Pair Programmer
+- **Status:** APPROVED & ACTIVE
+
+### 1. The Context & Problem
+An architectural audit and candidate review highlighted critical credibility defects across the codebase:
+1. **Unrealistic Persona Claims:** The site asserted native or professional German fluency (B2/C1) and an active EU Blue Card. In truth, the candidate is based in India, speaks native/C2 English, has 0 German fluency (actively learning), and is seeking employer sponsorship for an EU Blue Card (§ 18g AufenthG / IT Specialist visa).
+2. **Theatrical Simulations:** The SAP pipeline reported a completed `BAPI_INCOMINGINVOICE_CREATE` transaction in 0.38 ms using `setTimeout`. The benchmark merely incremented a counter with random latency floats.
+3. **Statutory & Mathematical Errors:**
+   - § 14 UStG governs invoice content, while § 12 UStG governs tax rates.
+   - § 412 HGB regulates carrier stowage safety, not the logistics tare formula.
+   - § 86 VVG governs insurer claim subrogation, not repair shop hourly caps.
+   - § 7 HeizkostenV allows a 50% to 70% consumption allocation (50/50 is legal; under 50% is the violation).
+   - Banker's rounding (DIN 1333 / round-half-to-even) was claimed but implemented using ordinary `Math.round`.
+4. **Disconnected Domain Workspaces:** Ten complete, working domain workspaces existed in `workspaces/` but were not showcased or linked from the main landing page.
+
+### 2. The Three Options Considered
+1. **Option 1: Cosmetic copy edits only.**
+   - *Drawback:* Leaves theatrical simulations, inaccurate statutory citations, and disconnected workspaces intact. Destroys hiring manager credibility.
+2. **Option 2: Strip the site down to a single domain.**
+   - *Drawback:* Throws away the 10 domain rulebooks and real test fixtures already built and tested.
+3. **Option 3: Full Multi-Domain Gateway Integration & Truthful Grounding.**
+   - Standardize landing page in professional English (`lang="en"`).
+   - Ground candidate profile 100% truthfully: Integrated M.Tech AI from VIT Bhopal (Anabin H+), Associate Software Engineer, native/C2 English, 0 German, seeking employer sponsorship for EU Blue Card (§ 18g AufenthG).
+   - Showcase all 10 domain workspaces directly on the homepage with interactive links to `workspaces/*.html`.
+   - Implement true DIN 1333 round-half-to-even arithmetic and exact `BigInt` integer cents.
+   - Correct statutory references in `js/domains.js`, `js/verifier/arithmetic.js`, and `js/fixtures/proptech_fixtures.js`.
+   - Replace fake timer benchmark with a real measured CPU execution of 5,000 cycles using `performance.now()`.
+   - Secure `_worker.js` with HTML escaping on user-interpolated email fields and security headers on all endpoints.
+
+### 3. The Decision
+We chose **Option 3**. The HAULITZ landing page now serves as a clean, honest, multi-domain gateway catalog connected to 10 dedicated domain workspaces. All claims are 100% truthful, verifiable, and backed by a 30/30 automated test receipt.
+
+### 4. When to Reconsider
+When physical ERP connectors (such as SAP Cloud SDK or RFC connectors) are integrated into a backend container service, update the pipeline section from simulated target architecture to active live integration telemetry.
+

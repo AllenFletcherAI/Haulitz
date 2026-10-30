@@ -44,18 +44,18 @@
       germanDocumentType: 'Seefracht-Konnossement (Bill of Lading) & Packliste',
       icon: 'fa-ship',
       color: '#0284C7',
-      law: 'ADSp 2017 Ziff. 19, § 412 HGB, ISO 6346, SOLAS VGM',
+      law: 'ADSp 2017 Ziff. 19, ISO 6346, SOLAS VGM, Logistics Mass Rules',
       description: 'Checks ISO 6346 Modulo-11 container check digits and Gross vs Net mass consistency to prevent port demurrage fees (€150–€350/day).',
       germanDescription: 'Prüft ISO 6346 Modulo-11 Container-Prüfziffern und Massengesetze zur Abwehr von Hafengebühren und Liegegeldern (150–350 €/Tag).',
       rules: [
         'ISO 6346 Modulo-11 container identification checksum',
-        'Mass law verification: Gross Mass >= Net Mass (§ 412 HGB)',
+        'Logistics mass consistency: Gross Mass >= Net Mass + Tare',
         'SOLAS Verified Gross Mass (VGM) declared tolerance check',
         'Incoterms 2020 delivery clause consistency'
       ],
       germanRules: [
         'ISO 6346 Modulo-11 Container-Prüfziffernberechnung',
-        'Massengesetz-Prüfung: Bruttomasse >= Nettomasse gem. § 412 HGB',
+        'Logistische Massen-Konsistenz: Bruttomasse >= Nettomasse + Tara',
         'SOLAS VGM (Verifizierte Bruttomasse) Toleranzabgleich',
         'Incoterms 2020 Lieferklausel-Konsistenzprüfung'
       ]
@@ -96,17 +96,17 @@
       germanDocumentType: 'Kfz-Reparaturrechnung & Schadengutachten',
       icon: 'fa-shield-halved',
       color: '#7C3AED',
-      law: 'VVG § 86, BGB § 249, BGH VI ZR 53/09',
-      description: 'Audits repair workshop labor rates against regional benchmarks and contractual policy caps to enforce insurer subrogation.',
-      germanDescription: 'Prüft Stundenverrechnungssätze und Teilepreise gegen regionale Richtwerte zur Durchsetzung des versicherungsrechtlichen Regresses.',
+      law: 'Contractual Policy Caps, BGB § 249, BGH VI ZR 53/09',
+      description: 'Audits repair workshop labor rates against regional benchmarks and contractual policy caps to prevent excessive claims charges.',
+      germanDescription: 'Prüft Stundenverrechnungssätze und Teilepreise gegen regionale Richtwerte und vertragliche Höchstgrenzen.',
       rules: [
-        'Hourly labor rate ceiling verification against regional benchmark',
+        'Hourly labor rate ceiling verification against contractual policy cap',
         'Spare parts catalog price list matching',
         'Contractual deductible (Selbstbeteiligung) subtraction',
-        'Automated subrogation claim memo generation'
+        'Automated claims adjustment memo generation'
       ],
       germanRules: [
-        'Stundenlohn-Obergrenzenprüfung gegen regionale Richtwerte',
+        'Stundenlohn-Obergrenzenprüfung gegen vertragliche Höchstsätze',
         'Ersatzteilpreis-Abgleich gegen Herstellervorgaben',
         'Vertraglicher Selbstbeteiligungsabzug',
         'Automatisierte Regress- und Kürzungsbegründung'
@@ -227,18 +227,18 @@
       icon: 'fa-building',
       color: '#2563EB',
       law: 'HeizkostenV § 7 & § 12, BGB § 556, BetrKV',
-      description: 'Audits heating and utility statements against German HeizkostenV, catching illegal 50/50 splits and asserting the tenant 15% reduction right.',
-      germanDescription: 'Prüft Betriebskosten nach HeizkostenV, erkennt unzulässige 50/50-Umlagen und sichert das gesetzliche 15%-Kürzungsrecht.',
+      description: 'Audits heating and utility statements against German HeizkostenV, catching unlawful splits below statutory 50% consumption and asserting the tenant 15% reduction right.',
+      germanDescription: 'Prüft Betriebskosten nach HeizkostenV, erkennt unzulässige Umlagen unter 50% Verbrauch und sichert das gesetzliche 15%-Kürzungsrecht.',
       rules: [
         'Square-meter apportionment calculation (Tenant m² / Building m²)',
-        'Statutory 70/30 consumption-to-area split enforcement (HeizkostenV § 7)',
-        'Identification of illegal 50/50 cost allocations',
+        'Statutory 50% to 70% consumption allocation range (HeizkostenV § 7)',
+        'Identification of unlawful allocations below 50% consumption',
         'Tenant right-of-reduction (15% Kürzungsrecht gem. § 12 HeizkostenV)'
       ],
       germanRules: [
         'Flächenanteilsberechnung (Mieterfläche / Gebäudegesamtfläche)',
-        'Gesetzlicher 70/30-Verbrauchsschlüssel gem. § 7 HeizkostenV',
-        'Erkennung unzulässiger 50/50-Kostenaufteilungen',
+        'Gesetzlicher 50%–70% Verbrauchsschlüssel gem. § 7 HeizkostenV',
+        'Erkennung unzulässiger Kostenaufteilungen unterhalb von 50% Verbrauch',
         'Geltendmachung des 15%-Kürzungsrechts gem. § 12 HeizkostenV'
       ]
     },

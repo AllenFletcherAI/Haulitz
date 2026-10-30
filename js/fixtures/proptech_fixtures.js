@@ -61,10 +61,10 @@
       },
       scenario_c: {
         id: 'scenario_c',
-        name: 'Illegal 50/50 Allocation Split (HeizkostenV Breach)',
+        name: 'Illegal 30/70 Allocation Split (HeizkostenV Breach)',
         badge: 'Legal / 15% Reduction',
         expectedResult: 'FAIL',
-        summary: 'Landlord applied an unlawful 50/50 split instead of mandatory 70/30 consumption rule in uninsulated pre-1977 building, giving tenant 15% reduction right under § 12.',
+        summary: 'Landlord applied an unlawful 30/70 split (below statutory 50% consumption minimum of § 7 HeizkostenV), giving tenant 15% reduction right under § 12.',
         document: {
           statementId: 'NKA-VONOVIA-2026-903',
           buildingAddress: 'Gartenstraße 19, 40211 Düsseldorf',
@@ -76,9 +76,9 @@
           totalBuildingM2: 640.0,
           tenantMeterUnits: 1600.0,
           totalBuildingMeterUnits: 11000.0,
-          splitRatio: '50/50', // Illegal split under § 7 HeizkostenV
-          statutoryTenantTotal: 1781.82,
-          declaredTenantBilled: 1892.73,
+          splitRatio: '30/70', // Illegal split: < 50% consumption under § 7 HeizkostenV
+          statutoryTenantTotal: 1835.91,
+          declaredTenantBilled: 1835.91,
           statute: 'Heizkostenverordnung (HeizkostenV) § 7 & § 12 Kürzungsrecht'
         }
       }

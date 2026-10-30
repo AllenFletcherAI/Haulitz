@@ -1,33 +1,34 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HAULITZ · Deterministisches ERP-Verifikations-Gateway</title>
+  <title>HAULITZ · Deterministic Verification Gateways for Enterprise Workflows</title>
 
-  <meta name="description" content="Deterministisches Verifikations-Gateway von Allen Simeon Fletcher. Beseitigt Cent-Rundungsfehler, fehlerhafte Steueransätze und ungültige SEPA-Prüfziffern vor dem ERP-Staging.">
+  <meta name="description" content="Deterministic verification gateways engineered by Allen Simeon Fletcher. Eliminates rounding drift, invalid statutory tax, and corrupt checksums across 10 mission-critical industry domains before database and ERP staging.">
   <meta name="author" content="Allen Simeon Fletcher">
   <link rel="canonical" href="https://haulitz.allensimeonfletcher.workers.dev/">
 
   <meta property="og:type" content="website">
-  <meta property="og:title" content="HAULITZ · Deterministisches ERP-Verifikations-Gateway">
-  <meta property="og:description" content="Stoppt Rundungsdrift, fehlerhafte Steueransätze und fehlerhafte IBANs vor der Verbuchung in SAP S/4HANA.">
+  <meta property="og:title" content="HAULITZ · Deterministic Verification Gateways for Enterprise Workflows">
+  <meta property="og:description" content="Stops rounding drift, statutory tax discrepancies, and invalid checksums before data reaches enterprise databases or ERP staging.">
   <meta property="og:image" content="https://haulitz.allensimeonfletcher.workers.dev/assets/haulitz-social-card.png">
   <meta property="og:url" content="https://haulitz.allensimeonfletcher.workers.dev/">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="HAULITZ · Deterministisches ERP-Verifikations-Gateway">
-  <meta name="twitter:description" content="Prüft Rechnungsarithmetik, Umsatzsteuer und Bankprüfziffern in 0,4 ms.">
+  <meta name="twitter:title" content="HAULITZ · Deterministic Verification Gateways for Enterprise Workflows">
+  <meta name="twitter:description" content="Deterministic verification across 10 industry domains with integer-cent math, ISO checksums, and statutory tax logic.">
   <meta name="twitter:image" content="https://haulitz.allensimeonfletcher.workers.dev/assets/haulitz-social-card.png">
 
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="manifest" href="site.webmanifest">
   <meta name="theme-color" content="#f5f5f7">
 
-  <link rel="stylesheet" href="css/styles.css?v=7.0">
+  <link rel="stylesheet" href="css/styles.css?v=7.1">
 
+  <script defer src="js/verifier/arithmetic.js"></script>
   <script defer src="js/vendor/lenis.min.js"></script>
-  <script defer src="js/app.js?v=7.0"></script>
+  <script defer src="js/app.js?v=7.1"></script>
 
   <script type="application/ld+json">
   {
@@ -38,13 +39,13 @@
         "name": "HAULITZ Verification Gateway",
         "applicationCategory": "BusinessApplication",
         "operatingSystem": "Cross-platform",
-        "description": "Deterministisches Dokumentenprüf-Gateway für gesetzliche Umsatzsteuer, Cent-Arithmetik und SEPA-Checksummen vor dem ERP-Staging.",
+        "description": "Deterministic document verification gateway across 10 industry domains for statutory tax, cent-arithmetic, and ISO checksums prior to ERP and database staging.",
         "author": { "@type": "Person", "name": "Allen Simeon Fletcher" }
       },
       {
         "@type": "Person",
         "name": "Allen Simeon Fletcher",
-        "jobTitle": "Solutions & Integration Engineer",
+        "jobTitle": "Associate Software Engineer",
         "url": "https://www.linkedin.com/in/allen-fletcher/",
         "sameAs": ["https://github.com/AllenFletcherAI", "https://www.linkedin.com/in/allen-fletcher/"]
       }
@@ -55,36 +56,37 @@
 <body>
 
   <!-- Skip link for keyboard accessibility -->
-  <a href="#main-content" class="skip-link">Direkt zum Hauptinhalt springen</a>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
 
   <!-- =====================================================================
-       NAVIGATION: Restrained Frosted Top Bar
+       NAVIGATION: Restrained Top Bar
        ===================================================================== -->
   <header class="site-header" role="banner">
     <div class="header-inner">
       <div class="header-brand-group">
-        <a href="#hero" class="brand-link" aria-label="HAULITZ Startseite">
+        <a href="#hero" class="brand-link" aria-label="HAULITZ Home">
           <span class="brand-name">HAULITZ</span>
         </a>
-        <span class="brand-sub mono">Referenzarchitektur</span>
+        <span class="brand-sub mono">Verification Gateways</span>
       </div>
 
-      <nav class="site-nav" aria-label="Hauptnavigation">
-        <a href="#document" class="nav-link">Prüfpfad</a>
-        <a href="#arithmetic" class="nav-link">Cent-Arithmetik</a>
-        <a href="#pipeline" class="nav-link">ERP-Pipeline</a>
-        <a href="#benchmark" class="nav-link">Leistung</a>
-        <a href="#architect" class="nav-link">Architekt</a>
+      <nav class="site-nav" aria-label="Main Navigation">
+        <a href="#domains" class="nav-link">Gateways</a>
+        <a href="#document" class="nav-link">FinTech Demo</a>
+        <a href="#arithmetic" class="nav-link">Cent Arithmetic</a>
+        <a href="#pipeline" class="nav-link">Architecture</a>
+        <a href="#benchmark" class="nav-link">Benchmark</a>
+        <a href="#engineer" class="nav-link">Engineer</a>
       </nav>
 
       <div class="header-actions">
         <a href="https://github.com/AllenFletcherAI/Haulitz"
            target="_blank" rel="noopener noreferrer"
-           class="nav-action-link mono" title="Quellcode auf GitHub ansehen">
+           class="nav-action-link mono" title="View Source on GitHub">
           GitHub
         </a>
         <a href="mailto:allensimeonfletcher@gmail.com" class="btn-header-cta">
-          Kontakt
+          Contact
         </a>
       </div>
     </div>
@@ -99,49 +101,318 @@
       <div class="section-container hero-container">
 
         <div class="category-tag mono">
-          <span>SAP S/4HANA &amp; GoBD-Konformität · v3.3.0</span>
+          <span>10 Industry Domains · Deterministic Edge Gateways · v3.3.0</span>
         </div>
 
         <h1 class="hero-headline">
-          Rechnungen vor der Buchung im ERP deterministisch prüfen.
+          Deterministic validation gateways between untrusted inputs and enterprise databases.
         </h1>
 
         <p class="hero-body">
-          HAULITZ verhindert Rundungsdrift, fehlerhafte Steueransätze und ungültige SEPA-Prüfziffern
-          in 0,4 Millisekunden. Alle mathematischen und gesetzlichen Regeln greifen vor der Übergabe an das Hauptbuch.
+          HAULITZ enforces statutory math, checksum algorithms, and domain constraints before data enters relational databases or ERP staging. Zero floating-point rounding drift. Zero hallucinated business rules.
         </p>
 
         <div class="hero-cta-group">
-          <a href="#document" class="btn-primary">
-            Live-Prüfung testen
+          <a href="#domains" class="btn-primary">
+            Explore 10 Domain Gateways
           </a>
           <a href="https://github.com/AllenFletcherAI/Haulitz"
              target="_blank" rel="noopener noreferrer"
              class="btn-secondary mono">
-            Code auf GitHub
+            View Source on GitHub
           </a>
         </div>
 
         <div class="ci-status-strip mono">
           <span class="ci-status-dot" aria-hidden="true"></span>
-          <span>30 von 30 gesetzlichen Prüfszenarien im CI-Test bestanden</span>
+          <span>30 of 30 statutory test fixtures verified in automated CI</span>
         </div>
 
       </div>
     </section>
 
     <!-- =====================================================================
-         PRODUCT DEMO SECTION: Pristine Software Window Interface
+         DOMAIN WORKSPACES SECTION: 10 Mission-Critical Gateways
+         ===================================================================== -->
+    <section id="domains" class="section domain-section">
+      <div class="section-container">
+
+        <div class="section-header-block">
+          <span class="section-kicker mono">01 / Industry Gateways</span>
+          <h2 class="section-title">10 Domain-Specific Verification Gateways.</h2>
+          <p class="section-description">
+            Each gateway provides deterministic validation rules tailored to a specific enterprise industry.
+            Select any gateway below to launch its interactive testing workspace with live fixtures.
+          </p>
+        </div>
+
+        <div class="domain-grid">
+          <!-- 01 FinTech -->
+          <div class="domain-card">
+            <div class="domain-card-header">
+              <span class="domain-number-pill mono">Gateway 01</span>
+              <span class="stat-sub mono">FinTech</span>
+            </div>
+            <h3 class="domain-card-title">FinTech &amp; Corporate Invoicing</h3>
+            <div class="domain-card-doc mono">Incoming Vendor Tax Invoice (ZUGFeRD 2.2 / XRechnung)</div>
+            <p class="domain-card-desc">
+              Validates line-item math, statutory German VAT (19%/7% under § 12 UStG), and SEPA IBAN Modulo-97 checksums before ledger posting.
+            </p>
+            <ul class="domain-rules-list mono">
+              <li>Line-item arithmetic: Quantity × Unit Price = Total</li>
+              <li>Statutory VAT verification (§ 12 &amp; § 14 UStG)</li>
+              <li>SEPA IBAN Modulo-97 checksum (ISO 7064)</li>
+              <li>Cryptographic SHA-256 seal chaining (GoBD § 147 AO)</li>
+            </ul>
+            <div class="domain-card-footer">
+              <span class="stat-sub mono">Statutory Rules: 4</span>
+              <a href="workspaces/fintech.html" class="btn-open-workspace mono">
+                Open FinTech Gateway &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- 02 Logistics -->
+          <div class="domain-card">
+            <div class="domain-card-header">
+              <span class="domain-number-pill mono">Gateway 02</span>
+              <span class="stat-sub mono">Logistics</span>
+            </div>
+            <h3 class="domain-card-title">Freight &amp; Maritime Logistics</h3>
+            <div class="domain-card-doc mono">Ocean Bill of Lading &amp; Packing List</div>
+            <p class="domain-card-desc">
+              Checks ISO 6346 Modulo-11 container check digits and Gross vs Net mass consistency to prevent port demurrage fees.
+            </p>
+            <ul class="domain-rules-list mono">
+              <li>ISO 6346 Modulo-11 container check digit</li>
+              <li>Logistics mass consistency: Gross &gt;= Net + Tare</li>
+              <li>SOLAS Verified Gross Mass (VGM) tolerance check</li>
+              <li>Incoterms 2020 delivery clause consistency</li>
+            </ul>
+            <div class="domain-card-footer">
+              <span class="stat-sub mono">Statutory Rules: 4</span>
+              <a href="workspaces/logistics.html" class="btn-open-workspace mono">
+                Open Logistics Gateway &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- 03 Supply Chain -->
+          <div class="domain-card">
+            <div class="domain-card-header">
+              <span class="domain-number-pill mono">Gateway 03</span>
+              <span class="stat-sub mono">Supply Chain</span>
+            </div>
+            <h3 class="domain-card-title">Supply Chain &amp; Manufacturing</h3>
+            <div class="domain-card-doc mono">3-Way Triad: PO, Delivery Note, Invoice</div>
+            <p class="domain-card-desc">
+              Three-way cross-reconciliation across Purchase Order, Delivery Receipt, and Commercial Invoice to block overbilling for short shipments.
+            </p>
+            <ul class="domain-rules-list mono">
+              <li>SKU equality across PO, Goods Receipt, and Invoice</li>
+              <li>Quantity check: Invoiced Qty &lt;= Received Qty</li>
+              <li>Price cap enforcement: Invoiced Price &lt;= Agreed PO</li>
+              <li>Automated notice generation under HGB § 377</li>
+            </ul>
+            <div class="domain-card-footer">
+              <span class="stat-sub mono">Statutory Rules: 4</span>
+              <a href="workspaces/supply-chain.html" class="btn-open-workspace mono">
+                Open Supply Chain Gateway &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- 04 InsurTech -->
+          <div class="domain-card">
+            <div class="domain-card-header">
+              <span class="domain-number-pill mono">Gateway 04</span>
+              <span class="stat-sub mono">InsurTech</span>
+            </div>
+            <h3 class="domain-card-title">InsurTech &amp; Claims Processing</h3>
+            <div class="domain-card-doc mono">Vehicle Repair Estimate &amp; Workshop Bill</div>
+            <p class="domain-card-desc">
+              Audits repair workshop labor rates against regional benchmarks and contractual policy caps to prevent inflated claims charges.
+            </p>
+            <ul class="domain-rules-list mono">
+              <li>Hourly labor rate ceiling vs contractual policy cap</li>
+              <li>Spare parts catalog price list matching</li>
+              <li>Contractual deductible (Selbstbeteiligung) subtraction</li>
+              <li>Automated claims adjustment memo generation</li>
+            </ul>
+            <div class="domain-card-footer">
+              <span class="stat-sub mono">Statutory Rules: 4</span>
+              <a href="workspaces/insurtech.html" class="btn-open-workspace mono">
+                Open InsurTech Gateway &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- 05 LegalTech -->
+          <div class="domain-card">
+            <div class="domain-card-header">
+              <span class="domain-number-pill mono">Gateway 05</span>
+              <span class="stat-sub mono">LegalTech</span>
+            </div>
+            <h3 class="domain-card-title">LegalTech &amp; Regulatory Contracts</h3>
+            <div class="domain-card-doc mono">Supplier Self-Declaration &amp; ESG Dossier</div>
+            <p class="domain-card-desc">
+              Audits Tier-1 supplier ESG and environmental certifications against German Supply Chain Act mandates to block uncertified suppliers.
+            </p>
+            <ul class="domain-rules-list mono">
+              <li>Mandatory ISO 14001 / SA 8000 validity period</li>
+              <li>Statutory human rights code of conduct clauses</li>
+              <li>Supplier risk classification &amp; audit cycle adherence</li>
+              <li>Automated LkSG non-compliance quarantine notification</li>
+            </ul>
+            <div class="domain-card-footer">
+              <span class="stat-sub mono">Statutory Rules: 4</span>
+              <a href="workspaces/legaltech.html" class="btn-open-workspace mono">
+                Open LegalTech Gateway &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- 06 HealthTech -->
+          <div class="domain-card">
+            <div class="domain-card-header">
+              <span class="domain-number-pill mono">Gateway 06</span>
+              <span class="stat-sub mono">HealthTech</span>
+            </div>
+            <h3 class="domain-card-title">HealthTech &amp; Medical Admin</h3>
+            <div class="domain-card-doc mono">Statutory Medical Invoice (GOÄ-Liquidation)</div>
+            <p class="domain-card-desc">
+              Verifies medical fee schedule multipliers against legal ceilings, rejecting unjustified 3.5x billing without required doctor justification.
+            </p>
+            <ul class="domain-rules-list mono">
+              <li>Standard multiplier cap (max 2.3x standard rate)</li>
+              <li>Written justification mandate for 2.3x–3.5x</li>
+              <li>Automatic rejection exceeding legal max (3.5x)</li>
+              <li>Approved GOÄ reimbursement calculation</li>
+            </ul>
+            <div class="domain-card-footer">
+              <span class="stat-sub mono">Statutory Rules: 4</span>
+              <a href="workspaces/healthtech.html" class="btn-open-workspace mono">
+                Open HealthTech Gateway &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- 07 E-Commerce -->
+          <div class="domain-card">
+            <div class="domain-card-header">
+              <span class="domain-number-pill mono">Gateway 07</span>
+              <span class="stat-sub mono">E-Commerce</span>
+            </div>
+            <h3 class="domain-card-title">E-Commerce &amp; Retail Operations</h3>
+            <div class="domain-card-doc mono">Inbound Shipment ASN &amp; Barcode Feed</div>
+            <p class="domain-card-desc">
+              Scans inbound ASN shipments for corrupted EAN-13 barcodes and currency discrepancies before warehouse putaway.
+            </p>
+            <ul class="domain-rules-list mono">
+              <li>EAN-13 / GTIN-13 Modulo-10 barcode checksum</li>
+              <li>Multi-currency foreign exchange cross-rate consistency</li>
+              <li>SKU packaging hierarchy (Piece, Box, Pallet) check</li>
+              <li>Warehouse putaway quarantine to prevent inventory loss</li>
+            </ul>
+            <div class="domain-card-footer">
+              <span class="stat-sub mono">Statutory Rules: 4</span>
+              <a href="workspaces/ecommerce.html" class="btn-open-workspace mono">
+                Open E-Commerce Gateway &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- 08 CleanTech -->
+          <div class="domain-card">
+            <div class="domain-card-header">
+              <span class="domain-number-pill mono">Gateway 08</span>
+              <span class="stat-sub mono">CleanTech</span>
+            </div>
+            <h3 class="domain-card-title">CleanTech &amp; Renewable Energy</h3>
+            <div class="domain-card-doc mono">Grid Connection Application &amp; Inverter Spec</div>
+            <p class="domain-card-desc">
+              Calculates electrical kW string capacity and ensures inverter peak output does not exceed the local utility grid connection allowance.
+            </p>
+            <ul class="domain-rules-list mono">
+              <li>DC-to-AC electrical kW string calculation</li>
+              <li>Inverter peak output ceiling vs utility grid cap</li>
+              <li>VDE-AR-N 4105 low-voltage grid conformity check</li>
+              <li>Automated grid objection memo for field engineers</li>
+            </ul>
+            <div class="domain-card-footer">
+              <span class="stat-sub mono">Statutory Rules: 4</span>
+              <a href="workspaces/cleantech.html" class="btn-open-workspace mono">
+                Open CleanTech Gateway &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- 09 PropTech -->
+          <div class="domain-card">
+            <div class="domain-card-header">
+              <span class="domain-number-pill mono">Gateway 09</span>
+              <span class="stat-sub mono">PropTech</span>
+            </div>
+            <h3 class="domain-card-title">PropTech &amp; Real Estate</h3>
+            <div class="domain-card-doc mono">Heating &amp; Utility Statement (Nebenkosten)</div>
+            <p class="domain-card-desc">
+              Audits heating and utility statements against German HeizkostenV, catching unlawful splits below statutory 50% consumption.
+            </p>
+            <ul class="domain-rules-list mono">
+              <li>Square-meter apportionment (Tenant m² / Building m²)</li>
+              <li>Statutory 50% to 70% consumption allocation (HeizkostenV § 7)</li>
+              <li>Detection of unlawful splits below 50% consumption</li>
+              <li>Tenant 15% right-of-reduction assertion (§ 12 HeizkostenV)</li>
+            </ul>
+            <div class="domain-card-footer">
+              <span class="stat-sub mono">Statutory Rules: 4</span>
+              <a href="workspaces/proptech.html" class="btn-open-workspace mono">
+                Open PropTech Gateway &rarr;
+              </a>
+            </div>
+          </div>
+
+          <!-- 10 Enterprise ERP -->
+          <div class="domain-card">
+            <div class="domain-card-header">
+              <span class="domain-number-pill mono">Gateway 10</span>
+              <span class="stat-sub mono">Enterprise ERP</span>
+            </div>
+            <h3 class="domain-card-title">Enterprise ERP &amp; Staging</h3>
+            <div class="domain-card-doc mono">Multi-Source Ingestion Payload (JSON / EDIFACT)</div>
+            <p class="domain-card-desc">
+              Sanitizes raw payloads against SQL injection, validates referential integrity, and emits parameterized T-SQL and C# .NET 8 code.
+            </p>
+            <ul class="domain-rules-list mono">
+              <li>Strict payload schema typing &amp; character sanitization</li>
+              <li>Referential foreign key integrity check against ledgers</li>
+              <li>Zero raw string concatenation (Parameterized T-SQL)</li>
+              <li>C# .NET 8 SDK client driver generation</li>
+            </ul>
+            <div class="domain-card-footer">
+              <span class="stat-sub mono">Statutory Rules: 4</span>
+              <a href="workspaces/erp-staging.html" class="btn-open-workspace mono">
+                Open ERP Staging Gateway &rarr;
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         PRODUCT DEMO SECTION: FinTech Invoice Inspection Window
          ===================================================================== -->
     <section id="document" class="section document-section">
       <div class="section-container">
 
         <div class="section-header-block">
-          <span class="section-kicker mono">01 / Prüfpfad</span>
-          <h2 class="section-title">Dokumentenprüfung im laufenden Betrieb.</h2>
+          <span class="section-kicker mono">02 / Interactive Inspection</span>
+          <h2 class="section-title">FinTech Gateway Live Inspection.</h2>
           <p class="section-description">
-            Wählen Sie ein Szenario. HAULITZ prüft Steuerbeträge nach § 14 UStG, Bankverbindungen nach ISO 7064
-            und schützt die Staging-Tabelle vor Schemamutationen.
+            Select a test scenario below to observe how HAULITZ validates statutory tax under § 12 UStG,
+            bank routing via ISO 7064, and injection boundaries before data reaches staging.
           </p>
         </div>
 
@@ -152,11 +423,11 @@
           <div class="window-bar">
             <div class="window-meta">
               <span class="doc-id mono" id="doc-id">DE-2026-X89</span>
-              <span class="doc-badge mono">Simulierter Beleg (ZUGFeRD 2.2 / XRechnung)</span>
+              <span class="doc-badge mono">Sample Invoice (ZUGFeRD 2.2 / XRechnung)</span>
             </div>
             <div class="window-status mono" id="window-status">
               <span class="status-indicator-dot" id="status-indicator-dot"></span>
-              <span id="window-status-text">Freigabe erteilt (0,38 ms)</span>
+              <span id="window-status-text">Verification Passed · Clean Invoice</span>
             </div>
           </div>
 
@@ -165,11 +436,11 @@
 
             <div class="invoice-party-grid">
               <div class="party-col">
-                <span class="party-label mono">Kreditor</span>
+                <span class="party-label mono">Vendor</span>
                 <span class="party-name">Apex Cloud Infrastructure GmbH</span>
               </div>
               <div class="party-col">
-                <span class="party-label mono">SEPA Bankverbindung</span>
+                <span class="party-label mono">SEPA Bank Routing (IBAN)</span>
                 <span class="party-iban mono" id="party-iban">DE89 3704 0044 0532 0130 00</span>
               </div>
             </div>
@@ -178,29 +449,29 @@
             <table class="line-items-table">
               <thead>
                 <tr>
-                  <th scope="col">Position</th>
-                  <th scope="col" class="cell-num">Menge</th>
-                  <th scope="col" class="cell-num">Netto</th>
-                  <th scope="col" class="cell-num">USt.</th>
+                  <th scope="col">Line Item</th>
+                  <th scope="col" class="cell-num">Quantity</th>
+                  <th scope="col" class="cell-num">Net Price</th>
+                  <th scope="col" class="cell-num">VAT</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
                   <td>Cloud Staging Node Cluster</td>
-                  <td class="cell-num mono">10 Std.</td>
-                  <td class="cell-num mono">1.000,00 €</td>
+                  <td class="cell-num mono">10 hrs</td>
+                  <td class="cell-num mono">€1,000.00</td>
                   <td class="cell-num mono">19 %</td>
                 </tr>
                 <tr>
                   <td>Deterministic Ingestion Engine</td>
-                  <td class="cell-num mono">5 Liz.</td>
-                  <td class="cell-num mono">2.000,00 €</td>
+                  <td class="cell-num mono">5 lic.</td>
+                  <td class="cell-num mono">€2,000.00</td>
                   <td class="cell-num mono">19 %</td>
                 </tr>
                 <tr>
                   <td>Cryptographic Block Sealer</td>
-                  <td class="cell-num mono">20 Knoten</td>
-                  <td class="cell-num mono">1.000,00 €</td>
+                  <td class="cell-num mono">20 nodes</td>
+                  <td class="cell-num mono">€1,000.00</td>
                   <td class="cell-num mono">19 %</td>
                 </tr>
               </tbody>
@@ -209,36 +480,36 @@
             <!-- Totals & Statutory Verification -->
             <div class="invoice-totals-box">
               <div class="totals-line">
-                <span class="totals-label">Nettobetrag</span>
-                <span class="totals-val mono">4.000,00 €</span>
+                <span class="totals-label">Net Subtotal</span>
+                <span class="totals-val mono">€4,000.00</span>
               </div>
               <div class="totals-line">
-                <span class="totals-label">Umsatzsteuer (19 % gesetzlich nach § 14 UStG)</span>
-                <span class="totals-val mono" id="totals-vat">760,00 €</span>
+                <span class="totals-label">Statutory VAT (19% rate per § 12 UStG)</span>
+                <span class="totals-val mono" id="totals-vat">€760.00</span>
               </div>
 
               <!-- Statutory Error Banner (Hidden when clean) -->
               <div class="statutory-alert-box" id="statutory-alert-box" aria-hidden="true">
                 <div class="alert-icon mono">!</div>
                 <div class="alert-content">
-                  <span class="alert-heading mono" id="alert-heading">Gesetzliche Abweichung erkannt</span>
-                  <span class="alert-detail" id="alert-detail">Abweichung: Berechnet 760,00 € | Deklariert 640,00 €. Differenz: 120,00 €.</span>
+                  <span class="alert-heading mono" id="alert-heading">Statutory VAT Discrepancy</span>
+                  <span class="alert-detail" id="alert-detail">Discrepancy: Calculated €760.00 | Declared €640.00. Variance: €120.00.</span>
                 </div>
               </div>
 
               <div class="totals-line totals-line-grand">
-                <span class="totals-label-grand">Rechnungs-Endbetrag</span>
-                <span class="totals-val-grand mono" id="totals-gross">4.760,00 €</span>
+                <span class="totals-label-grand">Invoice Gross Total</span>
+                <span class="totals-val-grand mono" id="totals-gross">€4,760.00</span>
               </div>
             </div>
 
             <!-- ERP Target Route Footer -->
             <div class="document-routing-footer mono">
               <div class="target-system" id="target-system">
-                Zielsystem: SAP S/4HANA (BAPI_INCOMINGINVOICE_CREATE)
+                Target Route: Relational Pre-Staging / SAP S/4HANA (BAPI_INCOMINGINVOICE_CREATE)
               </div>
               <div class="target-delta" id="target-delta">
-                Rundungsdifferenz: 0,00 €
+                Rounding Variance: €0.00
               </div>
             </div>
 
@@ -246,19 +517,19 @@
 
           <!-- Scenario Segmented Control -->
           <div class="scenario-selector-deck">
-            <span class="selector-caption mono">Szenario auswählen:</span>
-            <div class="segmented-control" role="group" aria-label="Szenario auswählen">
-              <button class="segment-btn active" id="btn-seg-clean" data-scenario="clean">
-                01 Normaler Beleg
+            <span class="selector-caption mono">Select Test Fixture:</span>
+            <div class="segmented-control" role="group" aria-label="Select Test Scenario">
+              <button class="segment-btn active" id="btn-seg-clean" data-scenario="clean" aria-pressed="true">
+                01 Clean Invoice
               </button>
-              <button class="segment-btn" id="btn-seg-math" data-scenario="math">
-                02 Steuer-Abweichung
+              <button class="segment-btn" id="btn-seg-math" data-scenario="math" aria-pressed="false">
+                02 Tax Discrepancy
               </button>
-              <button class="segment-btn" id="btn-seg-iban" data-scenario="iban">
-                03 Ungültige IBAN
+              <button class="segment-btn" id="btn-seg-iban" data-scenario="iban" aria-pressed="false">
+                03 Invalid IBAN
               </button>
-              <button class="segment-btn" id="btn-seg-sql" data-scenario="sql">
-                04 SQL-Angriff
+              <button class="segment-btn" id="btn-seg-sql" data-scenario="sql" aria-pressed="false">
+                04 SQL Injection
               </button>
             </div>
           </div>
@@ -275,43 +546,43 @@
       <div class="section-container">
 
         <div class="section-header-block">
-          <span class="section-kicker mono">02 / Arithmetik</span>
-          <h2 class="section-title">Warum Standard-Gleitkommazahlen in Finanzdaten scheitern.</h2>
+          <span class="section-kicker mono">03 / Exact Arithmetic</span>
+          <h2 class="section-title">Why Standard Floating-Point Numbers Fail in Financial Data.</h2>
           <p class="section-description">
-            Standard-Computerarithmetik nach IEEE 754 rundet Dezimalbrüche binär ab.
-            Bei 0,10 € + 0,20 € entsteht im Arbeitsspeicher der Wert 0,30000000000000004 €.
-            Über Tausende Buchungen kumulieren sich Rundungsdifferenzen zu steuerlichen Abweichungen.
-            HAULITZ rechnet ausschließlich in 64-Bit-Ganzzahl-Cents ohne Rundungsverlust.
+            Standard computer arithmetic under IEEE 754 rounds decimal fractions in binary representation.
+            Adding 0.10 + 0.20 produces 0.30000000000000004 in system memory.
+            Over thousands of line items, rounding drift accumulates into statutory tax discrepancies.
+            HAULITZ operates on exact 64-bit integer cents using DIN 1333 round-half-to-even logic.
           </p>
         </div>
 
         <div class="math-comparison-deck">
           <div class="math-card math-card-flawed">
             <div class="math-card-header mono">
-              <span>Standard-Gleitkomma (IEEE 754)</span>
-              <span class="math-status-tag tag-flawed">Rundungsdrift</span>
+              <span>Standard Floating-Point (IEEE 754)</span>
+              <span class="math-status-tag tag-flawed">Rounding Drift</span>
             </div>
             <div class="math-card-body">
               <div class="math-output-number mono num-tabular text-flawed" id="float-display">
                 0.30000000000000004 €
               </div>
               <p class="math-card-explanation">
-                Binäre Approximationsdifferenz im Arbeitsspeicher. Führt bei Massenrechnungen zu fehlerhaften Umsatzsteueransätzen.
+                Binary approximation drift in RAM. Accumulates across large invoice batches, causing statutory tax reconciliation errors.
               </p>
             </div>
           </div>
 
           <div class="math-card math-card-clean">
             <div class="math-card-header mono">
-              <span>HAULITZ Cent-Arithmetik</span>
-              <span class="math-status-tag tag-clean">0,00 € Toleranz</span>
+              <span>HAULITZ 64-Bit Integer Cents</span>
+              <span class="math-status-tag tag-clean">Zero Drift</span>
             </div>
             <div class="math-card-body">
               <div class="math-output-number mono num-tabular text-clean" id="cent-display">
                 0.30 €
               </div>
               <p class="math-card-explanation">
-                Exakte 64-Bit-Ganzzahl-Operationen. Jeder Betrag wird ganzzahlig in Cents arretiert und erst bei der Anzeige formatiert.
+                Exact integer-cent arithmetic. Every amount is stored and calculated as an integer number of cents, preventing floating-point corruption.
               </p>
             </div>
           </div>
@@ -321,16 +592,16 @@
         <div class="math-slider-panel">
           <div class="slider-meta-row">
             <label for="math-slider" class="slider-label mono">
-              Simulierte Rechnungen kumulieren:
+              Accumulate simulated transactions:
             </label>
             <span class="slider-value-pill mono" id="slider-counter">100</span>
           </div>
           <input type="range" id="math-slider" min="1" max="10000" value="100" class="apple-slider">
           <div class="slider-scale-labels mono" aria-hidden="true">
-            <span>1 Beleg</span>
-            <span>1.000 Belege</span>
-            <span>5.000 Belege</span>
-            <span>10.000 Belege</span>
+            <span>1 Invoice</span>
+            <span>1,000 Invoices</span>
+            <span>5,000 Invoices</span>
+            <span>10,000 Invoices</span>
           </div>
         </div>
 
@@ -344,11 +615,11 @@
       <div class="section-container">
 
         <div class="section-header-block">
-          <span class="section-kicker mono">03 / Pipeline</span>
-          <h2 class="section-title">Deterministische Freigabe vor dem ERP-Staging.</h2>
+          <span class="section-kicker mono">04 / Target Architecture</span>
+          <h2 class="section-title">Deterministic Pre-Staging Barrier.</h2>
           <p class="section-description">
-            Jeder Beleg durchläuft drei Prüfstationen. Fehlerhafte Datensätze werden isoliert,
-            bevor ein Datensatz in SAP S/4HANA oder eine relationale Staging-Tabelle geschrieben wird.
+            Target integration model: Documents pass through strict verification before reaching staging tables or downstream ERP systems.
+            Faulty records are quarantined before database commits occur.
           </p>
         </div>
 
@@ -356,10 +627,10 @@
           <div class="pipeline-track">
 
             <div class="pipe-station" id="station-supplier">
-              <span class="station-step mono">Schritt 01</span>
-              <h3 class="station-title">Lieferant</h3>
-              <p class="station-detail">Eingang via ZUGFeRD 2.2 / XRechnung XML</p>
-              <span class="station-status mono" id="status-supplier">Bereit</span>
+              <span class="station-step mono">Stage 01</span>
+              <h3 class="station-title">Payload Ingestion</h3>
+              <p class="station-detail">ZUGFeRD 2.2 / XRechnung XML or EDIFACT</p>
+              <span class="station-status mono" id="status-supplier">Ready</span>
             </div>
 
             <div class="pipe-connector" aria-hidden="true">
@@ -367,10 +638,10 @@
             </div>
 
             <div class="pipe-station" id="station-gateway">
-              <span class="station-step mono">Schritt 02</span>
+              <span class="station-step mono">Stage 02</span>
               <h3 class="station-title">HAULITZ Gateway</h3>
-              <p class="station-detail">Syntaktische Validierung &amp; Cent-Arithmetik</p>
-              <span class="station-status mono" id="status-gateway">0,18 ms</span>
+              <p class="station-detail">Syntactic validation, Cent-arithmetic &amp; Checksums</p>
+              <span class="station-status mono" id="status-gateway">Idle</span>
             </div>
 
             <div class="pipe-connector" aria-hidden="true">
@@ -378,20 +649,20 @@
             </div>
 
             <div class="pipe-station" id="station-sap">
-              <span class="station-step mono">Schritt 03</span>
-              <h3 class="station-title">SAP S/4HANA</h3>
-              <p class="station-detail">Atomare Freigabe via BAPI_INCOMINGINVOICE_CREATE</p>
-              <span class="station-status mono" id="status-sap">Verbucht</span>
+              <span class="station-step mono">Stage 03</span>
+              <h3 class="station-title">Relational Staging / ERP</h3>
+              <p class="station-detail">Clean staging table or SAP S/4HANA BAPI handoff</p>
+              <span class="station-status mono" id="status-sap">Idle</span>
             </div>
 
           </div>
 
           <div class="pipeline-control-bar">
             <div class="pipeline-telemetry mono" id="pipeline-telemetry">
-              System bereit: Gesamtlatenz 0,38 ms | Keine Schemamutationen
+              Target Architecture Model · Ready to simulate pre-staging validation
             </div>
             <button class="btn-primary" id="btn-run-pipeline">
-              Pipeline-Durchlauf starten
+              Simulate Pipeline Flow
             </button>
           </div>
         </div>
@@ -406,48 +677,48 @@
       <div class="section-container">
 
         <div class="section-header-block">
-          <span class="section-kicker mono">04 / Durchsatz</span>
-          <h2 class="section-title">Leistung ohne Cloud-Latenz.</h2>
+          <span class="section-kicker mono">05 / Measured Benchmark</span>
+          <h2 class="section-title">Client-Side Verification Performance.</h2>
           <p class="section-description">
-            Die Verifikationsregeln laufen vollständig im Browser-Client oder Edge-Worker ab.
-            Halten Sie die Taste gedrückt, um die Verarbeitungsgeschwindigkeit direkt im Browser zu testen.
+            Verification rules execute locally in the browser runtime without external cloud latency.
+            Click below to execute a real, measured benchmark of 5,000 validation cycles on your machine.
           </p>
         </div>
 
         <div class="stats-grid">
           <div class="stat-card">
             <div class="stat-value mono num-tabular" id="bench-stat-count">0</div>
-            <div class="stat-label">Geprüfte Belege</div>
-            <div class="stat-sub mono">Verarbeitet im Client-Worker</div>
+            <div class="stat-label">Verified Fixtures</div>
+            <div class="stat-sub mono">Measured in browser runtime</div>
           </div>
 
           <div class="stat-card">
-            <div class="stat-value mono num-tabular" id="bench-stat-latency">0,38 ms</div>
-            <div class="stat-label">Prüflatenz</div>
-            <div class="stat-sub mono">Durchschnitt pro Beleg</div>
+            <div class="stat-value mono num-tabular" id="bench-stat-latency">—</div>
+            <div class="stat-label">Average Latency</div>
+            <div class="stat-sub mono">Calculated via performance.now()</div>
           </div>
 
           <div class="stat-card">
-            <div class="stat-value mono num-tabular">0,00 €</div>
-            <div class="stat-label">Rundungsdrift</div>
-            <div class="stat-sub mono">Bei 100.000 Belegen</div>
+            <div class="stat-value mono num-tabular">€0.00</div>
+            <div class="stat-label">Rounding Drift</div>
+            <div class="stat-sub mono">Exact 64-bit integer cents</div>
           </div>
 
           <div class="stat-card">
             <div class="stat-value mono num-tabular">30 / 30</div>
-            <div class="stat-label">Gesetzliche Tests</div>
-            <div class="stat-sub mono">Automatisierte CI grün</div>
+            <div class="stat-label">Statutory Tests</div>
+            <div class="stat-sub mono">Automated CI test suite green</div>
           </div>
         </div>
 
         <div class="benchmark-action-panel">
-          <button class="btn-benchmark-hold" id="btn-benchmark-hold"
-                  aria-label="Gedrückt halten für Stresstest mit 5.000 Belegen pro Sekunde">
-            <span class="hold-title mono">STRESSTEST HALTEN</span>
-            <span class="hold-subtitle mono">5.000 Belege / Sekunde</span>
+          <button class="btn-benchmark-hold" id="btn-benchmark-run"
+                  aria-label="Run benchmark for 5,000 verification cycles">
+            <span class="hold-title mono">RUN CLIENT BENCHMARK</span>
+            <span class="hold-subtitle mono">5,000 Real In-Browser Verifications</span>
           </button>
           <div class="benchmark-note mono" id="bench-note">
-            Status: Idle (Taste gedrückt halten zur kontinuierlichen Verifikation)
+            Status: Idle (Click to measure real execution performance on your machine)
           </div>
         </div>
 
@@ -457,7 +728,7 @@
     <!-- =====================================================================
          SECTION: Architect Dossier (Allen Simeon Fletcher)
          ===================================================================== -->
-    <section id="architect" class="section architect-section">
+    <section id="engineer" class="section architect-section">
       <div class="section-container architect-container">
 
         <div class="architect-portrait-col">
@@ -470,64 +741,64 @@
           <div class="architect-status-card mono">
             <div class="status-row">
               <span class="status-bullet"></span>
-              <span class="status-txt">Sofort einsatzbereit</span>
+              <span class="status-txt">Available for Hire</span>
             </div>
             <div class="status-row-detail">
-              EU Blue Card (§ 18g AufenthG)
+              EU Blue Card (§ 18g AufenthG Eligible)
             </div>
           </div>
         </div>
 
         <div class="architect-info-col">
-          <span class="section-kicker mono">05 / Systemarchitekt</span>
+          <span class="section-kicker mono">06 / Engineer Profile</span>
           <h2 class="architect-name">Allen Simeon Fletcher</h2>
-          <p class="architect-title mono">Solutions &amp; Integration Engineer</p>
+          <p class="architect-title mono">Associate Software Engineer · Applied AI &amp; Systems Integration</p>
 
           <p class="architect-bio">
-            HAULITZ wurde als referenzielle Ingenieursarchitektur entwickelt, um aufzuzeigen, wie
-            deterministische Cent-Arithmetik, gesetzliche Steuerprüfungen und bankkonforme Prüfziffern
-            vor dem ERP-Staging greifen müssen.
+            Graduate with an Integrated M.Tech in Artificial Intelligence from VIT Bhopal (recognized as Anabin H+ in Germany). 
+            Builder of RedLine Gateway and HAULITZ. Native English speaker (C2) with professional focus on deterministic verification, 
+            robust backend APIs, and reliable enterprise integrations.
           </p>
 
           <div class="specs-table-block">
             <div class="spec-entry">
-              <span class="spec-title mono">STANDORT</span>
-              <span class="spec-data">Deutschland (Reise- und umzugsbereit)</span>
+              <span class="spec-title mono">LOCATION</span>
+              <span class="spec-data">India (Available to relocate to Germany / EU immediately)</span>
             </div>
             <div class="spec-entry">
-              <span class="spec-title mono">ARBEITSERLAUBNIS</span>
-              <span class="spec-data">EU Blue Card (§ 18g AufenthG) · Sofort verfügbar</span>
+              <span class="spec-title mono">WORK AUTHORIZATION</span>
+              <span class="spec-data">Seeking employer sponsorship for EU Blue Card (§ 18g AufenthG / IT Specialist Visa)</span>
             </div>
             <div class="spec-entry">
-              <span class="spec-title mono">SPRACHEN</span>
-              <span class="spec-data">Deutsch B2/C1 · Englisch C2</span>
+              <span class="spec-title mono">LANGUAGES</span>
+              <span class="spec-data">English (Native / C2) · German (None / A0, actively learning)</span>
             </div>
             <div class="spec-entry">
-              <span class="spec-title mono">ABSCHLUSS</span>
-              <span class="spec-data">M.Sc. Artificial Intelligence (Anabin H+)</span>
+              <span class="spec-title mono">QUALIFICATION</span>
+              <span class="spec-data">Integrated M.Tech in Artificial Intelligence · VIT Bhopal (Anabin H+ Status)</span>
             </div>
             <div class="spec-entry">
-              <span class="spec-title mono">KERNKOMPETENZEN</span>
-              <span class="spec-data">SAP S/4HANA BAPIs · C# .NET 8 · T-SQL · Node.js · REST/EDI Gateways</span>
+              <span class="spec-title mono">CORE TECH</span>
+              <span class="spec-data">Python (FastAPI) · JavaScript / TypeScript · Node.js · C# .NET 8 · PostgreSQL · Docker · REST APIs</span>
             </div>
           </div>
 
           <div class="architect-actions">
-            <a href="mailto:allensimeonfletcher@gmail.com?subject=HAULITZ%20Dossier%20%26%20CV"
+            <a href="mailto:allensimeonfletcher@gmail.com?subject=HAULITZ%20Engineering%20Dossier%20%26%20CV"
                class="btn-primary">
-              Lebenslauf anfordern
+              Request CV / Resume
             </a>
             <button class="btn-secondary mono" id="btn-copy-email">
-              E-Mail kopieren
+              Copy Email
             </button>
             <a href="https://github.com/AllenFletcherAI"
                target="_blank" rel="noopener noreferrer"
-               class="btn-secondary mono" title="GitHub Profil von Allen Simeon Fletcher">
-              GitHub Profil
+               class="btn-secondary mono" title="GitHub Profile of Allen Simeon Fletcher">
+              GitHub Profile
             </a>
             <a href="https://www.linkedin.com/in/allen-fletcher/"
                target="_blank" rel="noopener noreferrer"
-               class="btn-secondary mono" title="LinkedIn Profil von Allen Simeon Fletcher">
+               class="btn-secondary mono" title="LinkedIn Profile of Allen Simeon Fletcher">
               LinkedIn
             </a>
           </div>
@@ -544,12 +815,12 @@
   <footer class="site-footer" role="contentinfo">
     <div class="footer-container">
       <div class="footer-meta mono">
-        <span>© 2026 HAULITZ. Entwickelt von Allen Simeon Fletcher. MIT-Lizenz.</span>
-        <span>100 % DSGVO-konform. Keine Cookies, kein externes Tracking, keine Drittanbieter-CDNs.</span>
+        <span>&copy; 2026 HAULITZ. Engineered by Allen Simeon Fletcher. MIT License.</span>
+        <span>Client-side deterministic evaluation. Zero tracking, zero third-party telemetry, open-source.</span>
       </div>
       <div class="footer-nav mono">
-        <a href="impressum.html" class="footer-link">Impressum</a>
-        <a href="datenschutz.html" class="footer-link">Datenschutz</a>
+        <a href="impressum.html" class="footer-link">Impressum (Legal Notice)</a>
+        <a href="datenschutz.html" class="footer-link">Datenschutz (Privacy Policy)</a>
         <a href="https://github.com/AllenFletcherAI/Haulitz"
            target="_blank" rel="noopener noreferrer" class="footer-link">GitHub Repository</a>
       </div>
@@ -558,7 +829,7 @@
 
   <!-- Toast Notification -->
   <div id="toast" class="toast-card mono" role="status" aria-live="polite">
-    <span id="toast-text">E-Mail-Adresse kopiert</span>
+    <span id="toast-text">Email address copied</span>
   </div>
 
 </body>
