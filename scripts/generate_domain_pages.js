@@ -1,5 +1,6 @@
 // scripts/generate_domain_pages.js
 // Generates the 10 dedicated standalone HTML workspaces
+// Standard: ASD-STE100 Simplified Technical English
 
 const fs = require('fs');
 const path = require('path');
@@ -19,11 +20,11 @@ const pages = [
 
 function generateHTML(p) {
   return `<!DOCTYPE html>
-<html lang="de" class="h-full" data-theme="dark">
+<html lang="en" class="h-full" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HAULITZ | ${p.title} Workspace</title>
+  <title>HAULITZ · ${p.title} Workspace</title>
   
   <!-- Favicons -->
   <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
@@ -53,10 +54,10 @@ function generateHTML(p) {
         } else {
           document.documentElement.setAttribute('data-theme', 'dark');
         }
-        if (savedLang === 'en') {
-          document.documentElement.setAttribute('lang', 'en');
-        } else {
+        if (savedLang === 'de') {
           document.documentElement.setAttribute('lang', 'de');
+        } else {
+          document.documentElement.setAttribute('lang', 'en');
         }
       } catch (e) {
         document.documentElement.setAttribute('data-theme', 'dark');
@@ -67,7 +68,7 @@ function generateHTML(p) {
 <body data-domain="${p.domain}">
 
   <!-- Accessibility Skip-to-Content Link -->
-  <a href="#main-content" class="skip-to-content-link">Direkt zum Inhalt springen / Skip to content</a>
+  <a href="#main-content" class="skip-to-content-link">Skip to main content</a>
 
   <!-- Global Header Bar -->
   <header class="header-bar">
@@ -76,7 +77,7 @@ function generateHTML(p) {
         <div class="brand-badge" style="margin-top: 0;">HZ</div>
       </a>
       <a href="../index.html" class="back-gateway-link" id="back-link">
-        <i class="fa-solid fa-arrow-left"></i> Zurück zum Haulitz Gateway
+        <i class="fa-solid fa-arrow-left"></i> <span id="back-link-text">Back to Haulitz Gateway</span>
       </a>
     </div>
 
@@ -88,12 +89,12 @@ function generateHTML(p) {
 
       <!-- Theme Switcher -->
       <button id="theme-toggle-btn" class="lang-pill-btn" aria-label="Toggle dark/light theme">
-        <i class="fa-solid fa-moon text-emerald" id="theme-icon"></i> <span id="theme-text">Dunkel</span>
+        <i class="fa-solid fa-moon text-emerald" id="theme-icon"></i> <span id="theme-text">Dark</span>
       </button>
 
       <!-- Language Switcher -->
       <button id="lang-toggle-btn" class="lang-pill-btn" aria-label="Toggle language">
-        <i class="fa-solid fa-globe"></i> <span id="lang-btn-text">DE</span>
+        <i class="fa-solid fa-globe"></i> <span id="lang-btn-text">EN</span>
       </button>
     </div>
   </header>
@@ -107,19 +108,19 @@ function generateHTML(p) {
         <div class="domain-badge-large" id="active-domain-badge">${p.num}</div>
         <div>
           <h1 class="domain-title-large" id="active-domain-title">${p.title}</h1>
-          <p class="domain-meta-line" id="active-domain-targets">Lade Spezifikationen...</p>
+          <p class="domain-meta-line" id="active-domain-targets">Loading specifications...</p>
         </div>
       </div>
 
       <div class="scenario-btn-group">
         <button class="scenario-btn btn-scenario-a active" id="btn-scenario-a" data-scenario="scenario_a">
-          <i class="fa-solid fa-circle-check"></i> <span id="label-scenario-a">Szenario A: Valider Beleg</span>
+          <i class="fa-solid fa-circle-check"></i> <span id="label-scenario-a">Scenario A: Valid Document</span>
         </button>
         <button class="scenario-btn btn-scenario-b" id="btn-scenario-b" data-scenario="scenario_b">
-          <i class="fa-solid fa-triangle-exclamation"></i> <span id="label-scenario-b">Szenario B: Rechnerische Falle</span>
+          <i class="fa-solid fa-triangle-exclamation"></i> <span id="label-scenario-b">Scenario B: Arithmetic Trap</span>
         </button>
         <button class="scenario-btn btn-scenario-c" id="btn-scenario-c" data-scenario="scenario_c">
-          <i class="fa-solid fa-gavel"></i> <span id="label-scenario-c">Szenario C: Gesetzesverstoß</span>
+          <i class="fa-solid fa-gavel"></i> <span id="label-scenario-c">Scenario C: Statutory Breach</span>
         </button>
       </div>
     </section>
@@ -131,8 +132,8 @@ function generateHTML(p) {
         <!-- Left Pane: Authentic Physical Document Sheet -->
         <div class="left-dossier-pane">
           <div class="pane-title-bar">
-            <span class="pane-title"><i class="fa-regular fa-file-lines"></i> <span id="label-dossier-title">Quelldokument-Dossier (Physische Vorlage)</span></span>
-            <span class="rule-badge pass" id="dossier-doc-type">Dokument</span>
+            <span class="pane-title"><i class="fa-regular fa-file-lines"></i> <span id="label-dossier-title">Source Document Dossier (Physical Sheet)</span></span>
+            <span class="rule-badge pass" id="dossier-doc-type">Document</span>
           </div>
 
           <!-- Authentic Physical Paper Container with Dark Slate Ink -->
@@ -141,14 +142,14 @@ function generateHTML(p) {
           </div>
 
           <div id="dossier-footer-note" style="font-size: 0.74rem; color: var(--color-text-muted); display:flex; align-items:center; gap:0.4rem; margin-top: auto;">
-            <i class="fa-solid fa-shield-halved text-emerald"></i> Revisionssichere Dokumentenvorlage; deterministisch im Browser validiert.
+            <i class="fa-solid fa-shield-halved text-emerald"></i> Tamper-evident physical sheet; verified deterministically in-browser.
           </div>
         </div>
 
         <!-- Right Pane: Deterministic Verification Cockpit -->
         <div class="right-cockpit-pane">
           <div class="pane-title-bar">
-            <span class="pane-title"><i class="fa-solid fa-gauge-high"></i> <span id="label-cockpit-title">Deterministisches Prüf-Cockpit</span></span>
+            <span class="pane-title"><i class="fa-solid fa-gauge-high"></i> <span id="label-cockpit-title">Deterministic Verification Cockpit</span></span>
           </div>
 
           <!-- Status Banner -->
@@ -156,18 +157,18 @@ function generateHTML(p) {
             <div class="status-main">
               <i class="fa-solid fa-circle-check status-main-icon" id="status-icon"></i>
               <div>
-                <div class="status-text-title" id="status-text-title">REVISIONSFÄHIG_VERIFIZIERT</div>
-                <div class="status-text-subtitle" id="status-text-subtitle">Alle mathematischen und gesetzlichen Schutzschranken bestanden. Freigabe für ERP-Staging erteilt.</div>
+                <div class="status-text-title" id="status-text-title">AUDIT_VERIFIED_CLEAN</div>
+                <div class="status-text-subtitle" id="status-text-subtitle">All mathematical and statutory guardrails passed. Cleared for ERP staging.</div>
               </div>
             </div>
             <div class="status-badge-wrapper">
-              <span class="rule-badge pass" id="status-pill-badge">STAGING_AUTORISIERT</span>
+              <span class="rule-badge pass" id="status-pill-badge">STAGING_AUTHORIZED</span>
             </div>
           </div>
 
           <!-- Rule Checklist Breakdown -->
           <div id="checklist-heading-label" style="font-weight: 800; font-size: 0.78rem; color: var(--color-text-main); text-transform: uppercase;">
-            VERIFIZIERUNGSSCHRANKEN:
+            VERIFICATION GUARDRAILS:
           </div>
           <ul class="rule-checklist" id="rule-checklist-container">
             <!-- Populated dynamically -->
@@ -175,13 +176,13 @@ function generateHTML(p) {
 
           <!-- Variance Summary Callout (Revealed when trap occurs) -->
           <div class="variance-card" id="variance-card" style="display: none;">
-            <div class="variance-title" id="variance-card-title"><i class="fa-solid fa-triangle-exclamation"></i> RECHNERISCHE / GESETZLICHE ABWEICHUNG FESTGESTELLT</div>
-            <div class="variance-body" id="variance-text">Kritische rechnerische Diskrepanz ermittelt.</div>
+            <div class="variance-title" id="variance-card-title"><i class="fa-solid fa-triangle-exclamation"></i> ARITHMETIC / STATUTORY VARIANCE DETECTED</div>
+            <div class="variance-body" id="variance-text">Critical mathematical discrepancy identified.</div>
             
             <!-- Direct Resend Dispute Dispatch Trigger -->
             <button class="btn-dispute-dispatch" id="btn-dispatch-dispute">
               <i class="fa-solid fa-paper-plane"></i>
-              <span id="btn-dispatch-dispute-text">Rechtssichere Mängelrüge per Resend an allensimeonfletcher@gmail.com senden</span>
+              <span id="btn-dispatch-dispute-text">Dispatch statutory dispute memo via Resend to allensimeonfletcher@gmail.com</span>
             </button>
           </div>
 
@@ -189,7 +190,7 @@ function generateHTML(p) {
           <div class="cfo-recap-box" id="cfo-recap-box" style="display: none;">
             <div class="cfo-recap-header">
               <span class="cfo-recap-title" id="label-cfo-recap-title">
-                <i class="fa-solid fa-briefcase"></i> CFO-EXEKUTIV-ZUSAMMENFASSUNG
+                <i class="fa-solid fa-briefcase"></i> CFO EXECUTIVE RECAP
               </span>
             </div>
             <div class="cfo-recap-content" id="cfo-recap-content">
@@ -200,7 +201,7 @@ function generateHTML(p) {
           <!-- Legal Dispute Memo Box -->
           <div class="legal-memo-box" id="legal-memo-box" style="display: none;">
             <div class="legal-memo-header">
-              <span><i class="fa-solid fa-file-contract"></i> <span id="label-memo-header">AUTOMATISIERTE GESETZLICHE MÄNGELRÜGE</span></span>
+              <span><i class="fa-solid fa-file-contract"></i> <span id="label-memo-header">AUTOMATED STATUTORY DISPUTE MEMO</span></span>
             </div>
             <div class="legal-memo-content" id="legal-memo-content">
               <!-- Legal notice text -->
@@ -212,7 +213,7 @@ function generateHTML(p) {
       <!-- GoBD SHA-256 Cryptographic Seal Strip -->
       <div class="gobd-seal-strip">
         <div class="gobd-info" style="width: 100%;">
-          <span class="gobd-seal-label" id="gobd-seal-label"><i class="fa-solid fa-fingerprint text-emerald"></i> GoBD § 147 AO Kryptografisches Prüfsiegel:</span>
+          <span class="gobd-seal-label" id="gobd-seal-label"><i class="fa-solid fa-fingerprint text-emerald"></i> GoBD § 147 AO Cryptographic Audit Seal:</span>
           <span class="gobd-hash-display font-mono-code" id="gobd-current-hash">e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855</span>
         </div>
       </div>
@@ -222,7 +223,7 @@ function generateHTML(p) {
   <!-- Interactive Toast Notification -->
   <div class="toast-notification" id="toast-notification">
     <i class="fa-solid fa-circle-check text-emerald" id="toast-icon"></i>
-    <span id="toast-message">Meldung erfolgreich gesendet</span>
+    <span id="toast-message">Message dispatched successfully</span>
   </div>
 
   <!-- Master JavaScript Application Engine -->
@@ -234,7 +235,7 @@ function generateHTML(p) {
   <script defer src="../js/generators/sql_staging.js"></script>
   <script defer src="../${p.fixture}"></script>
   <script defer src="../js/domains.js"></script>
-  <script defer src="../js/domain_page.js?v=3.3"></script>
+  <script defer src="../js/domain_page.js?v=3.4"></script>
 </body>
 </html>
 `;

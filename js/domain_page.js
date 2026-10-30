@@ -10,30 +10,18 @@
   // Read persisted preferences
   let savedLang = null;
   let savedTheme = null;
-  let rememberMe = false;
-  let hasLocalAuth = false;
-  let hasSessionAuth = false;
 
   try {
     savedLang = localStorage.getItem('haulitz_lang');
     savedTheme = localStorage.getItem('haulitz_theme');
-    rememberMe = localStorage.getItem('haulitz_remember_me') === 'true';
-    hasLocalAuth = localStorage.getItem('haulitz_auth') === 'true';
-    hasSessionAuth = sessionStorage.getItem('haulitz_auth') === 'true';
   } catch (e) {}
-
-  const isAuthenticated = (rememberMe && hasLocalAuth) || hasSessionAuth;
-  if (!isAuthenticated) {
-    window.location.replace('index.html');
-    return;
-  }
 
   const domainKey = document.body.dataset.domain || 'fintech';
 
   const state = {
     domainKey,
     currentScenario: 'scenario_a',
-    currentLang: savedLang === 'en' ? 'en' : 'de',
+    currentLang: savedLang === 'de' ? 'de' : 'en',
     currentTheme: savedTheme === 'light' ? 'light' : 'dark',
     previousSeal: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
     lastAuditResult: null,
@@ -283,7 +271,7 @@
           variance: massAudit.isValid ? (containerAudit.isValid ? 0 : 1) : massAudit.weightDeficit,
           rules: [
             { text: isDe ? `ISO 6346 Container-Prüfziffer (${doc.containerNumber})` : `ISO 6346 Container Checksum (${doc.containerNumber})`, pass: containerAudit.isValid, note: isDe ? `Ist: [${containerAudit.declaredDigit}], Soll: [${containerAudit.calculatedDigit}]` : `Declared: [${containerAudit.declaredDigit}], Expected: [${containerAudit.calculatedDigit}]` },
-            { text: isDe ? 'Massen-Plausibilität: Bruttogewicht >= Nettogewicht (§ 412 HGB)' : 'Mass Law: Gross Weight >= Net Weight (§ 412 HGB)', pass: massAudit.isValid, note: isDe ? `Brutto: ${doc.grossWeightKg} kg vs Netto: ${doc.netWeightKg} kg` : `Gross: ${doc.grossWeightKg} kg vs Net: ${doc.netWeightKg} kg` },
+            { text: isDe ? 'Logistische Massen-Konsistenz: Bruttogewicht >= Nettogewicht + Tara' : 'Logistics Mass Consistency: Gross Weight >= Net Weight + Tare', pass: massAudit.isValid, note: isDe ? `Brutto: ${doc.grossWeightKg} kg vs Netto: ${doc.netWeightKg} kg` : `Gross: ${doc.grossWeightKg} kg vs Net: ${doc.netWeightKg} kg` },
             { text: isDe ? 'SOLAS VGM Gewichtsdeklaration innerhalb 2.5% Toleranz' : 'SOLAS VGM Mass Declaration within 2.5% tolerance', pass: true, note: isDe ? 'Terminal-Tara verifiziert' : 'Terminal tare verified' }
           ]
         };
@@ -387,21 +375,21 @@
         break;
       }
       case 'proptech': {
-        const isCleanSplit = doc.splitRatio === '70/30' || doc.splitRatio === '50/50_EXEMPT';
-        const expectedMath = Math.round(((doc.totalHeatingCost * 0.7 * (doc.tenantConsumptionUnits / doc.totalBuildingUnits)) +
-                             (doc.totalHeatingCost * 0.3 * (doc.tenantAreaSqm / doc.totalBuildingAreaSqm)) + Number.EPSILON) * 100) / 100;
-        const mathError = Math.abs(doc.declaredTenantBilled - expectedMath) > 0.05;
-        const isClean = isCleanSplit && !mathError;
+        const h = Verifier.Arithmetic.verifyHeatingApportionment(
+          doc.totalBuildingCost, doc.tenantM2, doc.totalBuildingM2,
+          doc.tenantMeterUnits, doc.totalBuildingMeterUnits,
+          doc.declaredTenantBilled, doc.splitRatio
+        );
         auditResult = {
-          isValid: isClean,
-          variance: mathError ? Math.abs(doc.declaredTenantBilled - expectedMath) : (isCleanSplit ? 0 : 1),
+          isValid: h.isValid,
+          variance: Math.abs(h.discrepancyEuro),
           rules: [
-            { text: isDe ? 'HeizkostenV § 7 Umlageschlüssel (70% Verbrauch / 30% Fläche)' : 'HeizkostenV § 7 Statutory Cost Allocation Ratio (70/30)', pass: isCleanSplit, note: isDe ? `Schlüssel: ${doc.splitRatio}` : `Ratio: ${doc.splitRatio}` },
-            { text: isDe ? 'Zweifaktorielle Umlage-Mathematik' : 'Dual-Factor Apportionment Arithmetic', pass: !mathError, note: isDe ? `Soll: €${expectedMath.toFixed(2)}, Ist: €${doc.declaredTenantBilled.toFixed(2)}` : `Expected: €${expectedMath.toFixed(2)}, Declared: €${doc.declaredTenantBilled.toFixed(2)}` },
+            { text: isDe ? 'HeizkostenV § 7 Gesetzlicher Umlageschlüssel (50%–70% Verbrauch)' : 'HeizkostenV § 7 Statutory Cost Allocation Ratio (50%–70% Consumption)', pass: h.isSplitStatutory, note: isDe ? `Schlüssel: ${doc.splitRatio}` : `Ratio: ${doc.splitRatio}` },
+            { text: isDe ? 'Zweifaktorielle Umlage-Mathematik' : 'Dual-Factor Apportionment Arithmetic', pass: h.isMathValid, note: isDe ? `Soll: €${h.statutoryTenantTotal.toFixed(2)}, Ist: €${doc.declaredTenantBilled.toFixed(2)}` : `Expected: €${h.statutoryTenantTotal.toFixed(2)}, Declared: €${doc.declaredTenantBilled.toFixed(2)}` },
             { text: isDe ? 'Messgeräte-Kalibrierung & Abrechnungsperiode' : 'Metering Calibration & Period Alignment', pass: true, note: isDe ? 'Geräte eichkonform' : 'Devices calibrated' }
           ]
         };
-        if (!isClean) legalMemoText = Verifier.LegalMemos.generatePropTechNotice(doc, auditResult);
+        if (!h.isValid) legalMemoText = Verifier.LegalMemos.generatePropTechNotice(doc, auditResult);
         break;
       }
       case 'erp': {
